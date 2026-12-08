@@ -24,7 +24,7 @@
   }
   /* the background photo behind everything at 90% opacity, as on the
      journal page — a muted abstract from the jimmypham.net Elements
-     gallery (white rippled sand, no figures or architecture), covering
+     gallery (smooth tan dunes, no figures or architecture), covering
      the full page and showing through the header and footer boxes. */
   body::before {
     content: ""; position: absolute; inset: 0; z-index: -1;
@@ -78,28 +78,59 @@
   footer a:focus-visible, footer button:focus-visible,
   .signup input:focus-visible { outline: 1px solid #fff; outline-offset: 3px; }
 
-  /* ---------- about copy, centered like a journal story ---------- */
+  /* ---------- about copy, after Our Legacy's Markuskyrkan page ----------
+     Non-linear and asymmetric, as on that page: the title sits left
+     with the intro in a column far to its right, then each section's
+     text and its esoteric Elements photograph are offset from each
+     other across a wide twelve-column grid — a square image at the
+     left edge with its text low beside it, a wide image pushed to
+     the right edge and dropped below its text, a portrait indented
+     from the left with its text centred against it. The type itself
+     is unchanged. */
   main {
-    flex: 1 0 auto; width: 100%; max-width: 860px; margin: 0 auto;
-    padding: 34px 22px 10px; text-align: center;
+    flex: 1 0 auto; width: 100%; max-width: 1360px; margin: 0 auto;
+    padding: 54px var(--edge-pad) 10px; text-align: left;
   }
-  .about-head { max-width: 660px; margin: 0 auto; padding-top: 28px; text-align: center; }
+  .about-grid {
+    display: grid; grid-template-columns: repeat(12, 1fr);
+    column-gap: clamp(16px, 2vw, 28px);
+    row-gap: clamp(64px, 7vw, 104px);
+    font-family: "Public Sans", "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 700;
+    font-size: 13.5px; line-height: 1.9; letter-spacing: .04em;
+    text-transform: uppercase; color: #111; text-align: left;
+  }
+  .about-grid p { margin: 0; }
+  .about-head { grid-column: 1 / 6; }
   h1 {
     margin: 0;
     font-family: "Public Sans", "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 700;
     font-size: clamp(13px, calc(1.7vw - 6px), 17px); line-height: 1.18; letter-spacing: .1em;
     text-transform: uppercase; text-wrap: balance;
   }
-  .about-body {
-    max-width: 660px; margin: 0 auto; padding: 28px 0 8px;
-    font-family: "Public Sans", "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 700;
-    font-size: 13.5px; line-height: 1.9; letter-spacing: .04em;
-    text-transform: uppercase; color: #111; text-align: center;
+  .about-intro { grid-column: 8 / 12; padding-top: 4px; }
+  .about-img { margin: 0; }
+  .about-img img { width: 100%; height: auto; }
+  /* The Studio: square photograph at the left edge, text in a column
+     to the right, dropped to the foot of the image */
+  .img-studio { grid-column: 1 / 5; }
+  .sec-studio { grid-column: 7 / 11; align-self: end; }
+  /* The Work: text indented from the left, wide photograph pushed to
+     the right edge and set lower than the text */
+  .sec-work { grid-column: 2 / 6; align-self: start; margin-top: 20px; }
+  .img-work { grid-column: 7 / 13; margin-top: 76px; }
+  /* The Process: portrait indented from the left, text to the right
+     and centred against the height of the image */
+  .img-process { grid-column: 2 / 5; }
+  .sec-process { grid-column: 7 / 11; align-self: center; }
+  /* bio-style sections: bold subhead tight to its paragraph */
+  .about-section h2 {
+    margin: 0 0 12px;
+    font-size: inherit; line-height: inherit; letter-spacing: .1em;
+    text-transform: uppercase;
   }
-  .about-body p { margin: 0 0 1.6em; }
-  .about-body p:last-child { margin-bottom: 0; }
   .endmark {
-    width: 7px; height: 7px; background: #111; margin: 44px auto 0;
+    grid-column: 7 / 8;
+    width: 7px; height: 7px; background: #111;
   }
 
   /* ---------- footer, same as the SHAPE OF COLOR journal ----------
@@ -148,9 +179,24 @@
     white-space: nowrap; text-transform: uppercase;
   }
   @media (max-width: 900px) {
-    main { padding: 26px 16px 6px; }
-    .about-head { padding-top: 22px; }
-    .about-body { font-size: 12.5px; }
+    main { padding: 34px 18px 6px; }
+    .about-grid { font-size: 12.5px; }
+  }
+  /* on a phone the offsets stay: nothing runs the full width and no
+     two blocks share an edge — the intro and two of the sections are
+     indented, the wide photograph is pushed right, the portrait is
+     inset from both sides */
+  @media (max-width: 760px) {
+    .about-grid { row-gap: 48px; column-gap: 12px; }
+    .about-head { grid-column: 1 / 9; }
+    .about-intro { grid-column: 3 / 13; }
+    .img-studio { grid-column: 1 / 9; }
+    .sec-studio { grid-column: 4 / 13; }
+    .sec-work { grid-column: 1 / 11; margin-top: 0; }
+    .img-work { grid-column: 3 / 13; margin-top: 0; }
+    .img-process { grid-column: 2 / 9; }
+    .sec-process { grid-column: 4 / 13; }
+    .endmark { grid-column: 4 / 5; }
   }
   @media (max-width: 640px) {
     /* the homepage header's only small-screen change: 22px of padding
@@ -190,18 +236,42 @@
 </header>
 
 <main>
-  <div class="about-head">
-    <h1>About</h1>
-  </div>
+  <div class="about-grid">
+    <div class="about-head">
+      <h1>About</h1>
+    </div>
 
-  <div class="about-body">
-    <p>Dummy text — about copy coming soon. This is placeholder text for the Shape of Color about page. The real story will replace this copy.</p>
-    <p>Dummy text, dummy text, dummy text. A few paragraphs will live here, in this space, at this size, once the words are ready. For now the page holds its shape.</p>
-    <p>More dummy text to fill the measure — line after line of placeholder copy, standing in for the finished about text to come.</p>
-    <p>Dummy copy — story coming soon.</p>
-  </div>
+    <p class="about-intro">Dummy text — a short introduction will live here. A few lines about Shape of Color, standing in until the real words are ready.</p>
 
-  <div class="endmark" aria-hidden="true"></div>
+    <figure class="about-img img-studio">
+      <img src="assets/about-mountains.jpg" alt="Layered mountain ridges fading into blue-grey mist">
+    </figure>
+
+    <section class="about-section sec-studio">
+      <h2>The Studio</h2>
+      <p>Dummy text. A short paragraph will live here, under this heading, saying what the studio is and where it comes from. Placeholder copy, at this size, in this space.</p>
+    </section>
+
+    <section class="about-section sec-work">
+      <h2>The Work</h2>
+      <p>Dummy text, dummy text. A few short lines about the work itself will sit here, in the same shape as the section above. Nothing more than that.</p>
+    </section>
+
+    <figure class="about-img img-work">
+      <img src="assets/about-ocean-foam.jpg" alt="White ocean foam scattered over dark water">
+    </figure>
+
+    <figure class="about-img img-process">
+      <img src="assets/about-white-sand.jpg" alt="Pale ripples of wind-shaped sand">
+    </figure>
+
+    <section class="about-section sec-process">
+      <h2>The Process</h2>
+      <p>Placeholder copy to close. The finished text will replace this paragraph, keeping the heading above it and the space around it.</p>
+    </section>
+
+    <div class="endmark" aria-hidden="true"></div>
+  </div>
 </main>
 
 <footer>
