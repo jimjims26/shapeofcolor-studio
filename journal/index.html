@@ -368,6 +368,19 @@
   </div>
 
   <div class="grid" id="grid">
+    <button class="card" data-story="re-work" data-search="re-work hoodies dummy placeholder">
+      <span class="frame">
+        <img src="assets/re-work.jpg" alt="Three hoodies laid flat on a grey marbled background — tan and black color-blocked, with an olive and black raglan in the center">
+        <span class="scrim-top"></span>
+        <span class="over">
+          <h2>RE-WORK</h2>
+        </span>
+      </span>
+      <span class="under">
+        <span class="desc">Dummy intro — story coming soon.</span>
+        <span class="date">12.08.26</span>
+      </span>
+    </button>
     <button class="card" data-story="rj-pant" data-search="rj pant trousers dummy placeholder">
       <span class="frame">
         <img src="assets/rj-pant.jpg" alt="Black RJ pants laid flat on a pink textured stone background">
@@ -502,6 +515,16 @@
 
 <script>
   var stories = {
+    "re-work": {
+      date: "12.08.26",
+      title: "RE-WORK",
+      next: "rj-pant",
+      body: [
+        "Dummy copy — story coming soon.",
+        "This is placeholder text for the RE-WORK story. The real story will replace this copy.",
+        "Dummy copy — story coming soon."
+      ]
+    },
     sewing: {
       date: "11.11.26",
       title: "A Year and a Half of Sewing",
@@ -533,7 +556,7 @@
     surf: {
       date: "09.05.25",
       title: "Ocean Vehicles",
-      next: "rj-pant",
+      next: "re-work",
       body: [
         "It all began in the formative years, with an early fascination for creating and figuring things out independently. A few tools, some foam, and an oversized imagination.",
         "With the passing of time, what started as simple curiosity gradually developed into something more.",
