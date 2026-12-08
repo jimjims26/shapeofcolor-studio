@@ -8,7 +8,7 @@
 <title>SHAPE OF COLOR — About</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap" rel="stylesheet">
 <style>
   :root { --edge-pad: clamp(20px, 2.2vw, 32px); }
   * { box-sizing: border-box; }
@@ -85,8 +85,8 @@
      other across a wide twelve-column grid — a square image at the
      left edge with its text low beside it, a wide image pushed to
      the right edge and dropped below its text, a portrait indented
-     from the left with its text centred against it. The type itself
-     is unchanged. */
+     from the left with its text centred against it. Body copy is
+     regular weight; only the title and section subheads are bold. */
   main {
     flex: 1 0 auto; width: 100%; max-width: 1360px; margin: 0 auto;
     padding: 54px var(--edge-pad) 10px; text-align: left;
@@ -95,7 +95,7 @@
     display: grid; grid-template-columns: repeat(12, 1fr);
     column-gap: clamp(16px, 2vw, 28px);
     row-gap: clamp(64px, 7vw, 104px);
-    font-family: "Public Sans", "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 700;
+    font-family: "Public Sans", "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 400;
     font-size: 13.5px; line-height: 1.9; letter-spacing: .04em;
     text-transform: uppercase; color: #111; text-align: left;
   }
@@ -124,7 +124,7 @@
   .sec-process { grid-column: 7 / 11; align-self: center; }
   /* bio-style sections: bold subhead tight to its paragraph */
   .about-section h2 {
-    margin: 0 0 12px;
+    margin: 0 0 12px; font-weight: 700;
     font-size: inherit; line-height: inherit; letter-spacing: .1em;
     text-transform: uppercase;
   }
