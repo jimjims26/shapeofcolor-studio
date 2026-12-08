@@ -22,7 +22,7 @@
     display: flex; flex-direction: column; min-height: 100dvh;
     position: relative;
   }
-  /* the background photo behind everything at 90% opacity — it shows
+  /* the background photo behind everything at 65% opacity — it shows
      through the header and footer boxes and around the cards. The tile
      is the photo stacked over its own mirror image, repeated down the
      full height of the page, so the background covers the whole grid
@@ -30,7 +30,7 @@
   body::before {
     content: ""; position: absolute; inset: 0; z-index: -1;
     background: url(assets/journal-bg-tile.jpg) center top / 100% auto repeat-y;
-    opacity: .9; pointer-events: none;
+    opacity: .65; pointer-events: none;
   }
   button { font: inherit; background: none; border: 0; cursor: pointer; color: inherit; min-height: 36px; }
   a { color: inherit; }
@@ -368,12 +368,12 @@
   </div>
 
   <div class="grid" id="grid">
-    <button class="card" data-story="re-work" data-search="re-work hoodies dummy placeholder">
+    <button class="card" data-story="malibu" data-search="malibu open fire dummy placeholder">
       <span class="frame">
-        <img src="assets/re-work.jpg" alt="Three hoodies laid flat on a grey marbled background — tan and black color-blocked, with an olive and black raglan in the center">
+        <img src="assets/malibu-open-fire-v2.jpg" alt="Dark blue underwater abstract texture, lighter toward the top and deepening to near black below">
         <span class="scrim-top"></span>
         <span class="over">
-          <h2>RE-WORK</h2>
+          <h2>Malibu: Open Fire</h2>
         </span>
       </span>
       <span class="under">
@@ -381,17 +381,17 @@
         <span class="date">12.08.26</span>
       </span>
     </button>
-    <button class="card" data-story="rj-pant" data-search="rj pant trousers dummy placeholder">
+    <button class="card" data-story="hat-o" data-search="hat-o bucket hat dummy placeholder">
       <span class="frame">
-        <img src="assets/rj-pant.jpg" alt="Black RJ pants laid flat on a pink textured stone background">
+        <img src="assets/hat-o.jpg" alt="A dark navy bucket hat seen from above, resting on green moss">
         <span class="scrim-top"></span>
         <span class="over">
-          <h2>RJ Pant</h2>
+          <h2>HAT-O</h2>
         </span>
       </span>
       <span class="under">
         <span class="desc">Dummy intro — story coming soon.</span>
-        <span class="date">12.08.26</span>
+        <span class="date">11.25.26</span>
       </span>
     </button>
     <button class="card" data-story="sewing" data-search="a year and a half of sewing process machines pants cactus leather">
@@ -433,12 +433,25 @@
         <span class="date">09.18.26</span>
       </span>
     </button>
-    <button class="card" data-story="malibu" data-search="malibu open fire dummy placeholder">
+    <button class="card" data-story="rj-pant" data-search="rj pant trousers dummy placeholder">
       <span class="frame">
-        <img src="assets/malibu-open-fire-v2.jpg" alt="Dark blue underwater abstract texture, lighter toward the top and deepening to near black below">
+        <img src="assets/rj-pant.jpg" alt="Black RJ pants laid flat on a pink textured stone background">
         <span class="scrim-top"></span>
         <span class="over">
-          <h2>Malibu: Open Fire</h2>
+          <h2>RJ Pant</h2>
+        </span>
+      </span>
+      <span class="under">
+        <span class="desc">Dummy intro — story coming soon.</span>
+        <span class="date">07.23.26</span>
+      </span>
+    </button>
+    <button class="card" data-story="re-work" data-search="re-work hoodies dummy placeholder">
+      <span class="frame">
+        <img src="assets/re-work.jpg" alt="Three hoodies laid flat on a grey marbled background — tan and black color-blocked, with an olive and black raglan in the center">
+        <span class="scrim-top"></span>
+        <span class="over">
+          <h2>RE-WORK</h2>
         </span>
       </span>
       <span class="under">
@@ -515,10 +528,20 @@
 
 <script>
   var stories = {
+    "hat-o": {
+      date: "11.25.26",
+      title: "HAT-O",
+      next: "sewing",
+      body: [
+        "Dummy copy — story coming soon.",
+        "This is placeholder text for the HAT-O story. The real story will replace this copy.",
+        "Dummy copy — story coming soon."
+      ]
+    },
     "re-work": {
-      date: "12.08.26",
+      date: "06.07.26",
       title: "RE-WORK",
-      next: "rj-pant",
+      next: "surf",
       body: [
         "Dummy copy — story coming soon.",
         "This is placeholder text for the RE-WORK story. The real story will replace this copy.",
@@ -556,7 +579,7 @@
     surf: {
       date: "09.05.25",
       title: "Ocean Vehicles",
-      next: "re-work",
+      next: "malibu",
       body: [
         "It all began in the formative years, with an early fascination for creating and figuring things out independently. A few tools, some foam, and an oversized imagination.",
         "With the passing of time, what started as simple curiosity gradually developed into something more.",
@@ -588,7 +611,7 @@
     european: {
       date: "09.18.26",
       title: "European Sojourn",
-      next: "malibu",
+      next: "rj-pant",
       body: [
         "Dummy copy — story coming soon.",
         "This is placeholder text for the European Sojourn story. The real story will replace this copy.",
@@ -596,9 +619,9 @@
       ]
     },
     "rj-pant": {
-      date: "12.08.26",
+      date: "07.23.26",
       title: "RJ Pant",
-      next: "sewing",
+      next: "re-work",
       body: [
         "Dummy copy — story coming soon.",
         "This is placeholder text for the RJ Pant story. The real story will replace this copy.",
@@ -606,9 +629,9 @@
       ]
     },
     malibu: {
-      date: "06.07.26",
+      date: "12.08.26",
       title: "Malibu: Open Fire",
-      next: "surf",
+      next: "hat-o",
       body: [
         "Dummy copy — story coming soon.",
         "This is placeholder text for the Malibu: Open Fire story. The real story will replace this copy.",
