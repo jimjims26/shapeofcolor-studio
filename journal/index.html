@@ -128,8 +128,8 @@
   }
   .card h2 {
     margin: 0; font-family: "Public Sans", "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 700;
-    /* down 1/8 from clamp(13px, 1.7vw - 6px, 17px) */
-    font-size: clamp(11.375px, calc(1.4875vw - 5.25px), 14.875px); line-height: 1.18; letter-spacing: .1em;
+    /* 14px max, fluid curve scaled in proportion from clamp(13px, 1.7vw - 6px, 17px) */
+    font-size: clamp(10.706px, calc(1.4vw - 4.941px), 14px); line-height: 1.18; letter-spacing: .1em;
     text-transform: uppercase; text-wrap: balance;
   }
   .card .under {
