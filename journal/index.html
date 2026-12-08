@@ -132,21 +132,30 @@
     font-size: clamp(10.706px, calc(1.4vw - 4.941px), 14px); line-height: 1.18; letter-spacing: .1em;
     text-transform: uppercase; text-wrap: balance;
   }
+  /* intro and date on a single line, right-aligned on one baseline,
+     over a black backing at 25% opacity so they read clearly wherever
+     the background photo falls behind them while the photo still
+     shows through; the text stays grey. The strip is a size container
+     and the type below is sized in cqw, so even the longest intro
+     plus its date fits the one line at any card width without
+     wrapping or cutting off. */
   .card .under {
-    display: flex; flex-direction: column; align-items: flex-end;
-    gap: 1px; width: 100%; min-width: 0; flex: none; padding: 14px 4px 6px 0; text-align: right;
+    display: flex; align-items: baseline; justify-content: flex-end;
+    column-gap: 3%; width: 100%; min-width: 0; flex: none; padding: 14px 4px 6px 0; text-align: right;
+    background: rgba(0,0,0,.25);
+    container-type: inline-size;
   }
   .card .desc {
-    display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-    margin: 0; width: 100%; min-width: 0; max-width: 100%;
-    font-size: 13.5px; line-height: 1.55; color: #333; text-align: right;
+    display: block;
+    margin: 0; min-width: 0; white-space: nowrap;
+    font-size: min(13.5px, 3cqw); line-height: 1.55; color: #bbb; text-align: right;
   }
   .card:hover .desc, .card:focus-visible .desc {
-    color: #111;
+    color: #d6d6d6;
   }
   .card .date {
-    display: block; margin-right: -.14em;
-    font-size: 9.5px; letter-spacing: .14em; text-align: right;
+    display: block; flex: none; white-space: nowrap; margin-right: -.14em;
+    font-size: min(9.5px, 2.55cqw); letter-spacing: .14em; text-align: right;
     text-transform: uppercase; color: #777;
   }
 
@@ -304,8 +313,9 @@
   }
   @media (max-width: 900px) {
     .grid { grid-template-columns: minmax(0, 1fr); gap: 26px; }
-    .card .desc { font-size: 12.5px; }
-    .card .date, .story .date { font-size: 8.5px; }
+    /* card intro/date keep their fluid cqw sizes here too, so the
+       single line still fits the full-width phone card */
+    .story .date { font-size: 8.5px; }
     main { padding: 26px 16px 6px; }
     .story { padding: 26px 16px 6px; }
     .story-head { padding-top: 22px; }
