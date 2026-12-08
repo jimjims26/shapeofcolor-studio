@@ -7,14 +7,34 @@
     <link rel="icon" href="data:," />
     <title>SHAPE OF COLOR</title>
     <style>
+      :root { --edge-pad: clamp(20px, 2.2vw, 32px); }
       * { box-sizing: border-box; }
       html, body { margin: 0; padding: 0; }
-      body { background: #000; overflow: hidden; }
+      body {
+        background: #000;
+        overflow: hidden;
+        color: #fff;
+        font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+        font-size: 14px;
+        line-height: 1.5;
+      }
+      a { color: inherit; }
+      button { font: inherit; background: none; border: 0; cursor: pointer; color: inherit; }
+
+      /* The photo runs the full height of the screen, behind
+         everything — including the header and footer, so it shows
+         through their opacity. The type occupies the space between
+         them; the footer sits below all of the graphics. */
       main {
         position: fixed;
         inset: 0;
+        display: flex;
+        flex-direction: column;
         overflow: hidden;
       }
+
+      /* cover crops the photo to the frame but never distorts it —
+         the image keeps its true proportions at any viewport size */
       .photo {
         position: absolute;
         inset: 0;
@@ -23,21 +43,304 @@
         object-fit: cover;
         object-position: center;
       }
-      .type {
+      .photo-wrap {
+        position: relative;
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow: hidden;
+      }
+
+      /* ---------- HOME_NEW.png overlay, never stretched ----------
+         Both pieces are windows onto the one PNG, sized by width
+         only (background-size: N% auto), so the type always keeps
+         its true proportions and scales with the viewport. */
+      .home-overlay {
         position: absolute;
-        left: 50%;
-        top: 50%;
-        transform: translate(-50%, -50%);
-        width: min(72vw, 1100px);
-        height: auto;
-        pointer-events: none;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+      }
+      /* The header carries the footer's opaque box: black at 65%
+         opacity so the photo shows through, the same 26px of
+         padding above and below, and the branding and nav centered
+         in the height of the rectangle. */
+      .topbar {
+        flex: none;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 24px;
+        opacity: 0.65;
+        background: #000;
+        padding: max(26px, env(safe-area-inset-top, 0px)) var(--edge-pad) 26px;
+      }
+      /* SHAPE OF COLOR, cropped from the PNG's top-left
+         (x 0–1330, y 0–112 of 6301×3238), padded in from the edges
+         and sized to the journal page's branding: a 21px wordmark,
+         whose cap height is about 15px. The PNG's printed
+         SHOP | JOURNAL is cropped out so those links can be set at
+         the footer SHOP link's size. */
+      .brand {
+        flex: 0 1 auto;
+        min-width: 0;
+        width: min(177px, 42vw);
+        aspect-ratio: 1331 / 113;
+        background-image: url(assets/HOME_NEW.png);
+        background-size: 473.4% auto;
+        background-position: 0 0;
+        background-repeat: no-repeat;
+      }
+      /* SHOP | ABOUT | JOURNAL at the top-right, sized exactly like the
+         footer SHOP link (11px, same spacing and padding) */
+      .topbar nav {
+        flex: none;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .topbar nav a,
+      .topbar nav span {
+        white-space: nowrap;
+        font-size: 11px;
+        line-height: 1.4;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        text-decoration: none;
+        padding: 0;
+        display: inline-block;
+      }
+      .topbar nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+      /* The center graphic lives in the space between the top bar
+         and the footer, and stays vertically centered in it. */
+      .center-wrap {
+        flex: 1 1 auto;
+        min-height: 0;
+        display: grid;
+        place-items: center;
+        padding: 16px var(--edge-pad) var(--edge-pad);
+        container-type: size;
+      }
+      .center-group {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: clamp(32px, 7cqh, 64px);
+      }
+      /* WE MAKE THINGS … and its translations, cropped from the PNG
+         (x 1916–4383, y 1757–2784). It scales responsively: as wide
+         as the space allows, capped so the whole center group
+         always fits between the top bar and the footer. */
+      .center-graphic {
+        width: min(560px, 100%);
+        width: min(560px, 100cqw, calc((100cqh - 79px) * 2.401));
+        aspect-ratio: 2468 / 1028;
+        background-image: url(assets/HOME_NEW.png);
+        background-size: 255.3% auto;
+        background-position: 50% 79.5%;
+        background-repeat: no-repeat;
+      }
+      /* OBJECTS COMING SOON, cropped from the PNG's foot
+         (x 2534–3765, y 3163–3237) at the same size as the
+         branding above: about 15px cap height. */
+      .objects-graphic {
+        flex: none;
+        width: min(246px, 72vw);
+        aspect-ratio: 1232 / 75;
+        background-image: url(assets/HOME_NEW.png);
+        background-size: 511.4% auto;
+        background-position: 50% 100%;
+        background-repeat: no-repeat;
+      }
+
+      /* ---------- footer over the photo (no HOME link here) ----------
+         65% opacity, so the photo underneath shows through it.
+         Equal padding above and below, and every item centered on
+         the row's midline, so all the footer text sits centered in
+         the height of the translucent rectangle. */
+      footer {
+        --footer-pad-y: 26px;
+        position: relative;
+        flex: none;
+        opacity: 0.65;
+        background: #000;
+        padding: var(--footer-pad-y) var(--edge-pad) max(var(--footer-pad-y), env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      /* signup left, copyright center, links right — all centered
+         on the one midline, halfway down the footer */
+      .foot-top {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        gap: 34px;
+      }
+      .signup { width: min(460px, 100%); }
+      /* SUBSCRIBE, field, and arrow all on the one line above the rule.
+         The 1px above the text balances the 1px rule below it, so the
+         text itself — not the block with the rule — is what centers. */
+      .signup-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 1px 0 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.9);
+      }
+      .signup label {
+        flex: none;
+        white-space: nowrap;
+        font-size: 11px;
+        line-height: 1.4;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+      .signup input {
+        flex: 1;
+        min-width: 0;
+        border: 0;
+        outline: none;
+        font: inherit;
+        font-size: 12.5px;
+        line-height: 1.4;
+        padding: 0;
+        background: transparent;
+        border-radius: 0;
+        color: #fff;
+        caret-color: #fff;
+      }
+      .signup input::placeholder {
+        color: rgba(255, 255, 255, 0.75);
+        font-size: 11px;
+        letter-spacing: 0.12em;
+      }
+      .signup button {
+        flex: none;
+        white-space: nowrap;
+        font-size: 11px;
+        line-height: 1.4;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        padding: 0;
+      }
+      .signup button:hover { text-decoration: underline; text-underline-offset: 4px; }
+      .foot-links { display: flex; flex-wrap: wrap; gap: 8px 20px; justify-self: end; }
+      .foot-links a,
+      .foot-links span {
+        font-size: 11px;
+        line-height: 1.4;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        text-decoration: none;
+        padding: 0;
+        display: inline-block;
+      }
+      .foot-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
+      /* centered on the same midline as the signup and the links */
+      .copyright { font-size: 12.5px; line-height: 1.4; text-align: center; white-space: nowrap; text-transform: uppercase; }
+
+      a:focus-visible,
+      button:focus-visible,
+      .signup input:focus-visible {
+        outline: 1px solid #fff;
+        outline-offset: 3px;
+      }
+      @media (max-width: 640px) {
+        footer { --footer-pad-y: 22px; }
+        .topbar {
+          padding-top: max(22px, env(safe-area-inset-top, 0px));
+          padding-bottom: 22px;
+        }
+        .foot-top { grid-template-columns: 1fr; gap: 14px; }
+        .foot-links { padding-top: 0; justify-self: start; }
+        .copyright { padding-top: 0; order: 3; }
+        /* keep the whole signup on its one line at phone width */
+        .signup-row { gap: 8px; }
+        .signup label { font-size: 10px; letter-spacing: 0.08em; }
+        .signup input::placeholder { font-size: 10px; letter-spacing: 0.06em; }
+        .signup button { font-size: 10px; letter-spacing: 0.12em; }
+      }
+      @media (max-width: 380px) {
+        .signup-row { gap: 6px; }
+        .signup label { font-size: 9px; letter-spacing: 0.05em; }
+        .signup input::placeholder { font-size: 9px; letter-spacing: 0.03em; }
+        .signup button { font-size: 9px; letter-spacing: 0.08em; }
       }
     </style>
   </head>
   <body>
     <main>
-      <img class="photo" src="assets/splash.jpg" alt="Black-and-white underwater photograph of a swimmer breaking the surface of a tiled pool" />
-      <img class="type" src="assets/type.png" alt="We make things — same same same but different, in English, Vietnamese, Japanese, and Indonesian" />
+      <img
+        class="photo"
+        src="assets/splash.jpg"
+        alt="Black-and-white underwater photograph of a swimmer breaking the surface of a tiled pool"
+      />
+      <section class="photo-wrap">
+        <div class="home-overlay">
+          <div class="topbar">
+            <div class="brand" role="img" aria-label="Shape of Color"></div>
+            <nav aria-label="Shape of Color">
+              <a href="#">SHOP</a>
+              <span aria-hidden="true">|</span>
+              <a href="#">ABOUT</a>
+              <span aria-hidden="true">|</span>
+              <a href="#">JOURNAL</a>
+            </nav>
+          </div>
+          <div class="center-wrap">
+            <div
+              class="center-group"
+              role="img"
+              aria-label="We make things, same same same but different, in English, Vietnamese, Japanese, and Indonesian. Objects coming soon."
+            >
+              <div class="center-graphic" aria-hidden="true"></div>
+              <div class="objects-graphic" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <div class="foot-top">
+          <div class="signup">
+            <form id="signupForm">
+              <div class="signup-row">
+                <label for="signupEmail">SUBSCRIBE :</label>
+                <input
+                  id="signupEmail"
+                  type="email"
+                  aria-label="Enter your email here"
+                  required
+                />
+                <button type="submit" aria-label="Subscribe">&rarr;</button>
+              </div>
+            </form>
+          </div>
+          <div class="copyright">© <span id="year">2026</span> SHAPE OF COLOR</div>
+          <div class="foot-links">
+            <a href="#">SHOP</a>
+            <a href="#">TERMS</a>
+            <a href="#">CONTACT</a>
+          </div>
+        </div>
+      </footer>
     </main>
+
+    <script>
+      /* email signup composes a message rather than faking a subscription, as on the journal page */
+      document.getElementById("signupForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var email = document.getElementById("signupEmail").value.trim();
+        if (!email) return;
+        window.location.href =
+          "mailto:info@jimmypham.net?subject=" +
+          encodeURIComponent("Shape of Color journal") +
+          "&body=" +
+          encodeURIComponent("Please add " + email + " to the Shape of Color journal list.");
+      });
+
+      document.getElementById("year").textContent = new Intl.DateTimeFormat("en-US", {
+        timeZone: "America/New_York",
+        year: "numeric",
+      }).format(new Date());
+    </script>
   </body>
 </html>
