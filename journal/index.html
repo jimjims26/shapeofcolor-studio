@@ -121,9 +121,12 @@
     position: absolute; inset: 0;
     background: linear-gradient(to bottom, rgba(0,0,0,0) 18%, rgba(0,0,0,.4) 50%, rgba(0,0,0,0) 82%);
   }
+  /* grid with a single auto column: the column is as wide as the
+     widest item in it — the title — so the date can sit flush
+     against the title's right edge (see .card .date) */
   .card .over {
     position: absolute; inset: 0; padding: 20px;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    display: grid; align-content: center; justify-items: center;
     color: #fff; text-align: center;
   }
   .card h2 {
@@ -132,9 +135,8 @@
     font-size: clamp(10.706px, calc(1.4vw - 4.941px), 14px); line-height: 1.18; letter-spacing: .1em;
     text-transform: uppercase; text-wrap: balance;
   }
-  /* intro on its own line beneath the image in black, centered;
-     the date sits on the image itself, in white, directly below
-     the centered title */
+  /* intro on its own line beneath the image in black, centered,
+     with the date in grey centered directly underneath it */
   .card .under {
     display: block; width: 100%; min-width: 0; flex: none;
     padding: 10px 0 0 0; text-align: center;
@@ -149,14 +151,10 @@
     color: #000;
   }
   .card .date {
-    /* directly below the title in the centered overlay stack; the
-       .07em shift (half the letter-spacing) offsets the trailing
-       letter-spacing so the digits themselves sit centered */
-    margin-top: 8px;
-    transform: translateX(.07em);
+    margin-top: 3px;
     display: block; white-space: nowrap;
-    font-size: 9.5px; line-height: 1; letter-spacing: .14em; text-align: center;
-    text-transform: uppercase; color: #fff;
+    font-size: 9.5px; line-height: 1; letter-spacing: .14em; text-indent: .14em;
+    text-transform: uppercase; color: #777; text-align: center;
   }
 
   /* ---------- story view: image as-is, clean type beneath ---------- */
@@ -376,11 +374,11 @@
         <span class="scrim-top"></span>
         <span class="over">
           <h2>RJ Pant</h2>
-          <span class="date">12.08.26</span>
         </span>
       </span>
       <span class="under">
         <span class="desc">Dummy intro — story coming soon.</span>
+        <span class="date">12.08.26</span>
       </span>
     </button>
     <button class="card" data-story="sewing" data-search="a year and a half of sewing process machines pants cactus leather">
@@ -389,11 +387,11 @@
         <span class="scrim-top"></span>
         <span class="over">
           <h2>A Year and a Half of Sewing</h2>
-          <span class="date">11.11.26</span>
         </span>
       </span>
       <span class="under">
         <span class="desc">Three machines sat for a year and a half.</span>
+        <span class="date">11.11.26</span>
       </span>
     </button>
     <button class="card" data-story="tote" data-search="the boat tote hoi an vietnam leather ti travel bag">
@@ -402,11 +400,11 @@
         <span class="scrim-top"></span>
         <span class="over">
           <h2>The Boat Tote</h2>
-          <span class="date">10.20.26</span>
         </span>
       </span>
       <span class="under">
         <span class="desc">I landed in Vietnam with a bag idea.</span>
+        <span class="date">10.20.26</span>
       </span>
     </button>
     <button class="card" data-story="european" data-search="european sojourn travel europe dummy placeholder">
@@ -415,11 +413,11 @@
         <span class="scrim-top"></span>
         <span class="over">
           <h2>European Sojourn</h2>
-          <span class="date">09.18.26</span>
         </span>
       </span>
       <span class="under">
         <span class="desc">Dummy intro — story coming soon.</span>
+        <span class="date">09.18.26</span>
       </span>
     </button>
     <button class="card" data-story="malibu" data-search="malibu open fire dummy placeholder">
@@ -428,11 +426,11 @@
         <span class="scrim-top"></span>
         <span class="over">
           <h2>Malibu: Open Fire</h2>
-          <span class="date">06.07.26</span>
         </span>
       </span>
       <span class="under">
         <span class="desc">Dummy intro — story coming soon.</span>
+        <span class="date">06.07.26</span>
       </span>
     </button>
     <button class="card" data-story="surf" data-search="ocean vehicles surfboards california shaping">
@@ -441,11 +439,11 @@
         <span class="scrim-top"></span>
         <span class="over">
           <h2>Ocean Vehicles</h2>
-          <span class="date">09.05.25</span>
         </span>
       </span>
       <span class="under">
         <span class="desc">Birthed out of curiosity and desire to understand and create.</span>
+        <span class="date">09.05.25</span>
       </span>
     </button>
   </div>
@@ -709,6 +707,7 @@
   document.querySelectorAll(".card").forEach(function (card) {
     card.addEventListener("click", function () { openStory(card.dataset.story); });
   });
+
   document.getElementById("backBtn").addEventListener("click", closeStory);
   document.getElementById("navJournal").addEventListener("click", function (e) {
     e.preventDefault(); closeStory();
