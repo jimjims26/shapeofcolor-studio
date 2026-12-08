@@ -6,9 +6,13 @@
     <meta name="color-scheme" content="dark" />
     <link rel="icon" href="data:," />
     <title>SHAPE OF COLOR</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@700&display=swap" rel="stylesheet" />
     <style>
       :root { --edge-pad: clamp(20px, 2.2vw, 32px); }
       * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
       html, body { margin: 0; padding: 0; }
       body {
         background: #000;
@@ -50,10 +54,10 @@
         overflow: hidden;
       }
 
-      /* ---------- HOME_NEW.png overlay, never stretched ----------
-         Both pieces are windows onto the one PNG, sized by width
-         only (background-size: N% auto), so the type always keeps
-         its true proportions and scales with the viewport. */
+      /* ---------- homepage type, real text ----------
+         Bold sans-serif all caps, the same Public Sans Bold as the
+         journal page, sized to the proportions the type has always
+         had on this page. */
       .home-overlay {
         position: absolute;
         inset: 0;
@@ -73,22 +77,26 @@
         opacity: 0.65;
         background: #000;
         padding: max(26px, env(safe-area-inset-top, 0px)) var(--edge-pad) 26px;
+        container-type: inline-size;
       }
-      /* SHAPE OF COLOR, cropped from the PNG's top-left
-         (x 0–1330, y 0–112 of 6301×3238), padded in from the edges
-         and sized to the journal page's branding: a 21px wordmark,
-         whose cap height is about 15px. The PNG's printed
-         SHOP | JOURNAL is cropped out so those links can be set at
-         the footer SHOP link's size. */
+      /* SHAPE OF COLOR at the top-left, about 15px cap height in a
+         15px-tall box so the bar keeps its height. On narrow
+         screens the type shrinks to fit beside the nav, the way
+         the old graphic did: the bar's width less the nav and gap,
+         divided by the wordmark's width in ems. */
       .brand {
-        flex: 0 1 auto;
-        min-width: 0;
-        width: min(177px, 42vw);
-        aspect-ratio: 1331 / 113;
-        background-image: url(assets/HOME_NEW.png);
-        background-size: 473.4% auto;
-        background-position: 0 0;
-        background-repeat: no-repeat;
+        flex: none;
+        height: 15px;
+        display: flex;
+        align-items: center;
+        font-family: "Public Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+        font-weight: 700;
+        font-size: 20.5px;
+        font-size: min(20.5px, calc((100cqw - 214px) / 8.85));
+        line-height: 1;
+        letter-spacing: 0;
+        text-transform: uppercase;
+        white-space: nowrap;
       }
       /* SHOP | ABOUT | JOURNAL at the top-right, sized exactly like the
          footer SHOP link (11px, same spacing and padding) */
@@ -111,7 +119,7 @@
       }
       .topbar nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
 
-      /* The center graphic lives in the space between the top bar
+      /* The center type lives in the space between the top bar
          and the footer, and stays vertically centered in it. */
       .center-wrap {
         flex: 1 1 auto;
@@ -127,30 +135,71 @@
         align-items: center;
         gap: clamp(32px, 7cqh, 64px);
       }
-      /* WE MAKE THINGS … and its translations, cropped from the PNG
-         (x 1916–4383, y 1757–2784). It scales responsively: as wide
-         as the space allows, capped so the whole center group
-         always fits between the top bar and the footer. */
-      .center-graphic {
+      /* WE MAKE THINGS … and its translations. The block keeps the
+         width and proportions it has always had — as wide as the
+         space allows, capped so the whole center group always fits
+         between the top bar and the footer — and the type inside is
+         sized in cqw, so it scales with the block exactly as the
+         old graphic did. */
+      .center-text {
         width: min(560px, 100%);
         width: min(560px, 100cqw, calc((100cqh - 79px) * 2.401));
         aspect-ratio: 2468 / 1028;
-        background-image: url(assets/HOME_NEW.png);
-        background-size: 255.3% auto;
-        background-position: 50% 79.5%;
-        background-repeat: no-repeat;
+        container-type: inline-size;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        font-family: "Public Sans", "Helvetica Neue", Helvetica, Arial, "Hiragino Sans", "Noto Sans CJK JP", sans-serif;
+        font-weight: 700;
+        text-transform: uppercase;
+        text-align: center;
       }
-      /* OBJECTS COMING SOON, cropped from the PNG's foot
-         (x 2534–3765, y 3163–3237) at the same size as the
-         branding above: about 15px cap height. */
-      .objects-graphic {
+      /* the negative top margin lifts the first line's cap top to
+         the top of the block */
+      .center-lines {
+        margin: -1.85cqw 0 0;
+        font-size: 8.7cqw;
+        font-weight: 700;
+        line-height: 1.16;
+        letter-spacing: 0.035em;
+      }
+      .center-lines span { display: block; white-space: nowrap; }
+      /* GIỐNG NHAU | 同じ同じ同じ | SAMASAMASAMA spread the full
+         width of the block, the pipes at their set positions */
+      .translations {
+        position: relative;
+        margin: 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        font-size: 2.44cqw;
+        line-height: 1.16;
+        letter-spacing: 0.015em;
+        white-space: nowrap;
+      }
+      .translations .pipe {
+        position: absolute;
+        top: 0;
+        transform: translateX(-50%);
+      }
+      .translations .pipe-1 { left: 29.6%; }
+      .translations .pipe-2 { left: 66.7%; }
+      /* OBJECTS COMING SOON at the same size as the branding above:
+         about 15px cap height, scaling with the viewport on narrow
+         screens as it always has. */
+      .objects-text {
         flex: none;
-        width: min(246px, 72vw);
-        aspect-ratio: 1232 / 75;
-        background-image: url(assets/HOME_NEW.png);
-        background-size: 511.4% auto;
-        background-position: 50% 100%;
-        background-repeat: no-repeat;
+        height: min(15px, 4.39vw);
+        display: flex;
+        align-items: center;
+        margin: 0;
+        font-family: "Public Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+        font-weight: 700;
+        font-size: min(20.5px, 6vw);
+        line-height: 1;
+        letter-spacing: 0;
+        text-transform: uppercase;
+        white-space: nowrap;
       }
 
       /* ---------- footer over the photo (no HOME link here) ----------
@@ -276,23 +325,32 @@
       <section class="photo-wrap">
         <div class="home-overlay">
           <div class="topbar">
-            <div class="brand" role="img" aria-label="Shape of Color"></div>
+            <div class="brand">Shape of Color</div>
             <nav aria-label="Shape of Color">
               <a href="#">SHOP</a>
               <span aria-hidden="true">|</span>
               <a href="#">ABOUT</a>
               <span aria-hidden="true">|</span>
-              <a href="#">JOURNAL</a>
+              <a href="/journal">JOURNAL</a>
             </nav>
           </div>
           <div class="center-wrap">
-            <div
-              class="center-group"
-              role="img"
-              aria-label="We make things, same same same but different, in English, Vietnamese, Japanese, and Indonesian. Objects coming soon."
-            >
-              <div class="center-graphic" aria-hidden="true"></div>
-              <div class="objects-graphic" aria-hidden="true"></div>
+            <div class="center-group">
+              <div class="center-text">
+                <h1 class="center-lines">
+                  <span>We make things</span>
+                  <span>Same same same</span>
+                  <span>But different</span>
+                </h1>
+                <p class="translations">
+                  <span lang="vi">Giống nhau</span>
+                  <span class="pipe pipe-1">|</span>
+                  <span lang="ja">同じ同じ同じ</span>
+                  <span class="pipe pipe-2">|</span>
+                  <span>Samasamasama</span>
+                </p>
+              </div>
+              <p class="objects-text">Objects coming soon</p>
             </div>
           </div>
         </div>
