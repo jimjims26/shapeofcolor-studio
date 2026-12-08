@@ -132,26 +132,31 @@
     font-size: clamp(10.706px, calc(1.4vw - 4.941px), 14px); line-height: 1.18; letter-spacing: .1em;
     text-transform: uppercase; text-wrap: balance;
   }
-  /* intro on its own line beneath the image, date on its own line
-     below it with a 1px gap, both right-aligned 4px in from the
-     image edge, grey text directly against the background photo */
+  /* intro on its own line beneath the image in black, centered;
+     the date sits on the image itself, in white, directly below
+     the centered title */
   .card .under {
     display: block; width: 100%; min-width: 0; flex: none;
-    padding: 14px 4px 0 0; text-align: right;
+    padding: 10px 0 0 0; text-align: center;
   }
   .card .desc {
     display: block;
     margin: 0; min-width: 0; white-space: nowrap;
     overflow: hidden; text-overflow: ellipsis;
-    font-size: 13.5px; line-height: 1.55; color: #000; text-align: right;
+    font-size: 13.5px; line-height: 1.55; color: #000; text-align: center;
   }
   .card:hover .desc, .card:focus-visible .desc {
     color: #000;
   }
   .card .date {
-    display: block; white-space: nowrap; margin: 1px -.14em 0 0;
-    font-size: 9.5px; letter-spacing: .14em; text-align: right;
-    text-transform: uppercase; color: #000;
+    /* directly below the title in the centered overlay stack; the
+       .07em shift (half the letter-spacing) offsets the trailing
+       letter-spacing so the digits themselves sit centered */
+    margin-top: 8px;
+    transform: translateX(.07em);
+    display: block; white-space: nowrap;
+    font-size: 9.5px; line-height: 1; letter-spacing: .14em; text-align: center;
+    text-transform: uppercase; color: #fff;
   }
 
   /* ---------- story view: image as-is, clean type beneath ---------- */
@@ -302,10 +307,6 @@
     font-size: 12.5px; line-height: 1.4; text-align: center;
     white-space: nowrap; text-transform: uppercase;
   }
-  @media (min-width: 901px) {
-    /* reserve two title lines so a one-line title keeps the same overlay rhythm */
-    .card h2 { min-height: 2.36em; }
-  }
   @media (max-width: 900px) {
     .grid { grid-template-columns: minmax(0, 1fr); gap: 26px; }
     .story .date { font-size: 8.5px; }
@@ -375,11 +376,11 @@
         <span class="scrim-top"></span>
         <span class="over">
           <h2>RJ Pant</h2>
+          <span class="date">12.08.26</span>
         </span>
       </span>
       <span class="under">
         <span class="desc">Dummy intro — story coming soon.</span>
-        <span class="date">12.08.2026</span>
       </span>
     </button>
     <button class="card" data-story="sewing" data-search="a year and a half of sewing process machines pants cactus leather">
@@ -388,11 +389,11 @@
         <span class="scrim-top"></span>
         <span class="over">
           <h2>A Year and a Half of Sewing</h2>
+          <span class="date">11.11.26</span>
         </span>
       </span>
       <span class="under">
         <span class="desc">Three machines sat for a year and a half.</span>
-        <span class="date">11.11.2026</span>
       </span>
     </button>
     <button class="card" data-story="tote" data-search="the boat tote hoi an vietnam leather ti travel bag">
@@ -401,11 +402,11 @@
         <span class="scrim-top"></span>
         <span class="over">
           <h2>The Boat Tote</h2>
+          <span class="date">10.20.26</span>
         </span>
       </span>
       <span class="under">
         <span class="desc">I landed in Vietnam with a bag idea.</span>
-        <span class="date">10.20.2026</span>
       </span>
     </button>
     <button class="card" data-story="european" data-search="european sojourn travel europe dummy placeholder">
@@ -414,11 +415,11 @@
         <span class="scrim-top"></span>
         <span class="over">
           <h2>European Sojourn</h2>
+          <span class="date">09.18.26</span>
         </span>
       </span>
       <span class="under">
         <span class="desc">Dummy intro — story coming soon.</span>
-        <span class="date">09.18.2026</span>
       </span>
     </button>
     <button class="card" data-story="malibu" data-search="malibu open fire dummy placeholder">
@@ -427,11 +428,11 @@
         <span class="scrim-top"></span>
         <span class="over">
           <h2>Malibu: Open Fire</h2>
+          <span class="date">06.07.26</span>
         </span>
       </span>
       <span class="under">
         <span class="desc">Dummy intro — story coming soon.</span>
-        <span class="date">06.07.2026</span>
       </span>
     </button>
     <button class="card" data-story="surf" data-search="ocean vehicles surfboards california shaping">
@@ -440,11 +441,11 @@
         <span class="scrim-top"></span>
         <span class="over">
           <h2>Ocean Vehicles</h2>
+          <span class="date">09.05.25</span>
         </span>
       </span>
       <span class="under">
         <span class="desc">Birthed out of curiosity and desire to understand and create.</span>
-        <span class="date">09.05.2025</span>
       </span>
     </button>
   </div>
@@ -504,7 +505,7 @@
 <script>
   var stories = {
     sewing: {
-      date: "11.11.2026",
+      date: "11.11.26",
       title: "A Year and a Half of Sewing",
       next: "tote",
       body: [
@@ -517,7 +518,7 @@
       ]
     },
     tote: {
-      date: "10.20.2026",
+      date: "10.20.26",
       title: "The Boat Tote",
       next: "european",
       body: [
@@ -532,7 +533,7 @@
       ]
     },
     surf: {
-      date: "09.05.2025",
+      date: "09.05.25",
       title: "Ocean Vehicles",
       next: "rj-pant",
       body: [
@@ -564,7 +565,7 @@
       ]
     },
     european: {
-      date: "09.18.2026",
+      date: "09.18.26",
       title: "European Sojourn",
       next: "malibu",
       body: [
@@ -574,7 +575,7 @@
       ]
     },
     "rj-pant": {
-      date: "12.08.2026",
+      date: "12.08.26",
       title: "RJ Pant",
       next: "sewing",
       body: [
@@ -584,7 +585,7 @@
       ]
     },
     malibu: {
-      date: "06.07.2026",
+      date: "06.07.26",
       title: "Malibu: Open Fire",
       next: "surf",
       body: [
