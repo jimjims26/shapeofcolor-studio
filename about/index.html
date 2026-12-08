@@ -85,10 +85,11 @@
      other across a twelve-column grid that runs the full width of
      the page, so the imagery spreads out to the left and right
      edges instead of sitting in a contained middle column — a
-     square image at the left edge with its text low beside it, a
-     wide image pushed to the right edge and dropped below its
-     text, a portrait at the left edge with its text centred
-     against it. Body copy is regular weight; only the title and
+     square image at the left edge, a wide image pushed to the
+     right edge, a portrait at the left edge. Each section's text
+     block runs the full height of its image: the subhead sits
+     level with the top of the image and the paragraph level with
+     the bottom. Body copy is regular weight; only the title and
      section subheads are bold. */
   main {
     flex: 1 0 auto; width: 100%;
@@ -117,18 +118,33 @@
   .about-img { margin: 0; }
   .about-img img { width: 100%; height: auto; }
   /* The Studio: square photograph spread out to the left edge, wide
-     text beside it, dropped to the foot of the image */
+     text beside it */
   .img-studio { grid-column: 1 / 6; }
-  .sec-studio { grid-column: 6 / 13; align-self: end; }
+  .sec-studio { grid-column: 6 / 13; }
   /* The Work: wide text at the left edge, wide photograph spread
-     out to the right edge and set lower than the text */
-  .sec-work { grid-column: 1 / 6; align-self: start; margin-top: 20px; }
-  .img-work { grid-column: 6 / 13; margin-top: 76px; }
+     out to the right edge */
+  .sec-work { grid-column: 1 / 6; }
+  .img-work { grid-column: 6 / 13; }
   /* The Process: portrait spread out to the left edge, wide text
-     beside it, centred against the height of the image */
+     beside it */
   .img-process { grid-column: 1 / 5; }
-  .sec-process { grid-column: 5 / 13; align-self: center; }
-  /* bio-style sections: bold subhead tight to its paragraph */
+  .sec-process { grid-column: 5 / 13; }
+  /* each text block stretches the full height of its image's row,
+     subhead at the top and paragraph at the bottom, so the top of
+     the text sits level with the top of the image and the bottom
+     of the text level with the bottom of the image. text-box
+     trims the line-height's half-leading off the subhead's cap
+     height and the paragraph's baseline, so the lettering itself,
+     not just its line box, is level with the image edges. */
+  @media (min-width: 761px) {
+    .about-section {
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .about-section h2 { text-box: trim-both cap alphabetic; }
+    .about-section p { text-box: trim-both cap alphabetic; }
+  }
+  /* bio-style sections: bold subhead, with a minimum gap to its
+     paragraph when the text is as tall as its image */
   .about-section h2 {
     margin: 0 0 12px; font-weight: 700;
     font-size: inherit; line-height: inherit; letter-spacing: .1em;
