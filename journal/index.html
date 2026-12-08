@@ -67,6 +67,7 @@
   header nav a, header nav span {
     white-space: nowrap; font-size: 11px; line-height: 1.4;
     letter-spacing: .16em; text-transform: uppercase; text-decoration: none; padding: 0;
+    display: inline-block;
   }
   header nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
   header a:focus-visible, header button:focus-visible,
@@ -284,16 +285,6 @@
     font-size: 12.5px; line-height: 1.4; text-align: center;
     white-space: nowrap; text-transform: uppercase;
   }
-  /* the SHAPE OF COLOR branding matches the homepage wordmark exactly
-     wherever it appears — same Public Sans Bold, 20.5px, letter-spacing 0
-     as the header wordmark above (the header and footer are shared by
-     the grid and every article view, so this covers the whole journal) */
-  .copyright .brand {
-    font-family: "Public Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
-    font-weight: 700; font-size: 20.5px; line-height: 1;
-    letter-spacing: 0; text-transform: uppercase;
-  }
-
   @media (min-width: 901px) {
     /* reserve two title lines so a one-line title keeps the same overlay rhythm */
     .card h2 { min-height: 2.36em; }
@@ -302,9 +293,6 @@
     .grid { grid-template-columns: minmax(0, 1fr); gap: 26px; }
     .card .desc { font-size: 12.5px; }
     .card .date, .story .date { font-size: 8.5px; }
-    header { padding-top: max(22px, env(safe-area-inset-top, 0px)); padding-bottom: 22px; gap: 16px; }
-    header nav { gap: 6px; }
-    header nav a, header nav span { font-size: 10px; letter-spacing: .1em; }
     main { padding: 26px 16px 6px; }
     .story { padding: 26px 16px 6px; }
     .story-head { padding-top: 22px; }
@@ -319,6 +307,13 @@
     .lightbox .lb-caption { padding: 8px 16px 18px; }
   }
   @media (max-width: 640px) {
+    /* the homepage header's only small-screen change: 22px of padding
+       above and below instead of 26px — wordmark, nav size and spacing,
+       bar background and opacity stay exactly as on desktop */
+    header {
+      padding-top: max(22px, env(safe-area-inset-top, 0px));
+      padding-bottom: 22px;
+    }
     footer { --footer-pad-y: 22px; }
     .foot-top { grid-template-columns: 1fr; gap: 14px; }
     .foot-links { justify-self: start; }
@@ -482,7 +477,7 @@
         </div>
       </form>
     </div>
-    <div class="copyright">© <span id="year">2026</span> <span class="brand">Shape of Color</span></div>
+    <div class="copyright">© <span id="year">2026</span> SHAPE OF COLOR</div>
     <div class="foot-links">
       <a href="#">SHOP</a>
       <a href="#">TERMS</a>
