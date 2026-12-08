@@ -38,8 +38,9 @@
 
   /* ---------- header, same as the SHAPE OF COLOR homepage ----------
      Black bar at 65% opacity, sticky, so the background photo (and
-     the cards scrolling under it) shows through. Branding left,
-     SHOP | ABOUT | JOURNAL right, centered in the height of the bar.
+     the cards scrolling under it) shows through. Branding on the
+     left, SHOP | ABOUT | JOURNAL on the right, both centered in the
+     height of the bar.
      The bar is a size container so the wordmark's fluid sizing below
      resolves exactly as it does on the homepage. */
   header {
@@ -49,18 +50,20 @@
     display: flex; justify-content: space-between; align-items: center; gap: 24px;
     padding: max(26px, env(safe-area-inset-top, 0px)) var(--edge-pad) 26px;
   }
-  /* the homepage branding, exactly: Public Sans Bold at 20.5px (about
+  /* the homepage branding: Public Sans Bold at 20.5px (about
      15px cap height) in a 15px-tall box so the bar keeps its height,
-     letter-spacing 0. On narrow screens the type shrinks to fit beside
-     the nav, the way the homepage graphic does: the bar's width less
-     the nav and gap, divided by the wordmark's width in ems. */
+     with the letters tracked about 1.5px wider than the homepage's.
+     On narrow screens the type shrinks to fit beside the nav, the way
+     the homepage graphic does: the bar's width less the nav, gap, and
+     the extra tracking, divided by the wordmark's width in ems. */
   .wordmark {
     flex: none; height: 15px; display: flex; align-items: center;
     font-family: "Public Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
     font-weight: 700;
     font-size: 20.5px;
-    font-size: min(20.5px, calc((100cqw - 214px) / 8.85));
-    line-height: 1; letter-spacing: 0; text-transform: uppercase;
+    font-size: min(20.5px, calc((100cqw - 235px) / 8.85));
+    line-height: 1; letter-spacing: 1.5px; margin-right: -1.5px;
+    text-transform: uppercase;
     white-space: nowrap; padding: 0; min-height: 0; text-align: left; text-decoration: none;
   }
   header nav { flex: none; display: flex; align-items: center; gap: 8px; }
@@ -239,13 +242,15 @@
   .story .next button:hover { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
 
   /* ---------- footer, same as the SHAPE OF COLOR homepage ----------
-     Black box at 65% opacity so the background photo shows through.
-     Equal padding above and below, and every item centered on the
-     row's midline, so all the footer text sits centered in the
-     height of the translucent rectangle. */
+     The whole footer at 65% opacity over a black box, exactly like
+     the homepage (and the header above), so the background photo
+     shows through the rectangle and the text alike. Equal padding
+     above and below, and every item centered on the row's midline,
+     so all the footer text sits centered in the height of the
+     translucent rectangle. */
   footer {
     --footer-pad-y: 26px;
-    margin-top: 70px; color: #fff; background: rgba(0,0,0,.65);
+    margin-top: 70px; color: #fff; opacity: 0.65; background: #000;
     padding: var(--footer-pad-y) var(--edge-pad)
       max(var(--footer-pad-y), env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
   }
