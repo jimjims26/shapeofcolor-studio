@@ -20,12 +20,16 @@
     /* column layout at least one viewport tall, so the footer
        sits flush with the bottom even on a short page */
     display: flex; flex-direction: column; min-height: 100dvh;
+    position: relative;
   }
-  /* the background photo, fixed behind everything at 90% opacity —
-     it shows through the header and footer boxes and around the cards */
+  /* the background photo behind everything at 90% opacity — it shows
+     through the header and footer boxes and around the cards. The tile
+     is the photo stacked over its own mirror image, repeated down the
+     full height of the page, so the background covers the whole grid
+     however tall it grows, with no visible seam. */
   body::before {
-    content: ""; position: fixed; inset: 0; z-index: -1;
-    background: url(assets/journal-bg.jpg) center / cover no-repeat;
+    content: ""; position: absolute; inset: 0; z-index: -1;
+    background: url(assets/journal-bg-tile.jpg) center top / 100% auto repeat-y;
     opacity: .9; pointer-events: none;
   }
   button { font: inherit; background: none; border: 0; cursor: pointer; color: inherit; min-height: 36px; }
@@ -33,18 +37,30 @@
   img { display: block; max-width: 100%; }
 
   /* ---------- header, same as the SHAPE OF COLOR homepage ----------
-     Black box at 65% opacity, sticky, so the background photo (and
+     Black bar at 65% opacity, sticky, so the background photo (and
      the cards scrolling under it) shows through. Branding left,
-     SHOP | ABOUT | JOURNAL right, centered in the height of the bar. */
+     SHOP | ABOUT | JOURNAL right, centered in the height of the bar.
+     The bar is a size container so the wordmark's fluid sizing below
+     resolves exactly as it does on the homepage. */
   header {
     position: sticky; top: 0; z-index: 40; color: #fff;
-    background: rgba(0,0,0,.65);
+    opacity: 0.65; background: #000;
+    container-type: inline-size;
     display: flex; justify-content: space-between; align-items: center; gap: 24px;
     padding: max(26px, env(safe-area-inset-top, 0px)) var(--edge-pad) 26px;
   }
+  /* the homepage branding, exactly: Public Sans Bold at 20.5px (about
+     15px cap height) in a 15px-tall box so the bar keeps its height,
+     letter-spacing 0. On narrow screens the type shrinks to fit beside
+     the nav, the way the homepage graphic does: the bar's width less
+     the nav and gap, divided by the wordmark's width in ems. */
   .wordmark {
-    font-family: "Public Sans", "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 700;
-    font-size: 21px; line-height: 1; letter-spacing: .14em; text-transform: uppercase;
+    flex: none; height: 15px; display: flex; align-items: center;
+    font-family: "Public Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-weight: 700;
+    font-size: 20.5px;
+    font-size: min(20.5px, calc((100cqw - 214px) / 8.85));
+    line-height: 1; letter-spacing: 0; text-transform: uppercase;
     white-space: nowrap; padding: 0; min-height: 0; text-align: left; text-decoration: none;
   }
   header nav { flex: none; display: flex; align-items: center; gap: 8px; }
@@ -67,13 +83,23 @@
     position: absolute; width: 1px; height: 1px; overflow: hidden;
     clip-path: inset(50%); white-space: nowrap;
   }
-  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px 18px; align-items: stretch; }
+  /* minmax(0, 1fr) keeps every column exactly the same width at any
+     viewport size — a plain 1fr lets a card's content (a long intro
+     line, a large photo) force its column wider than the others, so
+     those images render bigger. With equal columns, the full-width
+     cards and their 3/4 frames scale uniformly, all the same size. */
+  .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 26px 13.5px; align-items: start; }
   .card {
-    text-align: left; padding: 0; width: 100%; height: 100%;
+    text-align: left; padding: 0; width: 100%; min-width: 0;
+    justify-self: center; margin-inline: auto;
     display: flex; flex-direction: column; justify-content: flex-start;
   }
-  .card .frame { display: block; position: relative; overflow: hidden; background: #f2f2f2; aspect-ratio: 3 / 4; }
+  .card .frame {
+    display: block; position: relative; overflow: hidden; background: #f2f2f2;
+    width: 100%; flex: none; aspect-ratio: 3 / 4;
+  }
   .card img {
+    position: absolute; inset: 0;
     width: 100%; height: 100%; object-fit: cover;
     transition: transform .8s cubic-bezier(.19,1,.22,1);
   }
@@ -94,11 +120,11 @@
   }
   .card .under {
     display: flex; flex-direction: column; align-items: flex-end;
-    gap: 1px; width: 100%; padding: 4px 4px 0 0; text-align: right;
+    gap: 1px; width: 100%; min-width: 0; flex: none; padding: 14px 4px 6px 0; text-align: right;
   }
   .card .desc {
     display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-    margin: 0; min-width: 0; max-width: 100%;
+    margin: 0; width: 100%; min-width: 0; max-width: 100%;
     font-size: 13.5px; line-height: 1.55; color: #333; text-align: right;
   }
   .card:hover .desc, .card:focus-visible .desc {
@@ -264,12 +290,10 @@
     .card h2 { min-height: 2.36em; }
   }
   @media (max-width: 900px) {
-    .grid { grid-template-columns: 1fr; gap: 44px; }
-    .card .frame { aspect-ratio: 4 / 5; }
+    .grid { grid-template-columns: minmax(0, 1fr); gap: 26px; }
     .card .desc { font-size: 12.5px; }
     .card .date, .story .date { font-size: 8.5px; }
     header { padding-top: max(22px, env(safe-area-inset-top, 0px)); padding-bottom: 22px; gap: 16px; }
-    .wordmark { font-size: 15px; letter-spacing: .08em; }
     header nav { gap: 6px; }
     header nav a, header nav span { font-size: 10px; letter-spacing: .1em; }
     main { padding: 26px 16px 6px; }
@@ -300,9 +324,6 @@
     .signup label { font-size: 9px; letter-spacing: .05em; }
     .signup input::placeholder { font-size: 9px; letter-spacing: .03em; }
     .signup button { font-size: 9px; letter-spacing: .08em; }
-  }
-  @media (max-width: 340px) {
-    .wordmark { font-size: 13px; }
   }
   @media (prefers-reduced-motion: reduce) {
     .card img, .story .gallery .thumb img { transition: none; }
@@ -341,7 +362,19 @@
         <span class="date">12.07.2026</span>
       </span>
     </button>
-
+    <button class="card" data-story="rj-pant" data-search="rj pant trousers dummy placeholder">
+      <span class="frame">
+        <img src="assets/rj-pant.jpg" alt="Placeholder photograph from jimmypham.net of dark rippled water scattered with fallen leaves">
+        <span class="scrim-top"></span>
+        <span class="over">
+          <h2>RJ Pant</h2>
+        </span>
+      </span>
+      <span class="under">
+        <span class="desc">Dummy intro — story coming soon.</span>
+        <span class="date">11.11.2026</span>
+      </span>
+    </button>
     <button class="card" data-story="tote" data-search="the boat tote hoi an vietnam leather ti travel bag">
       <span class="frame">
         <img src="assets/asset-12e057229206.jpg" alt="Abstract placeholder photograph of black-and-white rippled sand, from jimmypham.net">
@@ -355,7 +388,32 @@
         <span class="date">10.20.2026</span>
       </span>
     </button>
-
+    <button class="card" data-story="european" data-search="european sojourn travel europe dummy placeholder">
+      <span class="frame">
+        <img src="assets/european-sojourn.jpg" alt="Placeholder photograph from jimmypham.net of layered mountain ridges fading into muted blue-grey haze">
+        <span class="scrim-top"></span>
+        <span class="over">
+          <h2>European Sojourn</h2>
+        </span>
+      </span>
+      <span class="under">
+        <span class="desc">Dummy intro — story coming soon.</span>
+        <span class="date">09.18.2026</span>
+      </span>
+    </button>
+    <button class="card" data-story="malibu" data-search="malibu open fire dummy placeholder">
+      <span class="frame">
+        <img src="assets/malibu-open-fire.jpg" alt="Placeholder photograph from jimmypham.net of pale salt crust texture edging rust-red water">
+        <span class="scrim-top"></span>
+        <span class="over">
+          <h2>Malibu: Open Fire</h2>
+        </span>
+      </span>
+      <span class="under">
+        <span class="desc">Dummy intro — story coming soon.</span>
+        <span class="date">06.07.2026</span>
+      </span>
+    </button>
     <button class="card" data-story="surf" data-search="ocean vehicles surfboards california shaping">
       <span class="frame">
         <img src="assets/asset-92789fe6a36d.jpg" alt="Abstract placeholder photograph of sea foam and dark water from above, from jimmypham.net">
@@ -431,7 +489,7 @@
       title: "A Year and a Half of Sewing",
       img: "assets/asset-d8acaa3d2f54.jpg",
       alt: "Abstract placeholder photograph of wind-folded sand dunes in warm tan tones, from jimmypham.net",
-      next: "tote",
+      next: "rj-pant",
       body: [
         "It began somewhere in the summer of 2023. A seed was planted in passing by a contemporary. My proximity to design was evident, and curiosity was being encouraged.\nIn time, the thought took hold. Slowly. Three machines in California. Three machines in New York. For the better part of a year, they sat collecting dust. An idea waiting for the right conditions to take shape.",
         "The initial encounters were less than favorable. Failure, frustration, and constant troubleshooting became part of the early internal dialogue. There were moments when sending the machines off to an early grave seemed like the reasonable thing to do.",
@@ -446,7 +504,7 @@
       title: "The Boat Tote",
       img: "assets/asset-12e057229206.jpg",
       alt: "Abstract placeholder photograph of black-and-white rippled sand, from jimmypham.net",
-      next: "surf",
+      next: "european",
       body: [
         "I landed in Vietnam a little over a year ago with a few ideas circulating in the back of my mind and roughly three months of sewing behind me. My fourth time in the country, I had labels commissioned, but a deeper curiosity was taking shape: the prospect of developing a bag.",
         "Through a friend, I was sent to a leather craftsperson in the center of the country with only six days to create. After connecting, we stopped at a leather remnant shop — piles of seconds, imperfect hides, and discarded materials. After some digging, we walked out with two tonal hides.",
@@ -491,6 +549,42 @@
         ["assets/asset-fb6a3122bc1d.jpg", "Two men standing with a yellow surfboard on a street"],
         ["assets/asset-3ca58832a1c1.jpg", "A cream-colored surfboard lying on pavement"],
         ["assets/asset-a1eb39f93336.jpg", "A white surfboard lying on sandy ground"]
+      ]
+    },
+    european: {
+      date: "09.18.2026",
+      title: "European Sojourn",
+      img: "assets/european-sojourn.jpg",
+      alt: "Placeholder photograph from jimmypham.net of layered mountain ridges fading into muted blue-grey haze",
+      next: "malibu",
+      body: [
+        "Dummy copy — story coming soon.",
+        "This is placeholder text for the European Sojourn story. The real story will replace this copy.",
+        "Dummy copy — story coming soon."
+      ]
+    },
+    "rj-pant": {
+      date: "11.11.2026",
+      title: "RJ Pant",
+      img: "assets/rj-pant.jpg",
+      alt: "Placeholder photograph from jimmypham.net of dark rippled water scattered with fallen leaves",
+      next: "tote",
+      body: [
+        "Dummy copy — story coming soon.",
+        "This is placeholder text for the RJ Pant story. The real story will replace this copy.",
+        "Dummy copy — story coming soon."
+      ]
+    },
+    malibu: {
+      date: "06.07.2026",
+      title: "Malibu: Open Fire",
+      img: "assets/malibu-open-fire.jpg",
+      alt: "Placeholder photograph from jimmypham.net of pale salt crust texture edging rust-red water",
+      next: "surf",
+      body: [
+        "Dummy copy — story coming soon.",
+        "This is placeholder text for the Malibu: Open Fire story. The real story will replace this copy.",
+        "Dummy copy — story coming soon."
       ]
     }
   };
