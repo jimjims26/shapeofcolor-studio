@@ -82,13 +82,16 @@
      Non-linear and asymmetric, as on that page: the title sits left
      with the intro in a column far to its right, then each section's
      text and its esoteric Elements photograph are offset from each
-     other across a wide twelve-column grid — a square image at the
-     left edge with its text low beside it, a wide image pushed to
-     the right edge and dropped below its text, a portrait indented
-     from the left with its text centred against it. Body copy is
-     regular weight; only the title and section subheads are bold. */
+     other across a twelve-column grid that runs the full width of
+     the page, so the imagery spreads out to the left and right
+     edges instead of sitting in a contained middle column — a
+     square image at the left edge with its text low beside it, a
+     wide image pushed to the right edge and dropped below its
+     text, a portrait at the left edge with its text centred
+     against it. Body copy is regular weight; only the title and
+     section subheads are bold. */
   main {
-    flex: 1 0 auto; width: 100%; max-width: 1360px; margin: 0 auto;
+    flex: 1 0 auto; width: 100%;
     padding: 54px var(--edge-pad) 10px; text-align: left;
   }
   .about-grid {
@@ -107,21 +110,24 @@
     font-size: clamp(13px, calc(1.7vw - 6px), 17px); line-height: 1.18; letter-spacing: .1em;
     text-transform: uppercase; text-wrap: balance;
   }
-  .about-intro { grid-column: 8 / 12; padding-top: 4px; }
+  /* text blocks run wide across the grid — out to the right edge
+     and up against the imagery — rather than sitting in narrow,
+     near-square columns */
+  .about-intro { grid-column: 6 / 13; padding-top: 4px; }
   .about-img { margin: 0; }
   .about-img img { width: 100%; height: auto; }
-  /* The Studio: square photograph at the left edge, text in a column
-     to the right, dropped to the foot of the image */
-  .img-studio { grid-column: 1 / 5; }
-  .sec-studio { grid-column: 7 / 11; align-self: end; }
-  /* The Work: text indented from the left, wide photograph pushed to
-     the right edge and set lower than the text */
-  .sec-work { grid-column: 2 / 6; align-self: start; margin-top: 20px; }
-  .img-work { grid-column: 7 / 13; margin-top: 76px; }
-  /* The Process: portrait indented from the left, text to the right
-     and centred against the height of the image */
-  .img-process { grid-column: 2 / 5; }
-  .sec-process { grid-column: 7 / 11; align-self: center; }
+  /* The Studio: square photograph spread out to the left edge, wide
+     text beside it, dropped to the foot of the image */
+  .img-studio { grid-column: 1 / 6; }
+  .sec-studio { grid-column: 6 / 13; align-self: end; }
+  /* The Work: wide text at the left edge, wide photograph spread
+     out to the right edge and set lower than the text */
+  .sec-work { grid-column: 1 / 6; align-self: start; margin-top: 20px; }
+  .img-work { grid-column: 6 / 13; margin-top: 76px; }
+  /* The Process: portrait spread out to the left edge, wide text
+     beside it, centred against the height of the image */
+  .img-process { grid-column: 1 / 5; }
+  .sec-process { grid-column: 5 / 13; align-self: center; }
   /* bio-style sections: bold subhead tight to its paragraph */
   .about-section h2 {
     margin: 0 0 12px; font-weight: 700;
@@ -129,7 +135,7 @@
     text-transform: uppercase;
   }
   .endmark {
-    grid-column: 7 / 8;
+    grid-column: 5 / 6;
     width: 7px; height: 7px; background: #111;
   }
 
@@ -182,21 +188,21 @@
     main { padding: 34px 18px 6px; }
     .about-grid { font-size: 12.5px; }
   }
-  /* on a phone the offsets stay: nothing runs the full width and no
-     two blocks share an edge — the intro and two of the sections are
-     indented, the wide photograph is pushed right, the portrait is
-     inset from both sides */
+  /* on a phone the imagery spreads to the edges too: the square and
+     the portrait run out to the left edge, the wide photograph to
+     the right, while the intro and two of the sections stay
+     indented so no two text blocks share an edge with an image */
   @media (max-width: 760px) {
     .about-grid { row-gap: 48px; column-gap: 12px; }
     .about-head { grid-column: 1 / 9; }
-    .about-intro { grid-column: 3 / 13; }
-    .img-studio { grid-column: 1 / 9; }
-    .sec-studio { grid-column: 4 / 13; }
-    .sec-work { grid-column: 1 / 11; margin-top: 0; }
-    .img-work { grid-column: 3 / 13; margin-top: 0; }
-    .img-process { grid-column: 2 / 9; }
-    .sec-process { grid-column: 4 / 13; }
-    .endmark { grid-column: 4 / 5; }
+    .about-intro { grid-column: 2 / 13; }
+    .img-studio { grid-column: 1 / 10; }
+    .sec-studio { grid-column: 2 / 13; }
+    .sec-work { grid-column: 1 / 13; margin-top: 0; }
+    .img-work { grid-column: 2 / 13; margin-top: 0; }
+    .img-process { grid-column: 1 / 9; }
+    .sec-process { grid-column: 2 / 13; }
+    .endmark { grid-column: 2 / 3; }
   }
   @media (max-width: 640px) {
     /* the homepage header's only small-screen change: 22px of padding
@@ -258,7 +264,7 @@
     </section>
 
     <figure class="about-img img-work">
-      <img src="assets/about-ocean-foam.jpg" alt="White ocean foam scattered over dark water">
+      <img src="assets/about-sand-grain.jpg" alt="Grey and black sand grain fanning out in a natural pattern">
     </figure>
 
     <figure class="about-img img-process">
