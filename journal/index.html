@@ -45,26 +45,35 @@
      resolves exactly as it does on the homepage. */
   header {
     position: sticky; top: 0; z-index: 40; color: #fff;
-    opacity: 0.5; background: #000;
-    container-type: inline-size;
+    flex: none;
     display: flex; justify-content: space-between; align-items: center; gap: 24px;
+    opacity: 0.5; background: #000;
     padding: max(26px, env(safe-area-inset-top, 0px)) var(--edge-pad) 26px;
+    container-type: inline-size;
   }
-  /* the homepage branding: Public Sans Bold at 20.5px (about
-     15px cap height) in a 15px-tall box so the bar keeps its height,
-     with the letters tracked about 1px wider than the homepage's.
-     On narrow screens the type shrinks to fit beside the nav, the way
-     the homepage graphic does: the bar's width less the nav, gap, and
-     the extra tracking, divided by the wordmark's width in ems. */
+  /* the homepage branding, rule for rule: Public Sans Bold at 20.5px
+     (about 15px cap height) in a 15px-tall box so the bar keeps its
+     height, letter-spacing 1px. On narrow screens the type shrinks
+     to fit beside the nav exactly as it does on the homepage: the
+     bar's width less 214px, divided by the wordmark's width in ems.
+     The only extra declaration is text-decoration: none, because
+     here the branding is a link home where the homepage's is plain
+     text — it keeps the link from underlining, so the two render
+     identically. */
   .wordmark {
-    flex: none; height: 15px; display: flex; align-items: center;
+    flex: none;
+    height: 15px;
+    display: flex;
+    align-items: center;
     font-family: "Public Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
     font-weight: 700;
     font-size: 20.5px;
-    font-size: min(20.5px, calc((100cqw - 235px) / 8.85));
-    line-height: 1; letter-spacing: 1px; margin-right: -1px;
+    font-size: min(20.5px, calc((100cqw - 214px) / 8.85));
+    line-height: 1;
+    letter-spacing: 1px;
     text-transform: uppercase;
-    white-space: nowrap; padding: 0; min-height: 0; text-align: left; text-decoration: none;
+    white-space: nowrap;
+    text-decoration: none;
   }
   header nav { flex: none; display: flex; align-items: center; gap: 8px; }
   header nav a, header nav span {
