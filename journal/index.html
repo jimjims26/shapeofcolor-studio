@@ -284,6 +284,15 @@
     font-size: 12.5px; line-height: 1.4; text-align: center;
     white-space: nowrap; text-transform: uppercase;
   }
+  /* the SHAPE OF COLOR branding matches the homepage wordmark exactly
+     wherever it appears — same Public Sans Bold, 20.5px, letter-spacing 0
+     as the header wordmark above (the header and footer are shared by
+     the grid and every article view, so this covers the whole journal) */
+  .copyright .brand {
+    font-family: "Public Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-weight: 700; font-size: 20.5px; line-height: 1;
+    letter-spacing: 0; text-transform: uppercase;
+  }
 
   @media (min-width: 901px) {
     /* reserve two title lines so a one-line title keeps the same overlay rhythm */
@@ -473,7 +482,7 @@
         </div>
       </form>
     </div>
-    <div class="copyright">© <span id="year">2026</span> SHAPE OF COLOR</div>
+    <div class="copyright">© <span id="year">2026</span> <span class="brand">Shape of Color</span></div>
     <div class="foot-links">
       <a href="#">SHOP</a>
       <a href="#">TERMS</a>
