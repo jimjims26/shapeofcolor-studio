@@ -3,175 +3,129 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
 <title>SHAPE OF COLOR — About</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-  :root { --edge-pad: clamp(20px, 2.2vw, 32px); }
+  :root {
+    --edge-pad: 20px;
+    --ink: #f2f1ed;
+    --muted: rgba(242,241,237,.62);
+    --hairline: rgba(242,241,237,.38);
+  }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
   body {
-    margin: 0; background: #fff; color: #111;
-    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-    font-size: 14px; line-height: 1.5;
-    /* column layout at least one viewport tall, so the footer
-       sits flush with the bottom even on a short page */
+    margin: 0; color: var(--ink); background: #222;
+    font-family: "Public Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 15px; line-height: 1.5;
     display: flex; flex-direction: column; min-height: 100dvh;
-    position: relative;
+    position: relative; isolation: isolate;
   }
-  /* the background photo behind everything at 20% opacity — the
-     ocean foam close-up, fixed to the viewport (not stretched over
-     the full page length) so it shows at screen size instead of
-     zoomed in, covering the screen and showing through the header
-     and footer boxes. */
+  /* Jimmy's film photograph behind everything */
   body::before {
+    content: ""; position: fixed; inset: 0; z-index: -2;
+    background: url(assets/film-nothing.jpg) center / cover no-repeat;
+    pointer-events: none;
+  }
+  /* dark grey layer over the photograph, semi-transparent so the
+     image shows through muted, as on the reference page's charcoal.
+     Slightly stronger than before because this photo is very bright,
+     so the off-white type stays readable over its blown-out center. */
+  body::after {
     content: ""; position: fixed; inset: 0; z-index: -1;
-    background: url(assets/about-foam.jpg) center / cover no-repeat;
-    opacity: .2; pointer-events: none;
+    background: rgba(34,34,34,.84);
+    pointer-events: none;
   }
   button { font: inherit; background: none; border: 0; cursor: pointer; color: inherit; min-height: 36px; }
   a { color: inherit; }
-  img { display: block; max-width: 100%; }
 
-  /* ---------- header, same as the SHAPE OF COLOR journal ----------
-     Black bar at 50% opacity, sticky, so the background photo shows
-     through. Branding on the left, SHOP | ABOUT | JOURNAL on the
-     right, both centered in the height of the bar. The bar is a size
-     container so the wordmark's fluid sizing resolves exactly as it
-     does on the homepage and journal. */
+  /* ---------- header, same as the homepage and journal ----------
+     Translucent dark bar, wordmark left, SHOP | ABOUT | JOURNAL
+     right. The bar is a size container so the wordmark's fluid
+     sizing resolves exactly as it does on the other pages. */
   header {
     position: sticky; top: 0; z-index: 40; color: #fff;
     flex: none;
     display: flex; justify-content: space-between; align-items: center; gap: 24px;
-    opacity: 0.5; background: #000;
+    background: rgba(0,0,0,.5);
     padding: max(26px, env(safe-area-inset-top, 0px)) var(--edge-pad) 26px;
     container-type: inline-size;
   }
-  /* Public Sans Bold at 20.5px in a 15px-tall box so the bar keeps
-     its height, letter-spacing 1px, shrinking on narrow screens to
-     fit beside the nav exactly as on the homepage and journal. */
   .wordmark {
-    flex: none;
-    height: 15px;
-    display: flex;
-    align-items: center;
-    font-family: "Public Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    flex: none; height: 15px;
+    display: flex; align-items: center;
     font-weight: 700;
     font-size: 20.5px;
     font-size: min(20.5px, calc((100cqw - 214px) / 8.85));
-    line-height: 1;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    white-space: nowrap;
-    text-decoration: none;
+    line-height: 1; letter-spacing: 1px;
+    text-transform: uppercase; white-space: nowrap; text-decoration: none;
   }
   header nav { flex: none; display: flex; align-items: center; gap: 8px; }
   header nav a, header nav span {
     white-space: nowrap; font-size: 11px; line-height: 1.4;
-    letter-spacing: .16em; text-transform: uppercase; text-decoration: none; padding: 0;
+    letter-spacing: .16em; text-transform: uppercase; text-decoration: none;
     display: inline-block;
   }
   header nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
-  header a:focus-visible, header button:focus-visible,
-  footer a:focus-visible, footer button:focus-visible,
+  header a:focus-visible, footer a:focus-visible, footer button:focus-visible,
   .signup input:focus-visible { outline: 1px solid #fff; outline-offset: 3px; }
 
-  /* ---------- about copy, after Our Legacy's Markuskyrkan page ----------
-     Non-linear and asymmetric, as on that page: the title sits left
-     with the intro in a column far to its right, then each section's
-     text and its esoteric Elements photograph are offset from each
-     other across a twelve-column grid that runs the full width of
-     the page, so the imagery spreads out to the left and right
-     edges instead of sitting in a contained middle column — a
-     square image at the left edge, a wide image pushed to the
-     right edge, a portrait at the left edge. Each section's text
-     block runs the full height of its image: the subhead sits
-     level with the top of the image and the paragraph level with
-     the bottom. Body copy is regular weight; only the title and
-     section subheads are bold. */
+  /* ---------- about copy ----------
+     Quiet and typographic, after the reference page's cleanliness
+     without its big display type: a small muted label, hairline
+     rules, generous negative space, everything left-aligned.
+     A narrow label column divided from the text by a vertical
+     hairline, echoing the reference's column rules. */
   main {
     flex: 1 0 auto; width: 100%;
-    padding: 54px var(--edge-pad) 10px; text-align: left;
+    padding: clamp(56px, 9vh, 110px) var(--edge-pad) clamp(72px, 12vh, 140px);
   }
-  .about-grid {
-    display: grid; grid-template-columns: repeat(12, 1fr);
-    column-gap: clamp(16px, 2vw, 28px);
-    row-gap: clamp(64px, 7vw, 104px);
-    font-family: "Public Sans", "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 400;
-    font-size: 13.5px; line-height: 1.9; letter-spacing: .04em;
-    text-transform: uppercase; color: #111; text-align: left;
+  .about {
+    display: grid; grid-template-columns: minmax(120px, 1fr) 3fr;
+    column-gap: clamp(28px, 4vw, 64px);
   }
-  .about-grid p { margin: 0; }
-  .about-head { grid-column: 1 / 6; }
+  .about-label {
+    border-right: 1px solid var(--hairline);
+    padding-right: clamp(20px, 3vw, 40px);
+  }
   h1 {
-    margin: 0;
-    font-family: "Public Sans", "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 700;
-    font-size: clamp(13px, calc(1.7vw - 6px), 17px); line-height: 1.18; letter-spacing: .1em;
-    text-transform: uppercase; text-wrap: balance;
+    /* same size and weight as the body copy (14px regular),
+       keeping the muted label color, caps, and letter-spacing */
+    margin: 0; font-size: 14px; font-weight: 400; line-height: 1.4;
+    letter-spacing: .16em; text-transform: uppercase; color: var(--muted);
   }
-  /* text blocks run wide across the grid — out to the right edge
-     and up against the imagery — rather than sitting in narrow,
-     near-square columns */
-  .about-intro { grid-column: 6 / 13; padding-top: 4px; }
-  .about-img { margin: 0; }
-  .about-img img { width: 100%; height: auto; }
-  /* The Studio: square photograph spread out to the left edge, wide
-     text beside it */
-  .img-studio { grid-column: 1 / 6; }
-  .sec-studio { grid-column: 6 / 13; }
-  /* The Work: wide text at the left edge, wide photograph spread
-     out to the right edge */
-  .sec-work { grid-column: 1 / 6; }
-  .img-work { grid-column: 6 / 13; }
-  /* The Process: portrait spread out to the left edge, wide text
-     beside it */
-  .img-process { grid-column: 1 / 5; }
-  .sec-process { grid-column: 5 / 13; }
-  /* each text block stretches the full height of its image's row,
-     subhead at the top and paragraph at the bottom, so the top of
-     the text sits level with the top of the image and the bottom
-     of the text level with the bottom of the image. text-box
-     trims the line-height's half-leading off the subhead's cap
-     height and the paragraph's baseline, so the lettering itself,
-     not just its line box, is level with the image edges. */
-  @media (min-width: 761px) {
-    .about-section {
-      display: flex; flex-direction: column; justify-content: space-between;
-    }
-    .about-section h2 { text-box: trim-both cap alphabetic; }
-    .about-section p { text-box: trim-both cap alphabetic; }
+  .about-copy { max-width: 680px; }
+  .about-copy p {
+    margin: 0; font-weight: 400;
+    /* matches the journal article body (.story .body on
+       shapeofcolor.studio/journal): 14px / 1.75 */
+    font-size: 14px;
+    line-height: 1.75;
+    text-align: left;
   }
-  /* bio-style sections: bold subhead, with a minimum gap to its
-     paragraph when the text is as tall as its image */
-  .about-section h2 {
-    margin: 0 0 12px; font-weight: 700;
-    font-size: inherit; line-height: inherit; letter-spacing: .1em;
-    text-transform: uppercase;
-  }
-  .endmark {
-    grid-column: 5 / 6;
-    width: 7px; height: 7px; background: #111;
+  .about-copy p + p {
+    margin-top: clamp(56px, 9vh, 104px);
+    padding-top: clamp(28px, 4.5vh, 48px);
+    border-top: 1px solid var(--hairline);
   }
 
-  /* ---------- footer, same as the SHAPE OF COLOR journal ----------
-     The whole footer at 50% opacity over a black box, so the
-     background photo shows through the rectangle and the text alike. */
+  /* ---------- footer, same elements as the journal ----------
+     Sits on the overlay with a hairline above it. */
   footer {
     --footer-pad-y: 26px;
-    margin-top: 70px; color: #fff; opacity: 0.5; background: #000;
+    border-top: 1px solid var(--hairline);
     padding: var(--footer-pad-y) var(--edge-pad)
       max(var(--footer-pad-y), env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
   }
-  /* signup left, copyright center, links right */
   .foot-top {
     display: grid; grid-template-columns: 1fr auto 1fr;
     align-items: center; gap: 34px;
   }
   .signup { width: min(460px, 100%); }
-  /* SUBSCRIBE, field, and arrow all on the one line above the rule */
   .signup-row {
     display: flex; align-items: center; gap: 10px;
     padding: 1px 0 0; border-bottom: 1px solid rgba(255,255,255,.9);
@@ -185,7 +139,6 @@
     font-size: 12.5px; line-height: 1.4; padding: 0;
     background: transparent; border-radius: 0; color: #fff; caret-color: #fff;
   }
-  .signup input::placeholder { color: rgba(255,255,255,.75); font-size: 11px; letter-spacing: .12em; }
   .signup button {
     flex: none; min-height: 0; white-space: nowrap; font-size: 11px; line-height: 1.4;
     letter-spacing: .2em; text-transform: uppercase; padding: 0;
@@ -194,53 +147,42 @@
   .foot-links { display: flex; flex-wrap: wrap; gap: 8px 20px; justify-self: end; }
   .foot-links a {
     font-size: 11px; line-height: 1.4; letter-spacing: .16em;
-    text-transform: uppercase; text-decoration: none; padding: 0; display: inline-block;
+    text-transform: uppercase; text-decoration: none; display: inline-block;
   }
   .foot-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
   .copyright {
     font-size: 12.5px; line-height: 1.4; text-align: center;
     white-space: nowrap; text-transform: uppercase;
   }
+
+  /* journal article body drops to 13.5px at this width */
   @media (max-width: 900px) {
-    main { padding: 34px 18px 6px; }
-    .about-grid { font-size: 12.5px; }
+    .about-copy p, h1 { font-size: 13.5px; }
   }
-  /* on a phone the imagery spreads to the edges too: the square and
-     the portrait run out to the left edge, the wide photograph to
-     the right, while the intro and two of the sections stay
-     indented so no two text blocks share an edge with an image */
   @media (max-width: 760px) {
-    .about-grid { row-gap: 48px; column-gap: 12px; }
-    .about-head { grid-column: 1 / 9; }
-    .about-intro { grid-column: 2 / 13; }
-    .img-studio { grid-column: 1 / 10; }
-    .sec-studio { grid-column: 2 / 13; }
-    .sec-work { grid-column: 1 / 13; margin-top: 0; }
-    .img-work { grid-column: 2 / 13; margin-top: 0; }
-    .img-process { grid-column: 1 / 9; }
-    .sec-process { grid-column: 2 / 13; }
-    .endmark { grid-column: 2 / 3; }
+    .about { grid-template-columns: 1fr; row-gap: 34px; }
+    .about-label {
+      border-right: 0; border-bottom: 1px solid var(--hairline);
+      padding: 0 0 16px;
+    }
   }
   @media (max-width: 640px) {
-    /* the homepage header's only small-screen change: 22px of padding
-       above and below instead of 26px */
     header {
       padding-top: max(22px, env(safe-area-inset-top, 0px));
       padding-bottom: 22px;
     }
+    main { padding-top: 44px; }
     footer { --footer-pad-y: 22px; }
     .foot-top { grid-template-columns: 1fr; gap: 14px; }
     .foot-links { justify-self: start; }
-    .copyright { order: 3; }
+    .copyright { order: 3; text-align: left; }
     .signup-row { gap: 8px; }
     .signup label { font-size: 10px; letter-spacing: .08em; }
-    .signup input::placeholder { font-size: 10px; letter-spacing: .06em; }
     .signup button { font-size: 10px; letter-spacing: .12em; }
   }
   @media (max-width: 380px) {
     .signup-row { gap: 6px; }
     .signup label { font-size: 9px; letter-spacing: .05em; }
-    .signup input::placeholder { font-size: 9px; letter-spacing: .03em; }
     .signup button { font-size: 9px; letter-spacing: .08em; }
   }
 </style>
@@ -259,41 +201,14 @@
 </header>
 
 <main>
-  <div class="about-grid">
-    <div class="about-head">
+  <div class="about">
+    <div class="about-label">
       <h1>About</h1>
     </div>
-
-    <p class="about-intro">Dummy text — a short introduction will live here. A few lines about Shape of Color, standing in until the real words are ready.</p>
-
-    <figure class="about-img img-studio">
-      <img src="assets/about-mountains.jpg" alt="Layered mountain ridges fading into blue-grey mist">
-    </figure>
-
-    <section class="about-section sec-studio">
-      <h2>The Studio</h2>
-      <p>Dummy text. A short paragraph will live here, under this heading, saying what the studio is and where it comes from. Placeholder copy, at this size, in this space.</p>
-    </section>
-
-    <section class="about-section sec-work">
-      <h2>The Work</h2>
-      <p>Dummy text, dummy text. A few short lines about the work itself will sit here, in the same shape as the section above. Nothing more than that.</p>
-    </section>
-
-    <figure class="about-img img-work">
-      <img src="assets/about-sand-grain.jpg" alt="Grey and black sand grain fanning out in a natural pattern">
-    </figure>
-
-    <figure class="about-img img-process">
-      <img src="assets/about-white-sand.jpg" alt="Pale ripples of wind-shaped sand">
-    </figure>
-
-    <section class="about-section sec-process">
-      <h2>The Process</h2>
-      <p>Placeholder copy to close. The finished text will replace this paragraph, keeping the heading above it and the space around it.</p>
-    </section>
-
-    <div class="endmark" aria-hidden="true"></div>
+    <div class="about-copy">
+      <p>SHAPE OF COLOR is a continuous study into the quiet ritual of making—an evolving practice born of divergence, curiosity, and sustained devotion to process. Shaped by obscure terrain, oblique encounter, and peripheral discipline, it is in a state of continual metamorphosis. At its center lies the paradox of SAME SAME SAME but different: the quiet truth that familiarity is an illusion of context, and that any form will fracture and remake itself through the lens that holds it. Moving fluidly across objects, garments, and tactile experiments, the work resists convention, tracing the latent tension between form, utility, and handcraft.</p>
+      <p>SHAPE OF COLOR exists as a vessel for accumulated fragments, fleeting encounters, and physical traces. Lineages of craft and process, gathered from both East and West, anchor an expanding body of work. Suspended between excavation and forging, ideas are worked directly into matter—yielding less a finished collection than a living archive of thought, sensation, and material study.</p>
+    </div>
   </div>
 </main>
 
