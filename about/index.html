@@ -334,8 +334,10 @@
   .soc-subscribe-box{font-weight:400;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:9999;display:none;width:750px;height:450px;max-width:calc(100vw - 32px);max-height:calc(100vh - 32px);background:transparent;color:#fff;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;padding:0;box-sizing:border-box;overflow:hidden;font-size:14px;line-height:1.75;letter-spacing:normal}
   .soc-subscribe-backdrop.soc-open,.soc-subscribe-box.soc-open{display:block}
   .soc-subscribe-box form{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center;height:100%;margin:0;background:rgba(0,0,0,.5);padding:40px;box-sizing:border-box}
-  .soc-subscribe-row{display:flex;align-items:center;gap:10px;padding:1px 0 0;border-bottom:1px solid rgba(255,255,255,.9)}
-  .soc-subscribe-row input{flex:1;min-width:0;border:0;outline:none;font:inherit;font-size:12.5px;line-height:1.4;padding:0;background:transparent;border-radius:0;color:#fff;caret-color:#fff;-webkit-tap-highlight-color:transparent}
+  .soc-subscribe-row{display:flex;align-items:baseline;gap:10px;padding:0 0 6px;border-bottom:1px solid rgba(255,255,255,.9)}
+  .soc-subscribe-row input{flex:1;min-width:0;border:0;outline:none;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:400;font-size:14px;line-height:1.4;letter-spacing:normal;padding:0;background:transparent;border-radius:0;color:#fff;caret-color:#fff;-webkit-tap-highlight-color:transparent}
+  .soc-subscribe-row input::placeholder{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:400;font-size:14px;letter-spacing:normal;color:#fff;opacity:1}
+  @media (max-width:900px){.soc-subscribe-row input,.soc-subscribe-row input::placeholder{font-size:13.5px}}
   .soc-subscribe-row input:focus{outline:none;box-shadow:none}
   .soc-subscribe-row input::selection{background:transparent;color:#fff}
   .soc-subscribe-row input:-webkit-autofill,.soc-subscribe-row input:-webkit-autofill:hover,.soc-subscribe-row input:-webkit-autofill:focus{-webkit-text-fill-color:#fff;caret-color:#fff;-webkit-box-shadow:0 0 0 1000px rgba(0,0,0,.55) inset;box-shadow:0 0 0 1000px rgba(0,0,0,.55) inset;-webkit-background-clip:text;background-clip:text;transition:background-color 9999s ease-in-out 0s}
@@ -349,7 +351,7 @@
   <button class="soc-subscribe-close" type="button" aria-label="Close">&times;</button>
   <form>
     <div class="soc-subscribe-row">
-      <input type="email" name="email" aria-label="Enter your email here" required autocomplete="off" spellcheck="false" autocapitalize="none" autocorrect="off">
+      <input type="email" name="email" placeholder="EMAIL" aria-label="Email" required autocomplete="off" spellcheck="false" autocapitalize="none" autocorrect="off">
       <button type="submit" aria-label="Subscribe">&rarr;</button>
     </div>
   </form>
