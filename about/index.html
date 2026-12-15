@@ -262,9 +262,11 @@
   .soc-contact-form form{position:relative;z-index:1;display:flex;flex-direction:column;height:100%;gap:18px;margin:0;background:rgba(0,0,0,.5);padding:40px;box-sizing:border-box}
   .soc-contact-form label{display:flex;flex-direction:column;gap:8px;font-size:11px;letter-spacing:.16em;text-transform:uppercase}
   .soc-contact-form label.soc-contact-message{flex:1}
-  .soc-contact-form input,.soc-contact-form textarea{background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.9);color:#fff;font:inherit;font-size:14px;letter-spacing:normal;text-transform:none;padding:8px 0;outline:none;border-radius:0}
+  .soc-contact-form input,.soc-contact-form textarea{background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.9);color:#fff;caret-color:#fff;font:inherit;font-size:14px;letter-spacing:normal;text-transform:none;padding:8px 0;outline:none;border-radius:0;-webkit-tap-highlight-color:transparent}
   .soc-contact-form textarea{flex:1;resize:none;line-height:1.6}
-  .soc-contact-form input:focus,.soc-contact-form textarea:focus{border-bottom-color:#fff}
+  .soc-contact-form input:focus,.soc-contact-form textarea:focus{border-bottom-color:#fff;outline:none;box-shadow:none}
+  .soc-contact-form input::selection,.soc-contact-form textarea::selection{background:transparent;color:#fff}
+  .soc-contact-form input:-webkit-autofill,.soc-contact-form input:-webkit-autofill:hover,.soc-contact-form input:-webkit-autofill:focus,.soc-contact-form textarea:-webkit-autofill,.soc-contact-form textarea:-webkit-autofill:hover,.soc-contact-form textarea:-webkit-autofill:focus{-webkit-text-fill-color:#fff;caret-color:#fff;-webkit-box-shadow:0 0 0 1000px transparent inset;box-shadow:0 0 0 1000px transparent inset;transition:background-color 9999s ease-in-out 0s}
   .soc-contact-send{align-self:flex-start;background:transparent;border:1px solid #fff;color:#fff;font:inherit;font-size:11px;letter-spacing:.16em;text-transform:uppercase;padding:12px 28px;cursor:pointer}
   .soc-contact-send:hover{background:#fff;color:#000}
   .soc-contact-close{position:absolute;z-index:2;top:14px;right:18px;background:none;border:0;color:#fff;font-size:22px;line-height:1;cursor:pointer;padding:6px}
