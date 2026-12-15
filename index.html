@@ -64,7 +64,7 @@
         display: flex;
         flex-direction: column;
       }
-      /* The header matches the journal header: black at 50%
+      /* The header matches the journal header: black at 35%
          opacity so the photo shows through, the same 26px of
          padding above and below, and the branding and nav centered
          in the height of the rectangle. */
@@ -74,8 +74,7 @@
         justify-content: space-between;
         align-items: center;
         gap: 24px;
-        opacity: 0.5;
-        background: #000;
+        background: rgba(0,0,0,.35);
         padding: max(26px, env(safe-area-inset-top, 0px)) var(--edge-pad) 26px;
         container-type: inline-size;
       }
@@ -204,7 +203,7 @@
       }
 
       /* ---------- footer over the photo (no HOME link here) ----------
-         65% opacity, so the photo underneath shows through it.
+         35% opacity, so the photo underneath shows through it.
          Equal padding above and below, and every item centered on
          the row's midline, so all the footer text sits centered in
          the height of the translucent rectangle. */
@@ -212,8 +211,7 @@
         --footer-pad-y: 26px;
         position: relative;
         flex: none;
-        opacity: 0.65;
-        background: #000;
+        background: rgba(0,0,0,.35);
         padding: var(--footer-pad-y) var(--edge-pad) max(var(--footer-pad-y), env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
       }
       /* signup left, copyright center, links right — all centered
