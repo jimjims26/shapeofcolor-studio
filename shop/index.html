@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>SHAPE OF COLOR — Shop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@700&display=swap" rel="stylesheet" />
+<style>
+  :root { --edge-pad: clamp(20px, 2.2vw, 32px); --tile:#eeeeee; }
+  * { box-sizing: border-box; }
+  html,body { margin:0; padding:0; }
+  body {
+    background:#fff; color:#111;
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    font-size:14px; line-height:1.5;
+    display:flex; flex-direction:column; min-height:100dvh;
+    position:relative;
+  }
+  a { color:inherit; }
+  img { display:block; max-width:100%; }
+
+  /* backdrop photo at 35% opacity over the white page,
+     fixed behind the header, grid, and footer */
+  body::before {
+    content:""; position:fixed; inset:0; z-index:0;
+    background:url("/assets/shop-backdrop.jpg") center/cover no-repeat center/cover no-repeat;
+    opacity:.35; pointer-events:none;
+  }
+  .grid, footer { position:relative; z-index:1; }
+
+  /* header, same as the homepage, journal, and about pages:
+     black bar at 35% opacity, sticky, wordmark left,
+     SHOP | ABOUT | JOURNAL right, centered in the bar */
+  header {
+    position:sticky; top:0; z-index:40; color:#fff; flex:none;
+    display:flex; justify-content:space-between; align-items:center; gap:24px;
+    background:rgba(0,0,0,.35);
+    padding:max(26px, env(safe-area-inset-top,0px)) var(--edge-pad) 26px;
+    container-type:inline-size;
+  }
+  .wordmark {
+    flex:none; height:15px; display:flex; align-items:center;
+    font-family:"Public Sans","Helvetica Neue",Helvetica,Arial,sans-serif;
+    font-weight:700; font-size:20.5px;
+    font-size:min(20.5px, calc((100cqw - 214px)/8.85));
+    line-height:1; letter-spacing:1px; text-transform:uppercase;
+    white-space:nowrap; text-decoration:none;
+  }
+  header nav { flex:none; display:flex; align-items:center; gap:8px; }
+  header nav a, header nav span {
+    white-space:nowrap; font-size:11px; line-height:1.4;
+    letter-spacing:.16em; text-transform:uppercase; text-decoration:none;
+    padding:0; display:inline-block;
+  }
+  header nav a:hover { text-decoration:underline; text-underline-offset:4px; }
+
+  /* products — 4 per line, image + name below, all on the same level */
+  .grid {
+    display:grid; grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:34px 14px; padding:clamp(40px,calc(3vw + 16px),56px) var(--edge-pad) 0;
+    align-items:start; align-content:start; flex:1 0 auto;
+  }
+  .card { min-width:0; }
+  .frame {
+    position:relative; overflow:hidden; background:var(--tile);
+    aspect-ratio:2/3; width:100%;
+  }
+  .frame img {
+    position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+  }
+  .name { display:block; padding-top:10px; font-size:13.5px; line-height:1.45; }
+
+  /* footer, same as the homepage, journal, and about pages:
+     black bar at 35% opacity, SUBSCRIBE left, copyright center,
+     SHOP TERMS CONTACT right, centered in the bar */
+  footer {
+    --footer-pad-y:26px;
+    margin-top:70px; color:#fff; background:rgba(0,0,0,.35);
+    padding:var(--footer-pad-y) var(--edge-pad)
+      max(var(--footer-pad-y), env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  .foot-top {
+    display:grid; grid-template-columns:1fr auto 1fr;
+    align-items:center; gap:34px;
+  }
+  .foot-links { display:flex; flex-wrap:wrap; gap:8px 20px; justify-self:end; }
+  .foot-links a {
+    font-size:11px; line-height:1.4; letter-spacing:.16em;
+    text-transform:uppercase; text-decoration:none; padding:0;
+    display:inline-block;
+  }
+  .foot-links a:hover { text-decoration:underline; text-underline-offset:4px; }
+  .copyright {
+    font-size:12.5px; line-height:1.4; text-align:center;
+    white-space:nowrap; text-transform:uppercase;
+  }
+
+  header a:focus-visible, header button:focus-visible,
+  footer a:focus-visible, footer button:focus-visible {
+    outline:1px solid #fff; outline-offset:3px;
+  }
+
+  @media (max-width:640px) {
+    .grid { gap:24px 8px; padding-top:36px; }
+    .name { font-size:10.5px; padding-top:7px; white-space:nowrap; }
+    header {
+      padding-top:max(22px, env(safe-area-inset-top,0px));
+      padding-bottom:22px;
+    }
+    footer { --footer-pad-y:22px; }
+    /* SUBSCRIBE SHOP TERMS CONTACT on one line, justified edge to
+       edge; copyright centered on the line below */
+    .foot-top {
+      display:flex; flex-wrap:wrap; align-items:center;
+      justify-content:space-between; gap:14px 0;
+    }
+    .foot-links { display:contents; }
+    .foot-links a { white-space:nowrap; }
+    .foot-links:last-child a:last-child { margin-right:-0.16em; }
+    .copyright { order:5; flex:0 0 100%; text-align:center; }
+  }
+</style>
+</head>
+<body>
+
+  <header>
+    <a class="wordmark" href="/">Shape of Color</a>
+    <nav aria-label="Shape of Color">
+      <a href="/shop" aria-current="page">SHOP</a>
+      <span aria-hidden="true">|</span>
+      <a href="/about">ABOUT</a>
+      <span aria-hidden="true">|</span>
+      <a href="/journal">JOURNAL</a>
+    </nav>
+  </header>
+
+  <main class="grid">
+    <article class="card">
+      <div class="frame">
+        <img src="/assets/product-1.jpg" alt="Dummy product image: model in a blue-grey button-up shirt and dark cropped trousers" />
+      </div>
+      <span class="name">PRODUCT I</span>
+    </article>
+
+    <article class="card">
+      <div class="frame">
+        <img src="/assets/product-2.webp" alt="Dummy product image: model in a red patterned short-sleeve shirt and dark cropped trousers" />
+      </div>
+      <span class="name">PRODUCT II</span>
+    </article>
+
+    <article class="card">
+      <div class="frame">
+        <img src="/assets/product-1.jpg" alt="Dummy product image: model in a blue-grey button-up shirt and dark cropped trousers" />
+      </div>
+      <span class="name">PRODUCT III</span>
+    </article>
+
+    <article class="card">
+      <div class="frame">
+        <img src="/assets/product-2.webp" alt="Dummy product image: model in a red patterned short-sleeve shirt and dark cropped trousers" />
+      </div>
+      <span class="name">PRODUCT IV</span>
+    </article>
+
+    <article class="card">
+      <div class="frame">
+        <img src="/assets/product-1.jpg" alt="Dummy product image: model in a blue-grey button-up shirt and dark cropped trousers" />
+      </div>
+      <span class="name">PRODUCT V</span>
+    </article>
+
+    <article class="card">
+      <div class="frame">
+        <img src="/assets/product-2.webp" alt="Dummy product image: model in a red patterned short-sleeve shirt and dark cropped trousers" />
+      </div>
+      <span class="name">PRODUCT VI</span>
+    </article>
+
+    <article class="card">
+      <div class="frame">
+        <img src="/assets/product-1.jpg" alt="Dummy product image: model in a blue-grey button-up shirt and dark cropped trousers" />
+      </div>
+      <span class="name">PRODUCT VII</span>
+    </article>
+
+    <article class="card">
+      <div class="frame">
+        <img src="/assets/product-2.webp" alt="Dummy product image: model in a red patterned short-sleeve shirt and dark cropped trousers" />
+      </div>
+      <span class="name">PRODUCT VIII</span>
+    </article>
+
+    <article class="card">
+      <div class="frame">
+        <img src="/assets/product-1.jpg" alt="Dummy product image: model in a blue-grey button-up shirt and dark cropped trousers" />
+      </div>
+      <span class="name">PRODUCT IX</span>
+    </article>
+
+    <article class="card">
+      <div class="frame">
+        <img src="/assets/product-2.webp" alt="Dummy product image: model in a red patterned short-sleeve shirt and dark cropped trousers" />
+      </div>
+      <span class="name">PRODUCT X</span>
+    </article>
+
+    <article class="card">
+      <div class="frame">
+        <img src="/assets/product-1.jpg" alt="Dummy product image: model in a blue-grey button-up shirt and dark cropped trousers" />
+      </div>
+      <span class="name">PRODUCT XI</span>
+    </article>
+
+    <article class="card">
+      <div class="frame">
+        <img src="/assets/product-2.webp" alt="Dummy product image: model in a red patterned short-sleeve shirt and dark cropped trousers" />
+      </div>
+      <span class="name">PRODUCT XII</span>
+    </article>
+  </main>
+
+  <footer>
+    <div class="foot-top">
+      <div class="foot-links" style="justify-self:start">
+        <a href="#" data-soc-subscribe>SUBSCRIBE</a>
+      </div>
+      <div class="copyright">&copy; <span id="year">2026</span> SHAPE OF COLOR</div>
+      <div class="foot-links">
+        <a href="/shop" aria-current="page">SHOP</a>
+        <a href="#" data-soc-terms>TERMS</a>
+        <a href="#" data-soc-contact>CONTACT</a>
+      </div>
+    </div>
+  </footer>
+
+<script>
+  document.getElementById("year").textContent =
+    new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", year: "numeric" }).format(new Date());
+</script>
+<!-- soc-contact-popup start -->
+<style>
+  .soc-contact-backdrop{position:fixed;inset:0;z-index:9998;display:none;cursor:pointer;background:transparent}
+  .soc-contact-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:.5}
+  .soc-contact-form{font-weight: 400;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:9999;display:none;width:750px;height:450px;max-width:calc(100vw - 32px);max-height:calc(100vh - 32px);background:transparent;color:#fff;font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;padding:0;box-sizing:border-box;overflow:hidden; font-size: 14px; line-height: 1.75; letter-spacing: normal;}
+  .soc-contact-backdrop.soc-open,.soc-contact-form.soc-open{display:block}
+  .soc-contact-form form{position:relative;z-index:1;display:flex;flex-direction:column;height:100%;gap:18px;margin:0;background:rgba(0,0,0,.5);padding:40px;box-sizing:border-box}
+  .soc-contact-form label{display:flex;flex-direction:column;gap:8px;font-weight: 400;font-size: 14px;letter-spacing: normal;text-transform:uppercase; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; line-height: 1.75;}
+  .soc-contact-form label.soc-contact-message{flex:1}
+  .soc-contact-form input,.soc-contact-form textarea{background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.9);color:#fff;caret-color:#fff;font-weight: 400;font-size: 14px;letter-spacing: normal;text-transform:none;padding:8px 0;outline:none;border-radius:0;-webkit-tap-highlight-color:transparent; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; line-height: 1.75;}
+  .soc-contact-form textarea{flex:1;resize:none;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:400;font-size:14px;line-height:1.75;letter-spacing:normal}
+  .soc-contact-form input:focus,.soc-contact-form textarea:focus{border-bottom-color:#fff;outline:none;box-shadow:none}
+  .soc-contact-form input::selection,.soc-contact-form textarea::selection{background:transparent;color:#fff}
+  .soc-contact-form input:-webkit-autofill,.soc-contact-form input:-webkit-autofill:hover,.soc-contact-form input:-webkit-autofill:focus,.soc-contact-form textarea:-webkit-autofill,.soc-contact-form textarea:-webkit-autofill:hover,.soc-contact-form textarea:-webkit-autofill:focus{-webkit-text-fill-color:#fff;caret-color:#fff;-webkit-box-shadow:0 0 0 1000px rgba(0,0,0,.55) inset;box-shadow:0 0 0 1000px rgba(0,0,0,.55) inset;-webkit-background-clip:text;background-clip:text;transition:background-color 9999s ease-in-out 0s}
+  .soc-contact-send{align-self:flex-start;background:transparent;border:1px solid #fff;color:#fff;font-weight: 400;font-size: 14px;letter-spacing: normal;text-transform:uppercase;padding:12px 28px;cursor:pointer; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; line-height: 1.75;}
+  .soc-contact-send:hover{background:#fff;color:#000}
+  .soc-contact-close{font-weight:400;position:absolute;z-index:2;top:14px;right:18px;background:none;border:0;color:#fff;font-size:22px;line-height:1;cursor:pointer;padding:6px}
+</style>
+<div class="soc-contact-backdrop" aria-hidden="true"></div>
+<div class="soc-contact-form" role="dialog" aria-modal="true" aria-label="Contact">
+  <img class="soc-contact-bg" src="/assets/contact-color.jpg" alt="">
+  <button class="soc-contact-close" type="button" aria-label="Close">&times;</button>
+  <form>
+    <label>Email<input type="email" name="email" required autocomplete="off" spellcheck="false" autocapitalize="none" autocorrect="off"></label>
+    <label class="soc-contact-message">Message<textarea name="message" required autocomplete="off" spellcheck="false" autocapitalize="none" autocorrect="off"></textarea></label>
+    <button class="soc-contact-send" type="submit">Send</button>
+  </form>
+</div>
+<script>
+(function(){
+  var backdrop=document.querySelector('.soc-contact-backdrop');
+  var box=document.querySelector('.soc-contact-form');
+  var form=box.querySelector('form');
+  var email=box.querySelector('input[name="email"]');
+  var message=box.querySelector('textarea[name="message"]');
+  function open(e){if(e)e.preventDefault();backdrop.classList.add('soc-open');box.classList.add('soc-open');email.focus();}
+  function close(){backdrop.classList.remove('soc-open');box.classList.remove('soc-open');}
+  document.querySelectorAll('[data-soc-contact]').forEach(function(a){a.addEventListener('click',open);});
+  backdrop.addEventListener('click',close);
+  box.querySelector('.soc-contact-close').addEventListener('click',close);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var body=message.value+'\n\n'+email.value;
+    window.location.href='mailto:jimjimsphoto@gmail.com?subject='+encodeURIComponent('SHAPE OF COLOR contact')+'&body='+encodeURIComponent(body);
+  });
+})();
+</script>
+<!-- soc-contact-popup end -->
+  <!-- soc-terms-popup start -->
+<style>
+  .soc-terms-backdrop{position:fixed;inset:0;z-index:9998;display:none;cursor:pointer;background:transparent}
+  .soc-terms-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:.85}
+  .soc-terms-box{font-weight: 400;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:9999;display:none;width:750px;height:450px;max-width:calc(100vw - 32px);max-height:calc(100vh - 32px);background:transparent;color:#fff;font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;padding:0;box-sizing:border-box;overflow:hidden; font-size: 14px; line-height: 1.75; letter-spacing: normal;}
+  .soc-terms-backdrop.soc-open,.soc-terms-box.soc-open{display:block}
+  .soc-terms-content{position:relative;z-index:1;height:100%;overflow-y:auto;background:rgba(0,0,0,.5);padding:40px;box-sizing:border-box;font-weight: 400;font-size: 14px;line-height: 1.75; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; letter-spacing: normal;}
+  .soc-terms-content h2{font-weight: 400;font-size: 14px;letter-spacing: normal;text-transform:uppercase;margin:0 0 12px; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; line-height: 1.75;}
+  .soc-terms-content h2:not(:first-child){margin-top:32px}
+  .soc-terms-content p{margin:0 0 12px;font-weight: 400;font-size: 14px;line-height: 1.75; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; letter-spacing: normal;}
+  @media (max-width:900px){.soc-terms-content,.soc-terms-content h2,.soc-terms-content p,.soc-contact-form label,.soc-contact-form input,.soc-contact-form textarea,.soc-contact-send{font-size:13.5px}}
+  .soc-terms-close{font-weight:400;position:absolute;z-index:2;top:14px;right:18px;background:none;border:0;color:#fff;font-size:22px;line-height:1;cursor:pointer;padding:6px}
+</style>
+<div class="soc-terms-backdrop" aria-hidden="true"></div>
+<div class="soc-terms-box" role="dialog" aria-modal="true" aria-label="Terms">
+  <img class="soc-terms-bg" src="/assets/terms-leaves.jpg" alt="">
+  <button class="soc-terms-close" type="button" aria-label="Close">&times;</button>
+  <div class="soc-terms-content">
+    <h2>All Sales Final / No Refunds</h2>
+    <p>All purchases made through shapeofcolor.studio are final. We do not accept returns, exchanges, or offer cash or card refunds once an order has been placed, except as required by applicable law.</p>
+    <h2>Damaged or Defective Items</h2>
+    <p>If your order arrives damaged, defective, or incorrect, please contact us within 7 days of delivery with your order number and photos of the issue. Upon verification, we will provide a replacement or a full refund at no additional cost to you.</p>
+  </div>
+</div>
+<script>
+(function(){
+  var backdrop=document.querySelector('.soc-terms-backdrop');
+  var box=document.querySelector('.soc-terms-box');
+  function open(e){if(e)e.preventDefault();backdrop.classList.add('soc-open');box.classList.add('soc-open');}
+  function close(){backdrop.classList.remove('soc-open');box.classList.remove('soc-open');}
+  document.querySelectorAll('[data-soc-terms]').forEach(function(a){a.addEventListener('click',open);});
+  backdrop.addEventListener('click',close);
+  box.querySelector('.soc-terms-close').addEventListener('click',close);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+})();
+</script>
+<!-- soc-terms-popup end -->
+  <!-- soc-subscribe-popup start -->
+<style>
+  .soc-subscribe-backdrop{position:fixed;inset:0;z-index:9998;display:none;cursor:pointer;background:transparent}
+  .soc-subscribe-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:.85}
+  .soc-subscribe-box{font-weight:400;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:9999;display:none;width:750px;height:450px;max-width:calc(100vw - 32px);max-height:calc(100vh - 32px);background:transparent;color:#fff;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;padding:0;box-sizing:border-box;overflow:hidden;font-size:14px;line-height:1.75;letter-spacing:normal}
+  .soc-subscribe-backdrop.soc-open,.soc-subscribe-box.soc-open{display:block}
+  .soc-subscribe-box form{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center;height:100%;margin:0;background:rgba(0,0,0,.5);padding:40px;box-sizing:border-box}
+  .soc-subscribe-row{display:flex;align-items:baseline;gap:10px;padding:0 0 6px;border-bottom:1px solid rgba(255,255,255,.9)}
+  .soc-subscribe-row input{flex:1;min-width:0;border:0;outline:none;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:400;font-size:14px;line-height:1.4;letter-spacing:normal;padding:0;background:transparent;border-radius:0;color:#fff;caret-color:#fff;-webkit-tap-highlight-color:transparent}
+  .soc-subscribe-row input::placeholder{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:400;font-size:14px;letter-spacing:normal;color:#fff;opacity:1}
+  @media (max-width:900px){.soc-subscribe-row input,.soc-subscribe-row input::placeholder{font-size:13.5px}}
+  .soc-subscribe-row input:focus{outline:none;box-shadow:none}
+  .soc-subscribe-row input::selection{background:transparent;color:#fff}
+  .soc-subscribe-row input:-webkit-autofill,.soc-subscribe-row input:-webkit-autofill:hover,.soc-subscribe-row input:-webkit-autofill:focus{-webkit-text-fill-color:#fff;caret-color:#fff;-webkit-box-shadow:0 0 0 1000px rgba(0,0,0,.55) inset;box-shadow:0 0 0 1000px rgba(0,0,0,.55) inset;-webkit-background-clip:text;background-clip:text;transition:background-color 9999s ease-in-out 0s}
+  .soc-subscribe-row button{flex:none;min-height:0;white-space:nowrap;font-size:11px;line-height:1.4;letter-spacing:.2em;text-transform:uppercase;padding:0;background:none;border:0;color:#fff;cursor:pointer;font-family:inherit}
+  .soc-subscribe-row button:hover{text-decoration:underline;text-underline-offset:4px}
+  .soc-subscribe-close{font-weight:400;position:absolute;z-index:2;top:14px;right:18px;background:none;border:0;color:#fff;font-size:22px;line-height:1;cursor:pointer;padding:6px}
+</style>
+<div class="soc-subscribe-backdrop" aria-hidden="true"></div>
+<div class="soc-subscribe-box" role="dialog" aria-modal="true" aria-label="Subscribe">
+  <img class="soc-subscribe-bg" src="/assets/terms-backdrop.jpg" alt="">
+  <button class="soc-subscribe-close" type="button" aria-label="Close">&times;</button>
+  <form>
+    <div class="soc-subscribe-row">
+      <input type="email" name="email" placeholder="EMAIL" aria-label="Email" required autocomplete="off" spellcheck="false" autocapitalize="none" autocorrect="off">
+      <button type="submit" aria-label="Subscribe">&rarr;</button>
+    </div>
+  </form>
+</div>
+<script>
+(function(){
+  var backdrop=document.querySelector('.soc-subscribe-backdrop');
+  var box=document.querySelector('.soc-subscribe-box');
+  var form=box.querySelector('form');
+  var email=box.querySelector('input[name="email"]');
+  function open(e){if(e)e.preventDefault();backdrop.classList.add('soc-open');box.classList.add('soc-open');email.focus();}
+  function close(){backdrop.classList.remove('soc-open');box.classList.remove('soc-open');}
+  document.querySelectorAll('[data-soc-subscribe]').forEach(function(a){a.addEventListener('click',open);});
+  backdrop.addEventListener('click',close);
+  box.querySelector('.soc-subscribe-close').addEventListener('click',close);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var value=email.value.trim();
+    if(!value)return;
+    window.location.href='mailto:jimjimsphoto@gmail.com?subject='+encodeURIComponent('SHAPE OF COLOR subscribe')+'&body='+encodeURIComponent(value);
+  });
+})();
+</script>
+<!-- soc-subscribe-popup end -->
+</body>
+</html>
