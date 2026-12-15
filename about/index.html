@@ -90,7 +90,9 @@
   }
   .about-label {
     border-right: 1px solid var(--hairline);
-    padding-right: clamp(20px, 3vw, 40px);
+    /* ABOUT sits close to the line, mirroring the paragraph gap */
+    text-align: right;
+    padding-right: clamp(28px, 4vw, 64px);
   }
   h1 {
     /* same size and weight as the body copy (14px regular),
