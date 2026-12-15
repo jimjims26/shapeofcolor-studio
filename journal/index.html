@@ -16,12 +16,11 @@
   body {
     margin: 0; background: #fff; color: #111;
     font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-    font-size: 14px; line-height: 1.5;
+    font-size: 14px; line-height: 1.75;
     /* column layout at least one viewport tall, so the footer
        sits flush with the bottom even on a short page */
     display: flex; flex-direction: column; min-height: 100dvh;
-    position: relative;
-  }
+    position: relative; font-weight: 400; letter-spacing: normal;}
   /* the background photo behind everything at 65% opacity — it shows
      through the header and footer boxes and around the cards. The tile
      is the photo stacked over its own mirror image, repeated down the
@@ -126,9 +125,9 @@
     color: #fff; text-align: center;
   }
   .card h2 {
-    margin: 0; font-family: "Public Sans", "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 700;
+    margin: 0; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 400;
     /* 14px max, fluid curve scaled in proportion from clamp(13px, 1.7vw - 6px, 17px) */
-    font-size: clamp(10.706px, calc(1.4vw - 4.941px), 14px); line-height: 1.18; letter-spacing: .1em;
+    font-size: 14px; line-height: 1.75; letter-spacing: normal;
     text-transform: uppercase; text-wrap: balance;
   }
   /* soft dark halo around the on-image title only: ~10px fade on all sides */
@@ -145,42 +144,37 @@
     display: block;
     margin: 0; min-width: 0; white-space: nowrap;
     overflow: hidden; text-overflow: ellipsis;
-    font-size: 13.5px; line-height: 1.55; color: #000; text-align: center;
-  }
+    font-size: 14px; line-height: 1.75; color: #000; text-align: center; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 400; letter-spacing: normal;}
   .card:hover .desc, .card:focus-visible .desc {
     color: #000;
   }
   .card .date {
     margin-top: 3px;
     display: block; white-space: nowrap;
-    font-size: 9.5px; line-height: 1; letter-spacing: .14em; text-indent: .14em;
-    text-transform: uppercase; color: #777; text-align: center;
-  }
+    font-size: 14px; line-height: 1.75; letter-spacing: normal; text-indent: .14em;
+    text-transform: uppercase; color: #777; text-align: center; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 400;}
 
   /* ---------- story view: image as-is, clean type beneath ---------- */
   .story { display: none; flex: 1 0 auto; width: 100%; max-width: 860px; margin: 0 auto; padding: 34px 22px 10px; text-align: center; }
   .story.open { display: block; }
   .back {
     display: block; margin: 0 auto;
-    font-size: 11px; letter-spacing: .2em; text-transform: uppercase; padding: 8px 0;
-  }
+    font-size: 14px; letter-spacing: normal; text-transform: uppercase; padding: 8px 0; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 400; line-height: 1.75;}
   .back:hover { text-decoration: underline; text-underline-offset: 4px; }
   .story-head { max-width: 660px; margin: 0 auto; padding-top: 28px; text-align: center; }
   .story .date {
     margin-top: 8px;
-    font-size: 9.5px; letter-spacing: .14em; text-indent: .14em;
-    text-transform: uppercase; color: #777; text-align: center;
-  }
+    font-size: 14px; letter-spacing: normal; text-indent: .14em;
+    text-transform: uppercase; color: #777; text-align: center; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 400; line-height: 1.75;}
   .story h2 {
     margin: 0;
-    font-family: "Public Sans", "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 700;
-    font-size: clamp(13px, calc(1.7vw - 6px), 17px); line-height: 1.18; letter-spacing: .1em;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 400;
+    font-size: 14px; line-height: 1.75; letter-spacing: normal;
     text-transform: uppercase; text-wrap: balance;
   }
   .story .body {
     max-width: 660px; margin: 0 auto; padding: 8px 0 8px;
-    font-size: 14px; line-height: 1.75; color: #1c1c1c; text-align: center;
-  }
+    font-size: 14px; line-height: 1.75; color: #1c1c1c; text-align: center; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 400; letter-spacing: normal;}
   .story .body p { margin: 0 0 1.4em; }
   .story .body p:last-child { margin-bottom: 0; }
   .story .body-after { padding-top: 28px; }
@@ -212,8 +206,7 @@
     padding: 14px 22px; color: #fff;
   }
   .lightbox .lb-count {
-    font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: #bbb;
-  }
+    font-size: 14px; letter-spacing: normal; text-transform: uppercase; color: #bbb; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 400; line-height: 1.75;}
   .lightbox .lb-close {
     color: #fff; font-size: 20px; width: 38px; height: 38px; padding: 0;
     display: grid; place-items: center;
@@ -236,8 +229,7 @@
   .lightbox .lb-next { right: 10px; }
   .lightbox .lb-caption {
     padding: 10px 22px 22px; text-align: center; color: #bbb;
-    font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
-  }
+    font-size: 14px; letter-spacing: normal; text-transform: uppercase; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 400; line-height: 1.75;}
   .story .endmark {
     width: 7px; height: 7px; background: #111; margin: 40px auto 0;
   }
@@ -246,12 +238,11 @@
     display: flex; flex-direction: column; align-items: center; gap: 10px;
   }
   .story .next .lbl {
-    font-size: 10.5px; letter-spacing: .22em; text-indent: .22em; text-transform: uppercase; color: #999;
-  }
+    font-size: 14px; letter-spacing: normal; text-indent: .22em; text-transform: uppercase; color: #999; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 400; line-height: 1.75;}
   .story .next button {
     padding: 0; text-align: center;
-    font-family: "Public Sans", "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 700;
-    font-size: clamp(13px, calc(1.7vw - 6px), 17px); line-height: 1.18; letter-spacing: .1em;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 400;
+    font-size: 14px; line-height: 1.75; letter-spacing: normal;
     text-transform: uppercase; text-wrap: balance;
   }
   .story .next button:hover { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
@@ -790,21 +781,22 @@
   document.getElementById("year").textContent =
     new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", year: "numeric" }).format(new Date());
 </script>
-<!-- soc-contact-popup start -->
+<style>@media (max-width:900px){.card h2,.card .desc,.card .date,.back,.story .date,.story h2,.lightbox .lb-count,.lightbox .lb-caption,.story .next .lbl,.story .next button{font-size:13.5px}}</style>
+  <!-- soc-contact-popup start -->
 <style>
   .soc-contact-backdrop{position:fixed;inset:0;z-index:9998;display:none;cursor:pointer;background:transparent}
   .soc-contact-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:.5}
-  .soc-contact-form{font-weight:400;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:9999;display:none;width:750px;height:450px;max-width:calc(100vw - 32px);max-height:calc(100vh - 32px);background:transparent;color:#fff;font-family:'Public Sans',system-ui,sans-serif;padding:0;box-sizing:border-box;overflow:hidden}
+  .soc-contact-form{font-weight: 400;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:9999;display:none;width:750px;height:450px;max-width:calc(100vw - 32px);max-height:calc(100vh - 32px);background:transparent;color:#fff;font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;padding:0;box-sizing:border-box;overflow:hidden; font-size: 14px; line-height: 1.75; letter-spacing: normal;}
   .soc-contact-backdrop.soc-open,.soc-contact-form.soc-open{display:block}
   .soc-contact-form form{position:relative;z-index:1;display:flex;flex-direction:column;height:100%;gap:18px;margin:0;background:rgba(0,0,0,.5);padding:40px;box-sizing:border-box}
-  .soc-contact-form label{display:flex;flex-direction:column;gap:8px;font-weight:400;font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+  .soc-contact-form label{display:flex;flex-direction:column;gap:8px;font-weight: 400;font-size: 14px;letter-spacing: normal;text-transform:uppercase; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; line-height: 1.75;}
   .soc-contact-form label.soc-contact-message{flex:1}
-  .soc-contact-form input,.soc-contact-form textarea{background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.9);color:#fff;caret-color:#fff;font:inherit;font-weight:400;font-size:14px;letter-spacing:normal;text-transform:none;padding:8px 0;outline:none;border-radius:0;-webkit-tap-highlight-color:transparent}
-  .soc-contact-form textarea{flex:1;resize:none;line-height:1.6}
+  .soc-contact-form input,.soc-contact-form textarea{background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.9);color:#fff;caret-color:#fff;font-weight: 400;font-size: 14px;letter-spacing: normal;text-transform:none;padding:8px 0;outline:none;border-radius:0;-webkit-tap-highlight-color:transparent; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; line-height: 1.75;}
+  .soc-contact-form textarea{flex:1;resize:none;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:400;font-size:14px;line-height:1.75;letter-spacing:normal}
   .soc-contact-form input:focus,.soc-contact-form textarea:focus{border-bottom-color:#fff;outline:none;box-shadow:none}
   .soc-contact-form input::selection,.soc-contact-form textarea::selection{background:transparent;color:#fff}
   .soc-contact-form input:-webkit-autofill,.soc-contact-form input:-webkit-autofill:hover,.soc-contact-form input:-webkit-autofill:focus,.soc-contact-form textarea:-webkit-autofill,.soc-contact-form textarea:-webkit-autofill:hover,.soc-contact-form textarea:-webkit-autofill:focus{-webkit-text-fill-color:#fff;caret-color:#fff;-webkit-box-shadow:0 0 0 1000px rgba(0,0,0,.55) inset;box-shadow:0 0 0 1000px rgba(0,0,0,.55) inset;-webkit-background-clip:text;background-clip:text;transition:background-color 9999s ease-in-out 0s}
-  .soc-contact-send{align-self:flex-start;background:transparent;border:1px solid #fff;color:#fff;font:inherit;font-weight:400;font-size:11px;letter-spacing:.16em;text-transform:uppercase;padding:12px 28px;cursor:pointer}
+  .soc-contact-send{align-self:flex-start;background:transparent;border:1px solid #fff;color:#fff;font-weight: 400;font-size: 14px;letter-spacing: normal;text-transform:uppercase;padding:12px 28px;cursor:pointer; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; line-height: 1.75;}
   .soc-contact-send:hover{background:#fff;color:#000}
   .soc-contact-close{font-weight:400;position:absolute;z-index:2;top:14px;right:18px;background:none;border:0;color:#fff;font-size:22px;line-height:1;cursor:pointer;padding:6px}
 </style>
@@ -843,13 +835,13 @@
 <style>
   .soc-terms-backdrop{position:fixed;inset:0;z-index:9998;display:none;cursor:pointer;background:transparent}
   .soc-terms-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:.85}
-  .soc-terms-box{font-weight:400;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:9999;display:none;width:750px;height:450px;max-width:calc(100vw - 32px);max-height:calc(100vh - 32px);background:transparent;color:#fff;font-family:'Public Sans',system-ui,sans-serif;padding:0;box-sizing:border-box;overflow:hidden}
+  .soc-terms-box{font-weight: 400;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:9999;display:none;width:750px;height:450px;max-width:calc(100vw - 32px);max-height:calc(100vh - 32px);background:transparent;color:#fff;font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;padding:0;box-sizing:border-box;overflow:hidden; font-size: 14px; line-height: 1.75; letter-spacing: normal;}
   .soc-terms-backdrop.soc-open,.soc-terms-box.soc-open{display:block}
-  .soc-terms-content{position:relative;z-index:1;height:100%;overflow-y:auto;background:rgba(0,0,0,.5);padding:40px;box-sizing:border-box;font-weight:400;font-size:14px;line-height:1.75}
-  .soc-terms-content h2{font-weight:400;font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin:0 0 12px}
+  .soc-terms-content{position:relative;z-index:1;height:100%;overflow-y:auto;background:rgba(0,0,0,.5);padding:40px;box-sizing:border-box;font-weight: 400;font-size: 14px;line-height: 1.75; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; letter-spacing: normal;}
+  .soc-terms-content h2{font-weight: 400;font-size: 14px;letter-spacing: normal;text-transform:uppercase;margin:0 0 12px; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; line-height: 1.75;}
   .soc-terms-content h2:not(:first-child){margin-top:32px}
-  .soc-terms-content p{margin:0 0 12px;font-weight:400;font-size:14px;line-height:1.75}
-  @media (max-width:900px){.soc-terms-content{font-size:13.5px}.soc-terms-content p{font-size:13.5px}}
+  .soc-terms-content p{margin:0 0 12px;font-weight: 400;font-size: 14px;line-height: 1.75; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; letter-spacing: normal;}
+  @media (max-width:900px){.soc-terms-content,.soc-terms-content h2,.soc-terms-content p,.soc-contact-form label,.soc-contact-form input,.soc-contact-form textarea,.soc-contact-send{font-size:13.5px}}
   .soc-terms-close{font-weight:400;position:absolute;z-index:2;top:14px;right:18px;background:none;border:0;color:#fff;font-size:22px;line-height:1;cursor:pointer;padding:6px}
 </style>
 <div class="soc-terms-backdrop" aria-hidden="true"></div>
