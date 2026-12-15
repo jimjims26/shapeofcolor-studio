@@ -219,14 +219,8 @@
 
 <footer>
   <div class="foot-top">
-    <div class="signup">
-      <form id="signupForm">
-        <div class="signup-row">
-          <label for="signupEmail">SUBSCRIBE :</label>
-          <input id="signupEmail" type="email" aria-label="Enter your email here" required>
-          <button type="submit" aria-label="Subscribe">&rarr;</button>
-        </div>
-      </form>
+    <div class="foot-links" style="justify-self:start">
+      <a href="#" data-soc-subscribe>SUBSCRIBE</a>
     </div>
     <div class="copyright">© <span id="year">2026</span> SHAPE OF COLOR</div>
     <div class="foot-links">
@@ -243,15 +237,6 @@
     a.addEventListener("click", function (e) { e.preventDefault(); });
   });
 
-  /* email signup composes a message rather than faking a subscription */
-  document.getElementById("signupForm").addEventListener("submit", function (e) {
-    e.preventDefault();
-    var email = document.getElementById("signupEmail").value.trim();
-    if (!email) return;
-    window.location.href = "mailto:info@jimmypham.net?subject=" +
-      encodeURIComponent("Shape of Color journal") + "&body=" +
-      encodeURIComponent("Please add " + email + " to the Shape of Color journal list.");
-  });
 
   document.getElementById("year").textContent =
     new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", year: "numeric" }).format(new Date());
@@ -342,5 +327,53 @@
 })();
 </script>
 <!-- soc-terms-popup end -->
+  <!-- soc-subscribe-popup start -->
+<style>
+  .soc-subscribe-backdrop{position:fixed;inset:0;z-index:9998;display:none;cursor:pointer;background:transparent}
+  .soc-subscribe-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:.85}
+  .soc-subscribe-box{font-weight:400;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:9999;display:none;width:750px;height:450px;max-width:calc(100vw - 32px);max-height:calc(100vh - 32px);background:transparent;color:#fff;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;padding:0;box-sizing:border-box;overflow:hidden;font-size:14px;line-height:1.75;letter-spacing:normal}
+  .soc-subscribe-backdrop.soc-open,.soc-subscribe-box.soc-open{display:block}
+  .soc-subscribe-box form{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center;height:100%;margin:0;background:rgba(0,0,0,.5);padding:40px;box-sizing:border-box}
+  .soc-subscribe-row{display:flex;align-items:center;gap:10px;padding:1px 0 0;border-bottom:1px solid rgba(255,255,255,.9)}
+  .soc-subscribe-row input{flex:1;min-width:0;border:0;outline:none;font:inherit;font-size:12.5px;line-height:1.4;padding:0;background:transparent;border-radius:0;color:#fff;caret-color:#fff;-webkit-tap-highlight-color:transparent}
+  .soc-subscribe-row input:focus{outline:none;box-shadow:none}
+  .soc-subscribe-row input::selection{background:transparent;color:#fff}
+  .soc-subscribe-row input:-webkit-autofill,.soc-subscribe-row input:-webkit-autofill:hover,.soc-subscribe-row input:-webkit-autofill:focus{-webkit-text-fill-color:#fff;caret-color:#fff;-webkit-box-shadow:0 0 0 1000px rgba(0,0,0,.55) inset;box-shadow:0 0 0 1000px rgba(0,0,0,.55) inset;-webkit-background-clip:text;background-clip:text;transition:background-color 9999s ease-in-out 0s}
+  .soc-subscribe-row button{flex:none;min-height:0;white-space:nowrap;font-size:11px;line-height:1.4;letter-spacing:.2em;text-transform:uppercase;padding:0;background:none;border:0;color:#fff;cursor:pointer;font-family:inherit}
+  .soc-subscribe-row button:hover{text-decoration:underline;text-underline-offset:4px}
+  .soc-subscribe-close{font-weight:400;position:absolute;z-index:2;top:14px;right:18px;background:none;border:0;color:#fff;font-size:22px;line-height:1;cursor:pointer;padding:6px}
+</style>
+<div class="soc-subscribe-backdrop" aria-hidden="true"></div>
+<div class="soc-subscribe-box" role="dialog" aria-modal="true" aria-label="Subscribe">
+  <img class="soc-subscribe-bg" src="/assets/terms-backdrop.jpg" alt="">
+  <button class="soc-subscribe-close" type="button" aria-label="Close">&times;</button>
+  <form>
+    <div class="soc-subscribe-row">
+      <input type="email" name="email" aria-label="Enter your email here" required autocomplete="off" spellcheck="false" autocapitalize="none" autocorrect="off">
+      <button type="submit" aria-label="Subscribe">&rarr;</button>
+    </div>
+  </form>
+</div>
+<script>
+(function(){
+  var backdrop=document.querySelector('.soc-subscribe-backdrop');
+  var box=document.querySelector('.soc-subscribe-box');
+  var form=box.querySelector('form');
+  var email=box.querySelector('input[name="email"]');
+  function open(e){if(e)e.preventDefault();backdrop.classList.add('soc-open');box.classList.add('soc-open');email.focus();}
+  function close(){backdrop.classList.remove('soc-open');box.classList.remove('soc-open');}
+  document.querySelectorAll('[data-soc-subscribe]').forEach(function(a){a.addEventListener('click',open);});
+  backdrop.addEventListener('click',close);
+  box.querySelector('.soc-subscribe-close').addEventListener('click',close);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var value=email.value.trim();
+    if(!value)return;
+    window.location.href='mailto:jimjimsphoto@gmail.com?subject='+encodeURIComponent('SHAPE OF COLOR subscribe')+'&body='+encodeURIComponent(value);
+  });
+})();
+</script>
+<!-- soc-subscribe-popup end -->
 </body>
 </html>
