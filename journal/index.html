@@ -614,14 +614,10 @@
     },
     "surf": {
       date: "09.05.25",
-      title: "Ocean Vehicles",
+      title: "OCOEAN VEHICLES",
       next: "malibu",
       body: [
-        "It all began in the formative years, with an early fascination for creating and figuring things out independently. A few tools, some foam, and an oversized imagination.",
-        "With the passing of time, what started as simple curiosity gradually developed into something more.",
-        "Surfing and the craft of shaping are rooted in the desire for recreation.",
-        "It's an extension of our world, but not the central artery — another way to engage with the natural environment, explore a craft, and enjoy the things that exist beyond the daily routine.",
-        "An added dimension to everything else we've built."
+        "It began in the formative years, with an early curiosity for taking things apart and putting them back together. A few tools, some foam, and an expansive imagination.\nOver time, that curiosity found another form.\nSurfing and the craft of shaping boards are rooted in a simple desire to create, explore, and engage with the natural world.\nIt exists as an extension of the broader practice, though never a central artery. Another way of looking, learning, and exploring beyond the familiar rhythms of everyday life.\nAn additional dimension, shaped by experience and left open to possibility."
       ],
       gallery: [
         ["assets/asset-7f0027aa9429.jpg", "A yellow twin-fin surfboard lying on sandy ground"],
@@ -734,6 +730,7 @@
         var img = document.createElement("img");
         img.src = photo[0];
         img.alt = photo[1];
+        img.style.opacity = photo[2] == null ? 1 : photo[2];
         img.loading = "lazy";
         img.decoding = "async";
         thumb.appendChild(img);
@@ -925,5 +922,8 @@
 <style>img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}</style>
 <script>document.addEventListener('dragstart',function(e){if(e.target&&e.target.tagName==='IMG')e.preventDefault();});document.querySelectorAll('img').forEach(function(i){i.draggable=false;});</script>
 <!-- soc-no-drag end -->
+<!-- soc-anchored-footer start -->
+<style>body:not(:has(>.below)){display:flex;flex-direction:column;min-height:100dvh}body:not(:has(>.below))>main{flex:1 0 auto}footer{position:relative;left:auto;right:auto;bottom:auto;z-index:auto}body{padding-bottom:0}.shop-wrap{padding-bottom:0}</style>
+<!-- soc-anchored-footer end -->
 </body>
 </html>
