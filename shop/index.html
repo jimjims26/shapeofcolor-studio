@@ -105,8 +105,13 @@
   }
 
   @media (max-width:640px) {
-    .grid { gap:24px 8px; padding-top:36px; }
-    .name { font-size:10.5px; padding-top:7px; white-space:nowrap; }
+    /* mobile: 2 items per row, images touching edge to edge
+       (Margiela-style), name inset below */
+    .grid {
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:28px 0; padding:36px 0 0;
+    }
+    .name { font-size:13px; padding:10px 16px 0; white-space:nowrap; }
     header {
       padding-top:max(22px, env(safe-area-inset-top,0px));
       padding-bottom:22px;
