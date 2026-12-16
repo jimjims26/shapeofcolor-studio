@@ -366,7 +366,17 @@
       @media (max-width:900px){.journal{padding:18px 16px 24px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 12px}.card .over h3{font-size:12px}.card .desc{white-space:normal;overflow:visible;font-size:12.5px;text-wrap:balance;min-height:2.9em}}
       @media (max-width:640px){.below footer{margin-top:0}}
       @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card .frame img{transition:none}.photo,.journal::before,.shop-wrap::before{transform:none}}
-    </style>
+    
+    /* anchored footer trial (Dec 16, 2026): footer fixed to the
+       bottom of the viewport sitewide; body padding reserves its
+       height so the last content can scroll clear of it */
+    body { padding-bottom: 76px; }
+    footer {
+      position: fixed; left: 0; right: 0; bottom: 0;
+      z-index: 40; margin-top: 0;
+    }
+    @media (max-width: 640px) { body { padding-bottom: 108px; } }
+  </style>
   </head>
   <body>
     <main>
