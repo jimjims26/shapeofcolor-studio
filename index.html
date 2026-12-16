@@ -367,16 +367,14 @@
       @media (max-width:640px){.below footer{margin-top:0}}
       @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card .frame img{transition:none}.photo,.journal::before,.shop-wrap::before{transform:none}}
     
-    /* anchored footer trial (Dec 16, 2026): footer fixed to the
-       bottom of the viewport sitewide; body padding reserves its
-       height so the last content can scroll clear of it */
-    body { padding-bottom: 76px; }
-    footer {
-      position: fixed; left: 0; right: 0; bottom: 0;
-      z-index: 40; margin-top: 0;
-    }
-    @media (max-width: 640px) { body { padding-bottom: 108px; } }
-  </style>
+    /* footer anchored to the bottom of the page length (Dec 16, 2026):
+       it scrolls with the page and sits flush at the very end,
+       with no white space below it */
+    body { display: flex; flex-direction: column; min-height: 100dvh; }
+    main { flex: none; }
+    .below { flex: 1 0 auto; display: flex; flex-direction: column; }
+    .below footer { margin-top: auto; }
+    </style>
   </head>
   <body>
     <main>
