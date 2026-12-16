@@ -134,7 +134,17 @@
     .foot-links:last-child a:last-child { margin-right:-0.16em; }
     .copyright { order:5; flex:0 0 100%; text-align:center; }
   }
-</style>
+
+    /* anchored footer trial (Dec 16, 2026): footer fixed to the
+       bottom of the viewport sitewide; body padding reserves its
+       height so the last content can scroll clear of it */
+    body { padding-bottom: 76px; }
+    footer {
+      position: fixed; left: 0; right: 0; bottom: 0;
+      z-index: 40; margin-top: 0;
+    }
+    @media (max-width: 640px) { body { padding-bottom: 108px; } }
+  </style>
 </head>
 <body>
 
