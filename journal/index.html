@@ -183,6 +183,8 @@
   }
   .story .body p { margin: 0 0 1.4em; }
   .story .body p:last-child { margin-bottom: 0; }
+  .story .body figure { margin: 28px auto; }
+  .story .body figure img { display: block; width: 100%; height: auto; }
   .story .body-after { padding-top: 28px; }
   .story .body-after:empty { display: none; }
   .story .gallery {
@@ -617,7 +619,9 @@
       title: "OCOEAN VEHICLES",
       next: "malibu",
       body: [
-        "It began in the formative years, with an early curiosity for taking things apart and putting them back together. A few tools, some foam, and an expansive imagination.\nOver time, that curiosity found another form.\nSurfing and the craft of shaping boards are rooted in a simple desire to create, explore, and engage with the natural world.\nIt exists as an extension of the broader practice, though never a central artery. Another way of looking, learning, and exploring beyond the familiar rhythms of everyday life.\nAn additional dimension, shaped by experience and left open to possibility."
+        "It began in the formative years, with an early curiosity for taking things apart and putting them back together. A few tools, some foam, and an expansive imagination.",
+        "Over time, that curiosity found another form.\nSurfing and the craft of shaping boards are rooted in a simple desire to create, explore, and engage with the natural world.",
+        "It exists as an extension of the broader practice, though never a central artery. Another way of looking, learning, and exploring beyond the familiar rhythms of everyday life.\nAn additional dimension, shaped by experience and left open to possibility."
       ],
       gallery: [
         ["assets/asset-7f0027aa9429.jpg", "A yellow twin-fin surfboard lying on sandy ground"],
@@ -705,12 +709,24 @@
     /* stories with photos: first half of the photos midway through the
        text, the rest at the bottom */
     var splitAt = currentGallery.length ? Math.ceil(s.body.length / 2) : s.body.length;
-    function fillBody(id, paragraphs) {
+    function fillBody(id, blocks) {
       var el = document.getElementById(id);
       el.innerHTML = "";
-      paragraphs.forEach(function (p) {
+      blocks.forEach(function (block) {
+        if (Array.isArray(block)) {
+          var figure = document.createElement("figure");
+          var img = document.createElement("img");
+          img.src = block[1];
+          img.alt = block[2] || "";
+          img.style.opacity = block[3] == null ? 1 : block[3];
+          img.loading = "lazy";
+          img.decoding = "async";
+          figure.appendChild(img);
+          el.appendChild(figure);
+          return;
+        }
         var para = document.createElement("p");
-        p.split("\n").forEach(function (line, i) {
+        block.split("\n").forEach(function (line, i) {
           if (i) para.appendChild(document.createElement("br"));
           para.appendChild(document.createTextNode(line));
         });
