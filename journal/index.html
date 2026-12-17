@@ -206,7 +206,7 @@
 
   /* ---------- gallery view (lightbox) ---------- */
   .lightbox {
-    position: fixed; inset: 0; z-index: 60; background: rgba(10,10,10,.96);
+    position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,.5);
     display: none; flex-direction: column;
   }
   .lightbox.open { display: flex; }
@@ -237,10 +237,6 @@
   }
   .lightbox .lb-prev { left: 10px; }
   .lightbox .lb-next { right: 10px; }
-  .lightbox .lb-caption {
-    padding: 10px 22px 22px; text-align: center; color: #bbb;
-    font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
-  }
   .story .endmark {
     width: 7px; height: 7px; background: #111; margin: 40px auto 0;
   }
@@ -322,7 +318,6 @@
     .lightbox .lb-prev { left: 0; }
     .lightbox .lb-next { right: 0; }
     .lightbox .lb-bar { padding: 10px 14px; }
-    .lightbox .lb-caption { padding: 8px 16px 18px; }
   }
   @media (max-width: 640px) {
     /* the homepage header's only small-screen change: 22px of padding
@@ -383,7 +378,7 @@
   <div class="grid" id="grid">
     <button class="card" data-story="malibu" data-search="malibu open fire dummy placeholder">
       <span class="frame">
-        <img src="assets/malibu-open-fire-v2.jpg" alt="Dark blue underwater abstract texture, lighter toward the top and deepening to near black below">
+        <img src="assets/malibu-open-fire-v2.jpg" alt="">
         <span class="over">
           <h2>Malibu: Open Fire</h2>
         </span>
@@ -395,7 +390,7 @@
     </button>
     <button class="card" data-story="hat-o" data-search="hat-o bucket hat dummy placeholder">
       <span class="frame">
-        <img src="assets/hat-o.jpg" alt="A dark navy bucket hat seen from above, resting on green moss">
+        <img src="assets/hat-o.jpg" alt="">
       </span>
       <span class="under">
         <span class="desc">Hats on Hats on Hats.</span>
@@ -404,7 +399,7 @@
     </button>
     <button class="card" data-story="sewing" data-search="a year and a half of sewing process machines pants cactus leather">
       <span class="frame">
-        <img src="assets/sewing-v2.jpg" alt="Aerial view of boats resting on sand among patches of scrub">
+        <img src="assets/sewing-v2.jpg" alt="">
         <span class="over">
           <h2>Time Machine</h2>
         </span>
@@ -416,7 +411,7 @@
     </button>
     <button class="card" data-story="tote" data-search="the boat tote hoi an vietnam leather ti travel bag">
       <span class="frame">
-        <img src="assets/the-boat-tote.jpg" alt="The black leather boat tote held up by one hand against pink and white flowers">
+        <img src="assets/the-boat-tote.jpg" alt="">
       </span>
       <span class="under">
         <span class="desc">I landed in Vietnam with a bag idea.</span>
@@ -425,7 +420,7 @@
     </button>
     <button class="card" data-story="european" data-search="european sojourn travel europe dummy placeholder">
       <span class="frame">
-        <img src="assets/european-sojourn.jpg" alt="Fallen autumn leaves floating on dark water">
+        <img src="assets/european-sojourn.jpg" alt="">
         <span class="over">
           <h2>European Sojourn</h2>
         </span>
@@ -437,7 +432,7 @@
     </button>
     <button class="card" data-story="rj-pant" data-search="rj pant trousers dummy placeholder">
       <span class="frame">
-        <img src="assets/rj-pant.jpg" alt="Black RJ pants laid flat on a pink textured stone background">
+        <img src="assets/rj-pant.jpg" alt="">
       </span>
       <span class="under">
         <span class="desc">25 years in the making.</span>
@@ -446,7 +441,7 @@
     </button>
     <button class="card" data-story="re-work" data-search="re-work hoodies dummy placeholder">
       <span class="frame">
-        <img src="assets/re-work.jpg" alt="Three hoodies laid flat on a grey marbled background — tan and black color-blocked, with an olive and black raglan in the center">
+        <img src="assets/re-work.jpg" alt="">
         <span class="over">
           <h2>RE-WORK</h2>
         </span>
@@ -458,7 +453,7 @@
     </button>
     <button class="card" data-story="aire-colectivo" data-search="aire colectivo clothes air sky dummy placeholder">
       <span class="frame">
-        <img src="assets/aire-colectivo.jpg" alt="A dark shirt and tan pants floating in the air against a clear blue sky">
+        <img src="assets/aire-colectivo.jpg" alt="">
       </span>
       <span class="under">
         <span class="desc">Aire Libre</span>
@@ -467,7 +462,7 @@
     </button>
     <button class="card" data-story="surf" data-search="ocean vehicles surfboards california shaping">
       <span class="frame">
-        <img src="assets/ocean-vehicles.jpg" alt="Two sage-green surfboards with SAME SAME SAME printed on them, upright side by side against a dark background">
+        <img src="assets/ocean-vehicles.jpg" alt="">
       </span>
       <span class="under">
         <span class="desc">Birthed out of curiosity and desire to understand and create.</span>
@@ -505,7 +500,6 @@
     <button class="lb-nav lb-prev" id="lbPrev" aria-label="Previous photo">←</button>
     <button class="lb-nav lb-next" id="lbNext" aria-label="Next photo">→</button>
   </div>
-  <div class="lb-caption" id="lbCaption"></div>
 </div>
 
 <footer>
@@ -650,10 +644,9 @@
     if (!photo) return;
     var img = document.getElementById("lbImg");
     img.src = photo[0];
-    img.alt = photo[1];
+    img.alt = "";
     document.getElementById("lbCount").textContent =
       (lbIndex + 1) + " / " + currentGallery.length;
-    document.getElementById("lbCaption").textContent = photo[1];
   }
   function openLightbox(i) {
     lbIndex = i;
@@ -728,10 +721,10 @@
           photos.forEach(function (photo, i) {
             var thumb = document.createElement("button");
             thumb.className = "thumb";
-            thumb.setAttribute("aria-label", "Open photo " + (i + 1) + " of " + photos.length + ": " + photo[1]);
+            thumb.setAttribute("aria-label", "Open photo " + (i + 1) + " of " + photos.length);
             var img = document.createElement("img");
             img.src = photo[0];
-            img.alt = photo[1];
+            img.alt = "";
             img.style.opacity = photo[2] == null ? 1 : photo[2];
             img.loading = "lazy";
             img.decoding = "async";
@@ -749,7 +742,7 @@
           var figure = document.createElement("figure");
           var img = document.createElement("img");
           img.src = block[1];
-          img.alt = block[2] || "";
+          img.alt = "";
           img.style.opacity = block[3] == null ? 1 : block[3];
           img.loading = "lazy";
           img.decoding = "async";
@@ -775,10 +768,10 @@
         var index = offset + i;
         var thumb = document.createElement("button");
         thumb.className = "thumb";
-        thumb.setAttribute("aria-label", "Open photo " + (index + 1) + " of " + currentGallery.length + ": " + photo[1]);
+        thumb.setAttribute("aria-label", "Open photo " + (index + 1) + " of " + currentGallery.length);
         var img = document.createElement("img");
         img.src = photo[0];
-        img.alt = photo[1];
+        img.alt = "";
         img.style.opacity = photo[2] == null ? 1 : photo[2];
         img.loading = "lazy";
         img.decoding = "async";
