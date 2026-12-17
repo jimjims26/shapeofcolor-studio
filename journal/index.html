@@ -185,6 +185,7 @@
   .story .body p:last-child { margin-bottom: 0; }
   .story .body figure { margin: 28px auto; }
   .story .body figure img { display: block; width: 100%; height: auto; }
+  .story .body .gallery { margin: 28px auto; }
   .story .body-after { padding-top: 28px; }
   .story .body-after:empty { display: none; }
   .story .gallery {
@@ -620,28 +621,18 @@
       next: "malibu",
       body: [
         "It began in the formative years, with an early curiosity for taking things apart and putting them back together. A few tools, some foam, and an expansive imagination.",
+        ["gallery",[["assets/asset-7f0027aa9429.jpg","A yellow twin-fin surfboard lying on sandy ground"],["assets/asset-5c349225a036.jpg","A pale surfboard held up with the Golden Gate Bridge behind it"],["assets/asset-8c9d98daaa6e.jpg","Black-and-white photograph of a person holding a white surfboard upright at night"],["assets/asset-f00a4fb06c47.jpg","A person holding a blue surfboard inside a living room"],["assets/asset-7c6338efb2d9.jpg","Two white surfboards side by side on dark pavement, seen from above"],["assets/asset-c96e3011c86b.jpg","Two surfboards, one yellow and one burgundy, on a street beside a stop marking"]]],
         "Over time, that curiosity found another form.\nSurfing and the craft of shaping boards are rooted in a simple desire to create, explore, and engage with the natural world.",
+        ["gallery",[["assets/asset-f9d97359e114.jpg","A man in a wetsuit carrying an orange surfboard on the beach"],["assets/asset-2812772b5934.jpg","A yellow surfboard on pavement in dappled shadow"],["assets/asset-d160df91f3e4.jpg","A white surfboard lying on concrete"],["assets/asset-3b2d378d73f2.jpg","A man holding a pale longboard upright beside a car"],["assets/asset-3ca58832a1c1.jpg","A cream-colored surfboard lying on pavement"],["assets/asset-08ec38fc089d.jpg","A pink surfboard on pavement, seen from above beside bare feet"]]],
         "It exists as an extension of the broader practice, though never a central artery. Another way of looking, learning, and exploring beyond the familiar rhythms of everyday life.\nAn additional dimension, shaped by experience and left open to possibility."
       ],
       gallery: [
-        ["assets/asset-7f0027aa9429.jpg", "A yellow twin-fin surfboard lying on sandy ground"],
-        ["assets/asset-f00a4fb06c47.jpg", "A person holding a blue surfboard inside a living room"],
-        ["assets/asset-c96e3011c86b.jpg", "Two surfboards, one yellow and one burgundy, on a street beside a stop marking"],
-        ["assets/asset-8c9d98daaa6e.jpg", "Black-and-white photograph of a person holding a white surfboard upright at night"],
-        ["assets/asset-5c349225a036.jpg", "A pale surfboard held up with the Golden Gate Bridge behind it"],
-        ["assets/asset-c0affc19dcca.jpg", "A white surfboard on pavement, seen from above beside bare feet"],
-        ["assets/asset-f9d97359e114.jpg", "A man in a wetsuit carrying an orange surfboard on the beach"],
-        ["assets/asset-7c6338efb2d9.jpg", "Two white surfboards side by side on dark pavement, seen from above"],
-        ["assets/asset-8644807a60d8.jpg", "Black-and-white photograph of a person carrying a white surfboard at night"],
-        ["assets/asset-2812772b5934.jpg", "A yellow surfboard on pavement in dappled shadow"],
-        ["assets/asset-08ec38fc089d.jpg", "A pink surfboard on pavement, seen from above beside bare feet"],
-        ["assets/asset-16242abcb333.jpg", "Two surfboards, one orange and one burgundy, lying on a street"],
-        ["assets/asset-bf249bc27bec.jpg", "Three surfboards — white, pale, and yellow — lying on sand"],
-        ["assets/asset-3b2d378d73f2.jpg", "A man holding a pale longboard upright beside a car"],
-        ["assets/asset-d160df91f3e4.jpg", "A white surfboard lying on concrete"],
-        ["assets/asset-fb6a3122bc1d.jpg", "Two men standing with a yellow surfboard on a street"],
-        ["assets/asset-3ca58832a1c1.jpg", "A cream-colored surfboard lying on pavement"],
-        ["assets/asset-a1eb39f93336.jpg", "A white surfboard lying on sandy ground"]
+        ["assets/asset-c0affc19dcca.jpg","A white surfboard on pavement, seen from above beside bare feet"],
+        ["assets/asset-16242abcb333.jpg","Two surfboards, one orange and one burgundy, lying on a street"],
+        ["assets/asset-8644807a60d8.jpg","Black-and-white photograph of a person carrying a white surfboard at night"],
+        ["assets/asset-bf249bc27bec.jpg","Three surfboards — white, pale, and yellow — lying on sand"],
+        ["assets/asset-fb6a3122bc1d.jpg","Two men standing with a yellow surfboard on a street"],
+        ["assets/asset-a1eb39f93336.jpg","A white surfboard lying on sandy ground"]
       ]
     }
   };
@@ -713,6 +704,30 @@
       var el = document.getElementById(id);
       el.innerHTML = "";
       blocks.forEach(function (block) {
+        if (Array.isArray(block) && block[0] === "gallery") {
+          var photos = block[1] || [];
+          var gallery = document.createElement("div");
+          gallery.className = "gallery";
+          photos.forEach(function (photo, i) {
+            var thumb = document.createElement("button");
+            thumb.className = "thumb";
+            thumb.setAttribute("aria-label", "Open photo " + (i + 1) + " of " + photos.length + ": " + photo[1]);
+            var img = document.createElement("img");
+            img.src = photo[0];
+            img.alt = photo[1];
+            img.style.opacity = photo[2] == null ? 1 : photo[2];
+            img.loading = "lazy";
+            img.decoding = "async";
+            thumb.appendChild(img);
+            thumb.addEventListener("click", function () {
+              currentGallery = photos;
+              openLightbox(i);
+            });
+            gallery.appendChild(thumb);
+          });
+          el.appendChild(gallery);
+          return;
+        }
         if (Array.isArray(block)) {
           var figure = document.createElement("figure");
           var img = document.createElement("img");
@@ -750,7 +765,7 @@
         img.loading = "lazy";
         img.decoding = "async";
         thumb.appendChild(img);
-        thumb.addEventListener("click", function () { openLightbox(index); });
+        thumb.addEventListener("click", function () { currentGallery = s.gallery || []; openLightbox(index); });
         gallery.appendChild(thumb);
       });
     }
