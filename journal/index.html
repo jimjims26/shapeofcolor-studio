@@ -621,18 +621,18 @@
       next: "malibu",
       body: [
         "It began in the formative years, with an early curiosity for taking things apart and putting them back together. A few tools, some foam, and an expansive imagination.",
-        ["gallery",[["assets/asset-7f0027aa9429.jpg","A yellow twin-fin surfboard lying on sandy ground"],["assets/asset-5c349225a036.jpg","A pale surfboard held up with the Golden Gate Bridge behind it"],["assets/asset-8c9d98daaa6e.jpg","Black-and-white photograph of a person holding a white surfboard upright at night"],["assets/asset-f00a4fb06c47.jpg","A person holding a blue surfboard inside a living room"],["assets/asset-7c6338efb2d9.jpg","Two white surfboards side by side on dark pavement, seen from above"],["assets/asset-c96e3011c86b.jpg","Two surfboards, one yellow and one burgundy, on a street beside a stop marking"]]],
+        ["gallery",[["assets/asset-7f0027aa9429.jpg",""],["assets/asset-5c349225a036.jpg",""],["assets/asset-8c9d98daaa6e.jpg",""],["assets/asset-f00a4fb06c47.jpg",""],["assets/asset-7c6338efb2d9.jpg",""],["assets/asset-c96e3011c86b.jpg",""]]],
         "Over time, that curiosity found another form.\nSurfing and the craft of shaping boards are rooted in a simple desire to create, explore, and engage with the natural world.",
-        ["gallery",[["assets/asset-f9d97359e114.jpg","A man in a wetsuit carrying an orange surfboard on the beach"],["assets/asset-2812772b5934.jpg","A yellow surfboard on pavement in dappled shadow"],["assets/asset-d160df91f3e4.jpg","A white surfboard lying on concrete"],["assets/asset-3b2d378d73f2.jpg","A man holding a pale longboard upright beside a car"],["assets/asset-3ca58832a1c1.jpg","A cream-colored surfboard lying on pavement"],["assets/asset-08ec38fc089d.jpg","A pink surfboard on pavement, seen from above beside bare feet"]]],
+        ["gallery",[["assets/asset-f9d97359e114.jpg",""],["assets/asset-2812772b5934.jpg",""],["assets/asset-d160df91f3e4.jpg",""],["assets/asset-3b2d378d73f2.jpg",""],["assets/asset-3ca58832a1c1.jpg",""],["assets/asset-08ec38fc089d.jpg",""]]],
         "It exists as an extension of the broader practice, though never a central artery. Another way of looking, learning, and exploring beyond the familiar rhythms of everyday life.\nAn additional dimension, shaped by experience and left open to possibility."
       ],
       gallery: [
-        ["assets/asset-c0affc19dcca.jpg","A white surfboard on pavement, seen from above beside bare feet"],
-        ["assets/asset-16242abcb333.jpg","Two surfboards, one orange and one burgundy, lying on a street"],
-        ["assets/asset-8644807a60d8.jpg","Black-and-white photograph of a person carrying a white surfboard at night"],
-        ["assets/asset-bf249bc27bec.jpg","Three surfboards — white, pale, and yellow — lying on sand"],
-        ["assets/asset-fb6a3122bc1d.jpg","Two men standing with a yellow surfboard on a street"],
-        ["assets/asset-a1eb39f93336.jpg","A white surfboard lying on sandy ground"]
+        ["assets/asset-c0affc19dcca.jpg",""],
+        ["assets/asset-16242abcb333.jpg",""],
+        ["assets/asset-8644807a60d8.jpg",""],
+        ["assets/asset-bf249bc27bec.jpg",""],
+        ["assets/asset-fb6a3122bc1d.jpg",""],
+        ["assets/asset-a1eb39f93336.jpg",""]
       ]
     }
   };
@@ -690,6 +690,22 @@
     if (Math.abs(dx) > 48) stepLightbox(dx < 0 ? 1 : -1);
   }, { passive: true });
 
+  /* Galleries stay together as one aligned grid: the column count
+     fits the photo count so rows come out even (6 photos = 3 across
+     x 2 rows, filling the text column — never 5 + 1 orphan), and
+     the main gallery sits whole at the bottom, never split half
+     midway / half at the bottom. */
+  function galleryColumns(count) {
+    if (count <= 2) return Math.max(count, 1);
+    for (var c = 5; c >= 3; c--) if (count % c === 0) return c;
+    var best = 5, bestScore = Infinity;
+    for (var c2 = 5; c2 >= 3; c2--) {
+      var rem = count % c2;
+      var score = (c2 - rem) * 2 + (5 - c2) * 3 + (rem === 1 ? 50 : 0);
+      if (score < bestScore) { bestScore = score; best = c2; }
+    }
+    return best;
+  }
   function openStory(key) {
     var s = stories[key];
     if (!s) return;
@@ -697,9 +713,9 @@
     document.getElementById("storyDate").textContent = s.date;
     document.getElementById("storyTitle").textContent = s.title;
     currentGallery = s.gallery || [];
-    /* stories with photos: first half of the photos midway through the
-       text, the rest at the bottom */
-    var splitAt = currentGallery.length ? Math.ceil(s.body.length / 2) : s.body.length;
+    /* the body renders whole, in order — placed galleries sit where
+       they were put, and the main gallery follows whole at the
+       bottom (never split half midway / half at the bottom) */
     function fillBody(id, blocks) {
       var el = document.getElementById(id);
       el.innerHTML = "";
@@ -708,6 +724,7 @@
           var photos = block[1] || [];
           var gallery = document.createElement("div");
           gallery.className = "gallery";
+          gallery.style.gridTemplateColumns = "repeat(" + galleryColumns(photos.length) + ", 1fr)";
           photos.forEach(function (photo, i) {
             var thumb = document.createElement("button");
             thumb.className = "thumb";
@@ -748,11 +765,12 @@
         el.appendChild(para);
       });
     }
-    fillBody("storyBody", s.body.slice(0, splitAt));
-    fillBody("storyBodyAfter", s.body.slice(splitAt));
+    fillBody("storyBody", s.body);
+    fillBody("storyBodyAfter", []);
     function fillGallery(id, photos, offset) {
       var gallery = document.getElementById(id);
       gallery.innerHTML = "";
+      gallery.style.gridTemplateColumns = "repeat(" + galleryColumns(photos.length) + ", 1fr)";
       photos.forEach(function (photo, i) {
         var index = offset + i;
         var thumb = document.createElement("button");
@@ -769,9 +787,8 @@
         gallery.appendChild(thumb);
       });
     }
-    var half = Math.ceil(currentGallery.length / 2);
-    fillGallery("storyGalleryMid", currentGallery.slice(0, half), 0);
-    fillGallery("storyGallery", currentGallery.slice(half), half);
+    fillGallery("storyGalleryMid", [], 0);
+    fillGallery("storyGallery", currentGallery, 0);
     document.getElementById("nextBtn").textContent = stories[s.next].title + " →";
     gridView.style.display = "none";
     storyView.classList.add("open");
