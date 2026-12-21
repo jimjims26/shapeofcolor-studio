@@ -61,6 +61,7 @@
     align-items:start; align-content:start; flex:1 0 auto;
   }
   .card { min-width:0; padding-bottom:14px; background:#e4ded0; border-right:.5px solid #000; border-bottom:.5px solid #000; }
+  .frame-wrap { position:relative; }
   .frame {
     position:relative; overflow:hidden; background:var(--tile);
     aspect-ratio:2/3; width:100%;
@@ -71,10 +72,13 @@
   .card-link { display:block; color:inherit; text-decoration:none; }
   .frame img { transition:opacity .4s ease; }
   .frame img.alt { opacity:0; }
+  /* desktop: hover (or keyboard focus) rollover to the opposite photo;
+     no click-drag — images stay non-draggable + soc-no-drag below */
   @media (hover:hover) {
     .card:hover .frame img.alt, .card:focus-within .frame img.alt { opacity:1; }
   }
-  .card.swapped .frame img.alt { opacity:1; }
+  /* dash indicators are mobile-carousel only */
+  .dashes { display:none; }
   .meta { display:flex; align-items:baseline; justify-content:space-between; gap:16px; padding:8px 16px 0; border-top:.5px solid #000; }
   .name { flex:1 1 auto; min-width:0; padding:0; font-size:12.75px; font-weight:500; letter-spacing:.144em; line-height:1.45; text-align:left; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .price { flex:none; padding:0; font-size:13.5px; font-weight:400; line-height:1.45; text-align:right; white-space:nowrap; }
@@ -117,6 +121,34 @@
       gap:0; padding:0;
     }
     .card { padding-bottom:14px; }
+    /* mobile (Jimmy, Dec 21, 2026): each product photo swipes/scrolls
+       left-right Margiela-style between the main photo and the opposite
+       dummy photo. Swipe = alternative image; a single tap (not a swipe)
+       opens the product page directly — no tap-swap / double tap.
+       touch-action pan-x pan-y: horizontal swipes scroll this frame,
+       vertical swipes keep scrolling the page (never trapped). */
+    .frame {
+      display:flex; overflow-x:auto; overflow-y:hidden;
+      scroll-snap-type:x mandatory; scrollbar-width:none;
+      -webkit-overflow-scrolling:touch;
+      touch-action:pan-x pan-y; overscroll-behavior-x:contain;
+    }
+    .frame::-webkit-scrollbar { display:none; }
+    .frame img {
+      position:static; flex:0 0 100%; width:100%; height:100%;
+      scroll-snap-align:start; scroll-snap-stop:always;
+      transition:none;
+    }
+    .frame img.alt { opacity:1; }
+    /* dash indicators, same treatment as the product-page carousel,
+       aligned to the 16px name inset; pointer-events none so a tap on
+       them is still a tap on the photo and opens the product page */
+    .dashes {
+      display:flex; gap:5px; position:absolute; left:16px; bottom:8px;
+      z-index:2; pointer-events:none;
+    }
+    .dashes i { display:block; width:18px; height:2px; background:rgba(0,0,0,.28); }
+    .dashes i.on { background:#000; }
     .name { font-size:10.25px; font-weight:500; letter-spacing:.144em; text-transform:uppercase; padding:0; white-space:nowrap; }
     .price { font-size:11px; font-weight:400; letter-spacing:.16em; padding:0; white-space:nowrap; }
     header {
@@ -153,9 +185,12 @@
   <main class="grid">
     <article class="card">
       <a class="card-link" href="/shop/product-1/" aria-label="INDIEGROW SHIRT">
-        <div class="frame">
-          <img class="main" src="/assets/product-1.jpg" alt="" draggable="false" />
-          <img class="alt" src="/assets/product-2.webp" alt="" draggable="false" aria-hidden="true" />
+        <div class="frame-wrap">
+          <div class="frame">
+            <img class="main" src="/assets/product-1.jpg" alt="" draggable="false" />
+            <img class="alt" src="/assets/product-2.webp" alt="" draggable="false" aria-hidden="true" />
+          </div>
+          <span class="dashes" aria-hidden="true"><i class="on"></i><i></i></span>
         </div>
         <div class="meta">
           <span class="name">INDIEGROW SHIRT</span>
@@ -166,9 +201,12 @@
 
     <article class="card">
       <a class="card-link" href="/shop/product-2/" aria-label="POLKA POLK SHIRT">
-        <div class="frame">
-          <img class="main" src="/assets/product-2.webp" alt="" draggable="false" />
-          <img class="alt" src="/assets/product-1.jpg" alt="" draggable="false" aria-hidden="true" />
+        <div class="frame-wrap">
+          <div class="frame">
+            <img class="main" src="/assets/product-2.webp" alt="" draggable="false" />
+            <img class="alt" src="/assets/product-1.jpg" alt="" draggable="false" aria-hidden="true" />
+          </div>
+          <span class="dashes" aria-hidden="true"><i class="on"></i><i></i></span>
         </div>
         <div class="meta">
           <span class="name">POLKA POLK SHIRT</span>
@@ -179,9 +217,12 @@
 
     <article class="card">
       <a class="card-link" href="/shop/product-3/" aria-label="KLIM T-SHIRT">
-        <div class="frame">
-          <img class="main" src="/assets/product-1.jpg" alt="" draggable="false" />
-          <img class="alt" src="/assets/product-2.webp" alt="" draggable="false" aria-hidden="true" />
+        <div class="frame-wrap">
+          <div class="frame">
+            <img class="main" src="/assets/product-1.jpg" alt="" draggable="false" />
+            <img class="alt" src="/assets/product-2.webp" alt="" draggable="false" aria-hidden="true" />
+          </div>
+          <span class="dashes" aria-hidden="true"><i class="on"></i><i></i></span>
         </div>
         <div class="meta">
           <span class="name">KLIM T-SHIRT</span>
@@ -192,9 +233,12 @@
 
     <article class="card">
       <a class="card-link" href="/shop/product-4/" aria-label="BULTORO HOODIE">
-        <div class="frame">
-          <img class="main" src="/assets/product-2.webp" alt="" draggable="false" />
-          <img class="alt" src="/assets/product-1.jpg" alt="" draggable="false" aria-hidden="true" />
+        <div class="frame-wrap">
+          <div class="frame">
+            <img class="main" src="/assets/product-2.webp" alt="" draggable="false" />
+            <img class="alt" src="/assets/product-1.jpg" alt="" draggable="false" aria-hidden="true" />
+          </div>
+          <span class="dashes" aria-hidden="true"><i class="on"></i><i></i></span>
         </div>
         <div class="meta">
           <span class="name">BULTORO HOODIE</span>
@@ -205,9 +249,12 @@
 
     <article class="card">
       <a class="card-link" href="/shop/product-5/" aria-label="BAOTOSH PANT">
-        <div class="frame">
-          <img class="main" src="/assets/product-1.jpg" alt="" draggable="false" />
-          <img class="alt" src="/assets/product-2.webp" alt="" draggable="false" aria-hidden="true" />
+        <div class="frame-wrap">
+          <div class="frame">
+            <img class="main" src="/assets/product-1.jpg" alt="" draggable="false" />
+            <img class="alt" src="/assets/product-2.webp" alt="" draggable="false" aria-hidden="true" />
+          </div>
+          <span class="dashes" aria-hidden="true"><i class="on"></i><i></i></span>
         </div>
         <div class="meta">
           <span class="name">BAOTOSH PANT</span>
@@ -218,9 +265,12 @@
 
     <article class="card">
       <a class="card-link" href="/shop/product-6/" aria-label="BAOTOSH SHORT">
-        <div class="frame">
-          <img class="main" src="/assets/product-2.webp" alt="" draggable="false" />
-          <img class="alt" src="/assets/product-1.jpg" alt="" draggable="false" aria-hidden="true" />
+        <div class="frame-wrap">
+          <div class="frame">
+            <img class="main" src="/assets/product-2.webp" alt="" draggable="false" />
+            <img class="alt" src="/assets/product-1.jpg" alt="" draggable="false" aria-hidden="true" />
+          </div>
+          <span class="dashes" aria-hidden="true"><i class="on"></i><i></i></span>
         </div>
         <div class="meta">
           <span class="name">BAOTOSH SHORT</span>
@@ -231,9 +281,12 @@
 
     <article class="card">
       <a class="card-link" href="/shop/product-7/" aria-label="ZERASK SWIM SHORTS">
-        <div class="frame">
-          <img class="main" src="/assets/product-1.jpg" alt="" draggable="false" />
-          <img class="alt" src="/assets/product-2.webp" alt="" draggable="false" aria-hidden="true" />
+        <div class="frame-wrap">
+          <div class="frame">
+            <img class="main" src="/assets/product-1.jpg" alt="" draggable="false" />
+            <img class="alt" src="/assets/product-2.webp" alt="" draggable="false" aria-hidden="true" />
+          </div>
+          <span class="dashes" aria-hidden="true"><i class="on"></i><i></i></span>
         </div>
         <div class="meta">
           <span class="name">ZERASK SWIM SHORTS</span>
@@ -244,9 +297,12 @@
 
     <article class="card">
       <a class="card-link" href="/shop/product-8/" aria-label="HINOKIO FRAGRANCE">
-        <div class="frame">
-          <img class="main" src="/assets/product-2.webp" alt="" draggable="false" />
-          <img class="alt" src="/assets/product-1.jpg" alt="" draggable="false" aria-hidden="true" />
+        <div class="frame-wrap">
+          <div class="frame">
+            <img class="main" src="/assets/product-2.webp" alt="" draggable="false" />
+            <img class="alt" src="/assets/product-1.jpg" alt="" draggable="false" aria-hidden="true" />
+          </div>
+          <span class="dashes" aria-hidden="true"><i class="on"></i><i></i></span>
         </div>
         <div class="meta">
           <span class="name">HINOKIO FRAGRANCE</span>
@@ -257,9 +313,12 @@
 
     <article class="card">
       <a class="card-link" href="/shop/product-9/" aria-label="LALO CANDLE">
-        <div class="frame">
-          <img class="main" src="/assets/product-1.jpg" alt="" draggable="false" />
-          <img class="alt" src="/assets/product-2.webp" alt="" draggable="false" aria-hidden="true" />
+        <div class="frame-wrap">
+          <div class="frame">
+            <img class="main" src="/assets/product-1.jpg" alt="" draggable="false" />
+            <img class="alt" src="/assets/product-2.webp" alt="" draggable="false" aria-hidden="true" />
+          </div>
+          <span class="dashes" aria-hidden="true"><i class="on"></i><i></i></span>
         </div>
         <div class="meta">
           <span class="name">LALO CANDLE</span>
@@ -270,9 +329,12 @@
 
     <article class="card">
       <a class="card-link" href="/shop/product-10/" aria-label="PRODUCT X">
-        <div class="frame">
-          <img class="main" src="/assets/product-2.webp" alt="" draggable="false" />
-          <img class="alt" src="/assets/product-1.jpg" alt="" draggable="false" aria-hidden="true" />
+        <div class="frame-wrap">
+          <div class="frame">
+            <img class="main" src="/assets/product-2.webp" alt="" draggable="false" />
+            <img class="alt" src="/assets/product-1.jpg" alt="" draggable="false" aria-hidden="true" />
+          </div>
+          <span class="dashes" aria-hidden="true"><i class="on"></i><i></i></span>
         </div>
         <div class="meta">
           <span class="name">PRODUCT X</span>
@@ -283,9 +345,12 @@
 
     <article class="card">
       <a class="card-link" href="/shop/product-11/" aria-label="MESHSKIN SHIRT">
-        <div class="frame">
-          <img class="main" src="/assets/product-1.jpg" alt="" draggable="false" />
-          <img class="alt" src="/assets/product-2.webp" alt="" draggable="false" aria-hidden="true" />
+        <div class="frame-wrap">
+          <div class="frame">
+            <img class="main" src="/assets/product-1.jpg" alt="" draggable="false" />
+            <img class="alt" src="/assets/product-2.webp" alt="" draggable="false" aria-hidden="true" />
+          </div>
+          <span class="dashes" aria-hidden="true"><i class="on"></i><i></i></span>
         </div>
         <div class="meta">
           <span class="name">MESHSKIN SHIRT</span>
@@ -296,9 +361,12 @@
 
     <article class="card">
       <a class="card-link" href="/shop/product-12/" aria-label="OSAKZ HAT">
-        <div class="frame">
-          <img class="main" src="/assets/product-2.webp" alt="" draggable="false" />
-          <img class="alt" src="/assets/product-1.jpg" alt="" draggable="false" aria-hidden="true" />
+        <div class="frame-wrap">
+          <div class="frame">
+            <img class="main" src="/assets/product-2.webp" alt="" draggable="false" />
+            <img class="alt" src="/assets/product-1.jpg" alt="" draggable="false" aria-hidden="true" />
+          </div>
+          <span class="dashes" aria-hidden="true"><i class="on"></i><i></i></span>
         </div>
         <div class="meta">
           <span class="name">OSAKZ HAT</span>
@@ -472,16 +540,66 @@
 <!-- soc-shop-rollover start -->
 <script>
 (function(){
-  if(!window.matchMedia("(hover: none)").matches)return;
-  document.querySelectorAll(".card .card-link").forEach(function(link){
+  /* Mobile shop grid (Jimmy, Dec 21, 2026): swipe/scroll a product photo
+     left-right to the alternative image, Margiela-mobile style; a single
+     tap opens the product page directly. No tap-swap, no double tap.
+     This script only (a) lights the dash for the photo in view and
+     (b) swallows the click a swipe would otherwise fire on release, so
+     swiping never navigates. A tap with no sideways movement is left
+     completely alone and follows the card link on the first tap. */
+  var mq=window.matchMedia("(max-width:640px)");
+  document.querySelectorAll(".card").forEach(function(card){
+    var frame=card.querySelector(".frame");
+    var link=card.querySelector(".card-link");
+    var dashes=card.querySelectorAll(".dashes i");
+    if(!frame||!link)return;
+    function show(i){
+      dashes.forEach(function(d,j){d.classList.toggle("on",j===i);});
+    }
+    var ticking=false;
+    frame.addEventListener("scroll",function(){
+      if(ticking)return;ticking=true;
+      requestAnimationFrame(function(){
+        ticking=false;
+        var w=frame.clientWidth;
+        if(w>0)show(Math.max(0,Math.min(dashes.length-1,Math.round(frame.scrollLeft/w))));
+      });
+    },{passive:true});
+    var startX=0,startY=0,swiped=false,suppressClick=false,clearTimer=null;
+    frame.addEventListener("touchstart",function(e){
+      /* a new touch is a new gesture: any click still owed to the last
+         swipe has already fired, so never carry suppression into it */
+      swiped=false;suppressClick=false;
+      if(clearTimer){clearTimeout(clearTimer);clearTimer=null;}
+      var t=e.changedTouches[0];startX=t.clientX;startY=t.clientY;
+    },{passive:true});
+    frame.addEventListener("touchmove",function(e){
+      var t=e.changedTouches[0];
+      var dx=t.clientX-startX,dy=t.clientY-startY;
+      if(Math.abs(dx)>10&&Math.abs(dx)>Math.abs(dy))swiped=true;
+    },{passive:true});
+    function endTouch(){
+      if(!swiped)return;
+      swiped=false;suppressClick=true;
+      if(clearTimer)clearTimeout(clearTimer);
+      clearTimer=setTimeout(function(){suppressClick=false;clearTimer=null;},400);
+    }
+    frame.addEventListener("touchend",endTouch,{passive:true});
+    frame.addEventListener("touchcancel",endTouch,{passive:true});
     link.addEventListener("click",function(e){
-      var card=link.closest(".card");
-      if(e.target.closest(".frame")&&!card.classList.contains("swapped")){
+      if(mq.matches&&suppressClick){
         e.preventDefault();
-        document.querySelectorAll(".card.swapped").forEach(function(c){if(c!==card)c.classList.remove("swapped");});
-        card.classList.add("swapped");
+        suppressClick=false;
+        if(clearTimer){clearTimeout(clearTimer);clearTimer=null;}
       }
     });
+    /* leaving the mobile layout (rotate/resize to desktop): reset to the
+       main photo so the desktop hover rollover starts clean */
+    function onBreakpoint(){
+      if(!mq.matches){frame.scrollLeft=0;show(0);}
+    }
+    if(mq.addEventListener)mq.addEventListener("change",onBreakpoint);
+    else if(mq.addListener)mq.addListener(onBreakpoint);
   });
 })();
 </script>
