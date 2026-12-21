@@ -53,21 +53,14 @@
   }
   header nav a:hover { text-decoration:underline; text-underline-offset:4px; }
 
-  /* products — 4 per line desktop, 2 mobile; each product isolated
-     in its own cell by .5px black hairlines (Dec 16, 2026 trial) */
+  /* products — 4 per line desktop, 2 mobile, flush edge to edge; each product isolated in its own cell by .5px black hairlines, name one weight bolder than the price, 0.75px smaller with tighter tracking */
   .grid {
     display:grid; grid-template-columns:repeat(4,minmax(0,1fr));
     gap:0; padding:0;
     border-top:.5px solid #000; border-left:.5px solid #000;
     align-items:start; align-content:start; flex:1 0 auto;
   }
-  .card {
-    min-width:0; padding-bottom:14px;
-    /* name/price band matches the backdrop behind the model,
-       not a white band (Morgan, Dec 16, 2026) */
-    background:#e4ded0;
-    border-right:.5px solid #000; border-bottom:.5px solid #000;
-  }
+  .card { min-width:0; padding-bottom:14px; background:#e4ded0; border-right:.5px solid #000; border-bottom:.5px solid #000; }
   .frame {
     position:relative; overflow:hidden; background:var(--tile);
     aspect-ratio:2/3; width:100%;
@@ -75,8 +68,16 @@
   .frame img {
     position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
   }
-  .name { display:block; padding:8px 76px 0 16px; font-size:12.75px; font-weight:500; letter-spacing:.144em; line-height:1.45; border-top:.5px solid #000; }
-  .price { display:block; float:right; margin-top:-19.6px; padding:0 16px 0 0; font-size:13.5px; line-height:1.45; text-align:right; }
+  .card-link { display:block; color:inherit; text-decoration:none; }
+  .frame img { transition:opacity .4s ease; }
+  .frame img.alt { opacity:0; }
+  @media (hover:hover) {
+    .card:hover .frame img.alt, .card:focus-within .frame img.alt { opacity:1; }
+  }
+  .card.swapped .frame img.alt { opacity:1; }
+  .meta { display:flex; align-items:baseline; justify-content:space-between; gap:16px; padding:8px 16px 0; border-top:.5px solid #000; }
+  .name { flex:1 1 auto; min-width:0; padding:0; font-size:12.75px; font-weight:500; letter-spacing:.144em; line-height:1.45; text-align:left; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .price { flex:none; padding:0; font-size:13.5px; font-weight:400; line-height:1.45; text-align:right; white-space:nowrap; }
 
   /* footer, same as the homepage, journal, and about pages:
      black bar at 70% opacity on the shop page, SUBSCRIBE left, copyright center,
@@ -110,14 +111,14 @@
 
   @media (max-width:640px) {
     /* mobile: 2 items per row, images touching edge to edge
-       (Margiela-style), name inset below */
+       (Margiela-style), name left and price right on one line below, each inset 16px, .5px black hairlines isolating each product, band matching the photo backdrop with a hairline above and below it */
     .grid {
       grid-template-columns:repeat(2,minmax(0,1fr));
       gap:0; padding:0;
     }
     .card { padding-bottom:14px; }
-    .name { font-size:10.25px; font-weight:500; letter-spacing:.144em; text-transform:uppercase; padding:8px 16px 0; white-space:nowrap; }
-    .price { font-size:11px; margin-top:-16px; padding:0 16px 0 0; white-space:nowrap; }
+    .name { font-size:10.25px; font-weight:500; letter-spacing:.144em; text-transform:uppercase; padding:0; white-space:nowrap; }
+    .price { font-size:11px; font-weight:400; letter-spacing:.16em; padding:0; white-space:nowrap; }
     header {
       padding-top:max(22px, env(safe-area-inset-top,0px));
       padding-bottom:22px;
@@ -151,99 +152,159 @@
 
   <main class="grid">
     <article class="card">
-      <div class="frame">
-        <img src="/assets/product-1.jpg" alt="Dummy product image: model in a blue-grey button-up shirt and dark cropped trousers" />
-      </div>
-      <span class="name">PRODUCT I</span>
-      <span class="price">$0.00</span>
+      <a class="card-link" href="/shop/product-1/" aria-label="PRODUCT I">
+        <div class="frame">
+          <img class="main" src="/assets/product-1.jpg" alt="" draggable="false" />
+          <img class="alt" src="/assets/product-2.webp" alt="" draggable="false" aria-hidden="true" />
+        </div>
+        <div class="meta">
+          <span class="name">PRODUCT I</span>
+          <span class="price">$0.00</span>
+        </div>
+      </a>
     </article>
 
     <article class="card">
-      <div class="frame">
-        <img src="/assets/product-2.webp" alt="Dummy product image: model in a red patterned short-sleeve shirt and dark cropped trousers" />
-      </div>
-      <span class="name">PRODUCT II</span>
-      <span class="price">$0.00</span>
+      <a class="card-link" href="/shop/product-2/" aria-label="PRODUCT II">
+        <div class="frame">
+          <img class="main" src="/assets/product-2.webp" alt="" draggable="false" />
+          <img class="alt" src="/assets/product-1.jpg" alt="" draggable="false" aria-hidden="true" />
+        </div>
+        <div class="meta">
+          <span class="name">PRODUCT II</span>
+          <span class="price">$0.00</span>
+        </div>
+      </a>
     </article>
 
     <article class="card">
-      <div class="frame">
-        <img src="/assets/product-1.jpg" alt="Dummy product image: model in a blue-grey button-up shirt and dark cropped trousers" />
-      </div>
-      <span class="name">PRODUCT III</span>
-      <span class="price">$0.00</span>
+      <a class="card-link" href="/shop/product-3/" aria-label="PRODUCT III">
+        <div class="frame">
+          <img class="main" src="/assets/product-1.jpg" alt="" draggable="false" />
+          <img class="alt" src="/assets/product-2.webp" alt="" draggable="false" aria-hidden="true" />
+        </div>
+        <div class="meta">
+          <span class="name">PRODUCT III</span>
+          <span class="price">$0.00</span>
+        </div>
+      </a>
     </article>
 
     <article class="card">
-      <div class="frame">
-        <img src="/assets/product-2.webp" alt="Dummy product image: model in a red patterned short-sleeve shirt and dark cropped trousers" />
-      </div>
-      <span class="name">PRODUCT IV</span>
-      <span class="price">$0.00</span>
+      <a class="card-link" href="/shop/product-4/" aria-label="PRODUCT IV">
+        <div class="frame">
+          <img class="main" src="/assets/product-2.webp" alt="" draggable="false" />
+          <img class="alt" src="/assets/product-1.jpg" alt="" draggable="false" aria-hidden="true" />
+        </div>
+        <div class="meta">
+          <span class="name">PRODUCT IV</span>
+          <span class="price">$0.00</span>
+        </div>
+      </a>
     </article>
 
     <article class="card">
-      <div class="frame">
-        <img src="/assets/product-1.jpg" alt="Dummy product image: model in a blue-grey button-up shirt and dark cropped trousers" />
-      </div>
-      <span class="name">PRODUCT V</span>
-      <span class="price">$0.00</span>
+      <a class="card-link" href="/shop/product-5/" aria-label="PRODUCT V">
+        <div class="frame">
+          <img class="main" src="/assets/product-1.jpg" alt="" draggable="false" />
+          <img class="alt" src="/assets/product-2.webp" alt="" draggable="false" aria-hidden="true" />
+        </div>
+        <div class="meta">
+          <span class="name">PRODUCT V</span>
+          <span class="price">$0.00</span>
+        </div>
+      </a>
     </article>
 
     <article class="card">
-      <div class="frame">
-        <img src="/assets/product-2.webp" alt="Dummy product image: model in a red patterned short-sleeve shirt and dark cropped trousers" />
-      </div>
-      <span class="name">PRODUCT VI</span>
-      <span class="price">$0.00</span>
+      <a class="card-link" href="/shop/product-6/" aria-label="PRODUCT VI">
+        <div class="frame">
+          <img class="main" src="/assets/product-2.webp" alt="" draggable="false" />
+          <img class="alt" src="/assets/product-1.jpg" alt="" draggable="false" aria-hidden="true" />
+        </div>
+        <div class="meta">
+          <span class="name">PRODUCT VI</span>
+          <span class="price">$0.00</span>
+        </div>
+      </a>
     </article>
 
     <article class="card">
-      <div class="frame">
-        <img src="/assets/product-1.jpg" alt="Dummy product image: model in a blue-grey button-up shirt and dark cropped trousers" />
-      </div>
-      <span class="name">PRODUCT VII</span>
-      <span class="price">$0.00</span>
+      <a class="card-link" href="/shop/product-7/" aria-label="PRODUCT VII">
+        <div class="frame">
+          <img class="main" src="/assets/product-1.jpg" alt="" draggable="false" />
+          <img class="alt" src="/assets/product-2.webp" alt="" draggable="false" aria-hidden="true" />
+        </div>
+        <div class="meta">
+          <span class="name">PRODUCT VII</span>
+          <span class="price">$0.00</span>
+        </div>
+      </a>
     </article>
 
     <article class="card">
-      <div class="frame">
-        <img src="/assets/product-2.webp" alt="Dummy product image: model in a red patterned short-sleeve shirt and dark cropped trousers" />
-      </div>
-      <span class="name">PRODUCT VIII</span>
-      <span class="price">$0.00</span>
+      <a class="card-link" href="/shop/product-8/" aria-label="PRODUCT VIII">
+        <div class="frame">
+          <img class="main" src="/assets/product-2.webp" alt="" draggable="false" />
+          <img class="alt" src="/assets/product-1.jpg" alt="" draggable="false" aria-hidden="true" />
+        </div>
+        <div class="meta">
+          <span class="name">PRODUCT VIII</span>
+          <span class="price">$0.00</span>
+        </div>
+      </a>
     </article>
 
     <article class="card">
-      <div class="frame">
-        <img src="/assets/product-1.jpg" alt="Dummy product image: model in a blue-grey button-up shirt and dark cropped trousers" />
-      </div>
-      <span class="name">PRODUCT IX</span>
-      <span class="price">$0.00</span>
+      <a class="card-link" href="/shop/product-9/" aria-label="PRODUCT IX">
+        <div class="frame">
+          <img class="main" src="/assets/product-1.jpg" alt="" draggable="false" />
+          <img class="alt" src="/assets/product-2.webp" alt="" draggable="false" aria-hidden="true" />
+        </div>
+        <div class="meta">
+          <span class="name">PRODUCT IX</span>
+          <span class="price">$0.00</span>
+        </div>
+      </a>
     </article>
 
     <article class="card">
-      <div class="frame">
-        <img src="/assets/product-2.webp" alt="Dummy product image: model in a red patterned short-sleeve shirt and dark cropped trousers" />
-      </div>
-      <span class="name">PRODUCT X</span>
-      <span class="price">$0.00</span>
+      <a class="card-link" href="/shop/product-10/" aria-label="PRODUCT X">
+        <div class="frame">
+          <img class="main" src="/assets/product-2.webp" alt="" draggable="false" />
+          <img class="alt" src="/assets/product-1.jpg" alt="" draggable="false" aria-hidden="true" />
+        </div>
+        <div class="meta">
+          <span class="name">PRODUCT X</span>
+          <span class="price">$0.00</span>
+        </div>
+      </a>
     </article>
 
     <article class="card">
-      <div class="frame">
-        <img src="/assets/product-1.jpg" alt="Dummy product image: model in a blue-grey button-up shirt and dark cropped trousers" />
-      </div>
-      <span class="name">PRODUCT XI</span>
-      <span class="price">$0.00</span>
+      <a class="card-link" href="/shop/product-11/" aria-label="PRODUCT XI">
+        <div class="frame">
+          <img class="main" src="/assets/product-1.jpg" alt="" draggable="false" />
+          <img class="alt" src="/assets/product-2.webp" alt="" draggable="false" aria-hidden="true" />
+        </div>
+        <div class="meta">
+          <span class="name">PRODUCT XI</span>
+          <span class="price">$0.00</span>
+        </div>
+      </a>
     </article>
 
     <article class="card">
-      <div class="frame">
-        <img src="/assets/product-2.webp" alt="Dummy product image: model in a red patterned short-sleeve shirt and dark cropped trousers" />
-      </div>
-      <span class="name">PRODUCT XII</span>
-      <span class="price">$0.00</span>
+      <a class="card-link" href="/shop/product-12/" aria-label="PRODUCT XII">
+        <div class="frame">
+          <img class="main" src="/assets/product-2.webp" alt="" draggable="false" />
+          <img class="alt" src="/assets/product-1.jpg" alt="" draggable="false" aria-hidden="true" />
+        </div>
+        <div class="meta">
+          <span class="name">PRODUCT XII</span>
+          <span class="price">$0.00</span>
+        </div>
+      </a>
     </article>
   </main>
 
@@ -405,5 +466,25 @@
 <style>img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}</style>
 <script>document.addEventListener('dragstart',function(e){if(e.target&&e.target.tagName==='IMG')e.preventDefault();});document.querySelectorAll('img').forEach(function(i){i.draggable=false;});</script>
 <!-- soc-no-drag end -->
+<!-- soc-anchored-footer start -->
+<style>body:not(:has(>.below)){display:flex;flex-direction:column;min-height:100dvh}body:not(:has(>.below))>main{flex:1 0 auto}footer{position:relative;left:auto;right:auto;bottom:auto;z-index:auto}body{padding-bottom:0}.shop-wrap{padding-bottom:0}</style>
+<!-- soc-anchored-footer end -->
+<!-- soc-shop-rollover start -->
+<script>
+(function(){
+  if(!window.matchMedia("(hover: none)").matches)return;
+  document.querySelectorAll(".card .card-link").forEach(function(link){
+    link.addEventListener("click",function(e){
+      var card=link.closest(".card");
+      if(e.target.closest(".frame")&&!card.classList.contains("swapped")){
+        e.preventDefault();
+        document.querySelectorAll(".card.swapped").forEach(function(c){if(c!==card)c.classList.remove("swapped");});
+        card.classList.add("swapped");
+      }
+    });
+  });
+})();
+</script>
+<!-- soc-shop-rollover end -->
 </body>
 </html>
