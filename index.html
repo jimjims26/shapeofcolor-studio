@@ -359,13 +359,17 @@
       .shop-head h2{margin:0;font-weight:400;font-size:11px;line-height:1.4;letter-spacing:.16em;text-transform:uppercase}
       .pgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 10px;margin-top:8px;align-items:start}
       .pcard{display:block;min-width:0;padding-bottom:0;background:transparent;border:0;outline:none;text-decoration:none;color:#111}
+      .pcard .pframe-wrap{display:block;position:relative}
       .pcard .pframe{display:block;position:relative;overflow:hidden;background:#f2f2f2;width:100%;aspect-ratio:2/3}
-      .pcard .pframe img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-      @media (max-width:900px){.shop-home{margin-top:0;padding:22px 16px 22px}.pgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px}}
+      .pcard .pframe img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .4s ease}
+      .pcard .pframe img.alt{opacity:0}
+      @media (hover:hover){.pcard:hover .pframe img.alt,.pcard:focus-visible .pframe img.alt{opacity:1}}
+      .pdashes{display:none}
+      @media (max-width:900px){.shop-home{margin-top:0;padding:22px 16px 22px}.pgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px}.pcard .pframe{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;overscroll-behavior-x:contain}.pcard .pframe::-webkit-scrollbar{display:none}.pcard .pframe img{position:static;flex:0 0 100%;width:100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;transition:none}.pcard .pframe img.alt{opacity:1}.pdashes{display:flex;gap:5px;position:absolute;left:16px;bottom:8px;z-index:2;pointer-events:none}.pdashes i{display:block;width:18px;height:2px;background:rgba(0,0,0,.28)}.pdashes i.on{background:#000}}
       .below footer{margin-top:0;color:#fff}
       @media (max-width:900px){.journal{padding:18px 16px 24px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 12px}.card .over h3{font-size:12px}.card .desc{white-space:normal;overflow:visible;font-size:12.5px;text-wrap:balance;min-height:2.9em}}
       @media (max-width:640px){.below footer{margin-top:0}}
-      @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card .frame img{transition:none}.photo,.journal::before,.shop-wrap::before{transform:none}}
+      @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card .frame img{transition:none}.pcard .pframe img{transition:none}.photo,.journal::before,.shop-wrap::before{transform:none}}
     
     /* footer anchored to the bottom of the page length (Dec 16, 2026):
        it scrolls with the page and sits flush at the very end,
@@ -434,10 +438,10 @@
       <section class="shop-home" id="shop" aria-label="Shop products">
         <div class="shop-head"><h2>Shop</h2><a class="view-all" href="/shop">View all →</a></div>
         <div class="pgrid">
-        <a class="pcard" href="/shop/product-3/" aria-label="KLIM T-SHIRT"><span class="pframe"><img src="assets/product-3-mxxp8cgd-0.jpg" alt="" draggable="false" /></span></a>
-        <a class="pcard" href="/shop/product-4/" aria-label="BULTORO HOODIE"><span class="pframe"><img src="assets/product-4-mxxsdjdv-0.jpg" alt="" draggable="false" /></span></a>
-        <a class="pcard" href="/shop/product-8/" aria-label="HINOKIO FRAGRANCE"><span class="pframe"><img src="assets/product-8-mxxm1rc0-0.jpg" alt="" draggable="false" style="object-position:100% 50%" /></span></a>
-        <a class="pcard" href="/shop/product-10/" aria-label="BOAT TOTE"><span class="pframe"><img src="assets/product-10-mxxmb59y-0.jpg" alt="" draggable="false" /></span></a>
+        <a class="pcard" href="/shop/product-3/" aria-label="KLIM T-SHIRT"><span class="pframe-wrap"><span class="pframe"><img class="main" src="assets/product-3-mxxp8cgd-0.jpg" alt="" draggable="false" /><img class="alt" src="assets/product-3-mxxpl2tm-0.jpg" alt="" draggable="false" aria-hidden="true" /></span><span class="pdashes" aria-hidden="true"><i class="on"></i><i></i></span></span></a>
+        <a class="pcard" href="/shop/product-4/" aria-label="BULTORO HOODIE"><span class="pframe-wrap"><span class="pframe"><img class="main" src="assets/product-4-mxxsdjdv-0.jpg" alt="" draggable="false" /><img class="alt" src="assets/product-4-mxxse1s0-0.jpg" alt="" draggable="false" aria-hidden="true" /></span><span class="pdashes" aria-hidden="true"><i class="on"></i><i></i></span></span></a>
+        <a class="pcard" href="/shop/product-1/" aria-label="INDIEGROW SHIRT"><span class="pframe-wrap"><span class="pframe"><img class="main" src="assets/product-1.jpg" alt="" draggable="false" /><img class="alt" src="assets/product-1-mxxnf4yj-0.jpg" alt="" draggable="false" aria-hidden="true" /></span><span class="pdashes" aria-hidden="true"><i class="on"></i><i></i></span></span></a>
+        <a class="pcard" href="/shop/product-8/" aria-label="HINOKIO FRAGRANCE"><span class="pframe-wrap"><span class="pframe"><img class="main" src="assets/product-8-mxxm1rc0-0.jpg" alt="" draggable="false" style="object-position:100% 50%" /><img class="alt" src="assets/product-8-mxxm1edi-1.jpg" alt="" draggable="false" aria-hidden="true" /></span><span class="pdashes" aria-hidden="true"><i class="on"></i><i></i></span></span></a>
         </div>
       </section>
 
@@ -620,5 +624,69 @@ if(rm.addEventListener)rm.addEventListener('change',sync);sync();})();
 <!-- soc-anchored-footer start -->
 <style>body:not(:has(>.below)){display:flex;flex-direction:column;min-height:100dvh}body:not(:has(>.below))>main{flex:1 0 auto}footer{position:relative;left:auto;right:auto;bottom:auto;z-index:auto}body{padding-bottom:0}.shop-wrap{padding-bottom:0}</style>
 <!-- soc-anchored-footer end -->
+<!-- soc-home-shop-swipe start -->
+<script>
+(function(){
+  /* Homepage shop row (Jimmy, Dec 21, 2026): swipe/scroll a product
+     photo left-right to the alternative image, like the /shop grid;
+     a single tap opens the product page directly. This script only
+     (a) lights the dash for the photo in view and (b) swallows the
+     click a swipe would otherwise fire on release, so swiping never
+     navigates. A tap with no sideways movement is left completely
+     alone and follows the card link on the first tap. */
+  var mq=window.matchMedia("(max-width:900px)");
+  document.querySelectorAll(".pcard").forEach(function(card){
+    var frame=card.querySelector(".pframe");
+    var dashes=card.querySelectorAll(".pdashes i");
+    if(!frame)return;
+    function show(i){
+      dashes.forEach(function(d,j){d.classList.toggle("on",j===i);});
+    }
+    var ticking=false;
+    frame.addEventListener("scroll",function(){
+      if(ticking)return;ticking=true;
+      requestAnimationFrame(function(){
+        ticking=false;
+        var w=frame.clientWidth;
+        if(w>0)show(Math.max(0,Math.min(dashes.length-1,Math.round(frame.scrollLeft/w))));
+      });
+    },{passive:true});
+    var startX=0,startY=0,swiped=false,suppressClick=false,clearTimer=null;
+    frame.addEventListener("touchstart",function(e){
+      swiped=false;suppressClick=false;
+      if(clearTimer){clearTimeout(clearTimer);clearTimer=null;}
+      var t=e.changedTouches[0];startX=t.clientX;startY=t.clientY;
+    },{passive:true});
+    frame.addEventListener("touchmove",function(e){
+      var t=e.changedTouches[0];
+      var dx=t.clientX-startX,dy=t.clientY-startY;
+      if(Math.abs(dx)>10&&Math.abs(dx)>Math.abs(dy))swiped=true;
+    },{passive:true});
+    function endTouch(){
+      if(!swiped)return;
+      swiped=false;suppressClick=true;
+      if(clearTimer)clearTimeout(clearTimer);
+      clearTimer=setTimeout(function(){suppressClick=false;clearTimer=null;},400);
+    }
+    frame.addEventListener("touchend",endTouch,{passive:true});
+    frame.addEventListener("touchcancel",endTouch,{passive:true});
+    card.addEventListener("click",function(e){
+      if(mq.matches&&suppressClick){
+        e.preventDefault();
+        suppressClick=false;
+        if(clearTimer){clearTimeout(clearTimer);clearTimer=null;}
+      }
+    });
+    /* leaving the mobile layout (rotate/resize to desktop): reset to the
+       main photo so the desktop hover rollover starts clean */
+    function onBreakpoint(){
+      if(!mq.matches){frame.scrollLeft=0;show(0);}
+    }
+    if(mq.addEventListener)mq.addEventListener("change",onBreakpoint);
+    else if(mq.addListener)mq.addListener(onBreakpoint);
+  });
+})();
+</script>
+<!-- soc-home-shop-swipe end -->
 </body>
 </html>
