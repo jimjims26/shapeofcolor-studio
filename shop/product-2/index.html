@@ -154,12 +154,13 @@
     .stack { display:none; }
     .carousel { display:block; position:relative; }
     .stage {
-      display:flex; overflow-x:auto; scroll-snap-type:x mandatory;
+      display:flex; align-items:flex-start; overflow-x:auto; scroll-snap-type:x mandatory;
       scrollbar-width:none; -webkit-overflow-scrolling:touch;
     }
     .stage::-webkit-scrollbar { display:none; }
     .stage img {
-      flex:0 0 92%; width:92%; height:auto; scroll-snap-align:start;
+      flex:0 0 92%; width:92%; height:auto; align-self:flex-start;
+      object-fit:contain; scroll-snap-align:start;
     }
     .stage img:only-child { flex-basis:100%; width:100%; }
     .dashes { display:flex; gap:5px; position:absolute; left:20px; bottom:8px; z-index:2; }
