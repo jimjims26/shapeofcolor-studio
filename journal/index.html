@@ -190,11 +190,13 @@
   .story .body-after:empty { display: none; }
   .story .gallery {
     width: 100%; max-width: 660px; margin: 28px auto 0;
-    display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px;
+    display: flex; flex-wrap: wrap; justify-content: center;
+    --gallery-gap: 6px; gap: var(--gallery-gap);
   }
   .story .gallery:empty { display: none; }
   .story .gallery .thumb {
     display: block; width: 100%; padding: 0; overflow: hidden;
+    flex: 0 0 calc((100% - (var(--gallery-cols, 5) - 1) * var(--gallery-gap, 6px)) / var(--gallery-cols, 5));
     aspect-ratio: 3 / 4; background: #f2f2f2; cursor: zoom-in;
   }
   .story .gallery .thumb img {
@@ -312,7 +314,7 @@
     .story-head { padding-top: 22px; }
     .story .body { padding-top: 8px; font-size: 13.5px; }
     .story .next { margin-top: 40px; }
-    .story .gallery { width: 100%; gap: 5px; }
+    .story .gallery { width: 100%; --gallery-gap: 5px; gap: var(--gallery-gap); }
     .lightbox .lb-stage { padding: 0 8px 4px; }
     .lightbox .lb-nav { width: 40px; height: 56px; font-size: 22px; }
     .lightbox .lb-prev { left: 0; }
@@ -683,11 +685,12 @@
     if (Math.abs(dx) > 48) stepLightbox(dx < 0 ? 1 : -1);
   }, { passive: true });
 
-  /* Galleries stay together as one aligned grid: the column count
-     fits the photo count so rows come out even (6 photos = 3 across
-     x 2 rows, filling the text column — never 5 + 1 orphan), and
-     the main gallery sits whole at the bottom, never split half
-     midway / half at the bottom. */
+  /* Galleries stay together as one aligned, always-centered grid:
+     the column count fits the photo count so rows come out even
+     (4 photos = one row of 4, 5 = one row of 5, 6 = 3 across x 2
+     rows, filling the text column — never 5 + 1 orphan; a short
+     last row centers), and the main gallery sits whole at the
+     bottom, never split half midway / half at the bottom. */
   function galleryColumns(count) {
     if (count <= 2) return Math.max(count, 1);
     for (var c = 5; c >= 3; c--) if (count % c === 0) return c;
@@ -717,7 +720,7 @@
           var photos = block[1] || [];
           var gallery = document.createElement("div");
           gallery.className = "gallery";
-          gallery.style.gridTemplateColumns = "repeat(" + galleryColumns(photos.length) + ", 1fr)";
+          gallery.style.setProperty("--gallery-cols", galleryColumns(photos.length));
           photos.forEach(function (photo, i) {
             var thumb = document.createElement("button");
             thumb.className = "thumb";
@@ -763,7 +766,7 @@
     function fillGallery(id, photos, offset) {
       var gallery = document.getElementById(id);
       gallery.innerHTML = "";
-      gallery.style.gridTemplateColumns = "repeat(" + galleryColumns(photos.length) + ", 1fr)";
+      gallery.style.setProperty("--gallery-cols", galleryColumns(photos.length));
       photos.forEach(function (photo, i) {
         var index = offset + i;
         var thumb = document.createElement("button");
