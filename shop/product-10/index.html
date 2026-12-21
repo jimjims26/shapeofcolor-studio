@@ -182,6 +182,7 @@
     .p-size { order:6; padding-left:34px; margin-bottom:26px; }
     .letter-links { order:7; display:block; padding-left:34px; margin-bottom:8px; }
     .letter-links button { display:flex; align-items:center; min-height:48px; padding:6px 12px 6px 0; text-align:left; }
+    .letter-links .dot { font-size:7px; line-height:1; margin-right:6px; }
     .accordions { order:8; margin:0; }
     .acc { border-top:0; }
     .acc:last-child { border-bottom:0; }
@@ -241,9 +242,9 @@
         <p class="p-notes">Notes: black leather, hand stitching, unlined.</p>
         <p class="p-size">One size</p>
         <div class="letter-links">
-        <button type="button" data-acc="details" aria-expanded="false">◆A·Details &nbsp;»</button>
-        <button type="button" data-acc="sizeGuide" aria-expanded="false">◆B·Size guide &nbsp;»</button>
-        <button type="button" data-acc="shipping" aria-expanded="false">◆C·Shipping &amp; Delivery &nbsp;»</button>
+        <button type="button" data-acc="details" aria-expanded="false"><span class="dot" aria-hidden="true">●</span>A·Details &nbsp;»</button>
+        <button type="button" data-acc="sizeGuide" aria-expanded="false"><span class="dot" aria-hidden="true">●</span>B·Size guide &nbsp;»</button>
+        <button type="button" data-acc="shipping" aria-expanded="false"><span class="dot" aria-hidden="true">●</span>C·Shipping &amp; Delivery &nbsp;»</button>
         </div>
         <div class="accordions">
         <div class="acc" data-acc-panel="details">
