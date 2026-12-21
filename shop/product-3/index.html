@@ -135,7 +135,7 @@
 
   @media (max-width:760px) {
     /* iPhone: Margiela mobile — swipe carousel with next-photo
-       peek + dash indicators, color + thumbnail, indented
+       peek + dash indicators, color + thumbnail, flush-left
        description with More, lettered links, pinned ADD TO BAG */
     body { font-size:13.5px; }
     header { padding-top:max(22px, env(safe-area-inset-top,0px)); padding-bottom:22px; }
@@ -162,33 +162,33 @@
       flex:0 0 92%; width:92%; height:auto; scroll-snap-align:start;
     }
     .stage img:only-child { flex-basis:100%; width:100%; }
-    .dashes { display:flex; gap:5px; position:absolute; left:16px; bottom:8px; z-index:2; }
+    .dashes { display:flex; gap:5px; position:absolute; left:20px; bottom:8px; z-index:2; }
     .dashes button { width:26px; height:36px; display:flex; align-items:center; }
     .dashes i { display:block; width:18px; height:2px; background:rgba(0,0,0,.28); }
     .dashes button.on i { background:#000; }
-    .pp-info { position:static; max-height:none; overflow:visible; padding:26px 20px 40px; }
+    .pp-info { position:static; max-height:none; overflow:visible; padding:26px 20px 40px; text-align:left; }
     .p-color { order:1; font-size:10.25px; margin:0 0 34px; }
     .p-color .thumb { width:64px; margin-top:10px; border:0; }
     .p-name { order:2; font-size:10.25px; margin-bottom:4px; }
     .p-price { order:3; font-size:11px; margin-bottom:30px; }
-    .p-desc { order:4; margin:0 0 26px; padding-left:34px; }
+    .p-desc { order:4; margin:0 0 26px; }
     .p-desc .rest { display:none; }
     .p-desc.expanded .rest { display:inline; }
     .p-desc .more-btn {
       display:inline-block; text-decoration:underline; text-underline-offset:4px;
       padding:8px 10px 8px 0; min-height:40px;
     }
-    .p-notes { order:5; padding-left:34px; margin-bottom:14px; }
-    .p-size { order:6; padding-left:34px; margin-bottom:26px; }
-    .letter-links { order:7; display:block; padding-left:34px; margin-bottom:8px; }
+    .p-notes { order:5; margin-bottom:14px; }
+    .p-size { order:6; margin-bottom:26px; }
+    .letter-links { order:7; display:block; margin-bottom:8px; }
     .letter-links button { display:flex; align-items:center; min-height:48px; padding:6px 12px 6px 0; text-align:left; }
     .letter-links .dot { font-size:7px; line-height:1; margin-right:6px; }
     .accordions { order:8; margin:0; }
     .acc { border-top:0; }
     .acc:last-child { border-bottom:0; }
     .acc-head { display:none; }
-    .acc-body { padding:2px 0 24px 34px; }
-    .bag-note { order:9; margin:6px 0 0; padding-left:34px; }
+    .acc-body { padding:2px 0 24px; }
+    .bag-note { order:9; margin:6px 0 0; }
     .buy-row {
       order:10; position:fixed; left:0; right:0; bottom:0; z-index:40;
       margin:0; gap:0; background:#fff;
