@@ -67,8 +67,8 @@
         display: flex;
         flex-direction: column;
       }
-      /* The header matches the journal header: black at 35%
-         opacity so the photo shows through, the same 26px of
+      /* The header matches the journal header: solid black, no
+         opacity (Jimmy, Dec 23, 2026), the same 26px of
          padding above and below, and the branding and nav centered
          in the height of the rectangle. */
       .topbar {
@@ -77,7 +77,7 @@
         justify-content: space-between;
         align-items: center;
         gap: 24px;
-        background: rgba(0,0,0,.35);
+        background: #000;
         padding: max(26px, env(safe-area-inset-top, 0px)) var(--edge-pad) 26px;
         container-type: inline-size;
       }
@@ -206,7 +206,7 @@
       }
 
       /* ---------- footer over the photo (no HOME link here) ----------
-         35% opacity, so the photo underneath shows through it.
+         solid black, no opacity (Jimmy, Dec 23, 2026).
          Equal padding above and below, and every item centered on
          the row's midline, so all the footer text sits centered in
          the height of the translucent rectangle. */
@@ -214,7 +214,7 @@
         --footer-pad-y: 26px;
         position: relative;
         flex: none;
-        background: rgba(0,0,0,.35);
+        background: #000;
         padding: var(--footer-pad-y) var(--edge-pad) max(var(--footer-pad-y), env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
       }
       /* signup left, copyright center, links right — all centered
@@ -330,8 +330,7 @@
       .scroll-cue{position:absolute;z-index:2;left:50%;bottom:76px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:8px;padding:10px 14px;font-size:11px;letter-spacing:.22em;text-indent:.22em;text-transform:uppercase;text-decoration:none;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6),0 0 10px rgba(0,0,0,.45);white-space:nowrap}
       .scroll-cue:hover{text-decoration:underline;text-underline-offset:4px}
       .below{position:relative;overflow:hidden;background:#fff;color:#111}
-      .journal::before{content:"";position:absolute;inset:-16% 0;z-index:0;background:url("assets/window.jpg") center/cover no-repeat;opacity:.15;pointer-events:none;transform:translate3d(0,var(--window-parallax-y,0px),0)}
-      .journal>*{position:relative;z-index:1}
+      .below::before{content:"";position:absolute;inset:-16% 0;z-index:0;background:url("assets/window.jpg") center/cover no-repeat;opacity:.15;pointer-events:none;transform:translate3d(0,var(--window-parallax-y,0px),0)}
       .below>*{position:relative;z-index:1}
       .journal{position:relative;overflow:hidden;width:100%;margin:0 auto;padding:20px max(22px,calc((100vw - 1560px)/2 + 22px)) 28px}
       .journal-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding-bottom:6px}
@@ -349,10 +348,8 @@
       .card .desc{display:block;margin:0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13.5px;line-height:1.55;color:#000;text-align:center}
       .card .date{margin-top:3px;display:block;white-space:nowrap;font-size:9.5px;line-height:1;letter-spacing:.14em;text-indent:.14em;text-transform:uppercase;color:#000;text-align:center}
 
-      /* homepage shop row: second parallax layer (shop backdrop) under the first 4 products in shop order */
-      .shop-wrap{position:relative;overflow:hidden;background:transparent}
-      .shop-wrap::before{content:"";position:absolute;inset:-18% 0;z-index:0;background:url("assets/shop-body.jpg") center/cover no-repeat;opacity:.25;pointer-events:none;transform:translate3d(0,var(--shop-parallax-y,0px),0)}
-      .shop-wrap>*{position:relative;z-index:1}
+      /* homepage shop row: first 4 products in shop order; the WINDOW backdrop above continues through this section (no shop image), divided from the journal by the .5px solid #000 rule on .shop-wrap */
+      .shop-wrap{position:relative;background:transparent;border-top:.5px solid #000}
       .shop-home{position:relative;margin-top:0;padding:28px 22px 28px}
       .shop-home>*{position:relative;z-index:1;max-width:1560px;margin-left:auto;margin-right:auto}
       .shop-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding-bottom:6px}
@@ -369,7 +366,7 @@
       .below footer{margin-top:0;color:#fff}
       @media (max-width:900px){.journal{padding:18px 16px 24px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 12px}.card .over h3{font-size:12px}.card .desc{white-space:normal;overflow:visible;font-size:12.5px;text-wrap:balance;min-height:2.9em}}
       @media (max-width:640px){.below footer{margin-top:0}}
-      @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card .frame img{transition:none}.pcard .pframe img{transition:none}.photo,.journal::before,.shop-wrap::before{transform:none}}
+      @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card .frame img{transition:none}.pcard .pframe img{transition:none}.photo,.below::before{transform:none}}
     
     /* footer anchored to the bottom of the page length (Dec 16, 2026):
        it scrolls with the page and sits flush at the very end,
@@ -382,11 +379,10 @@
   </head>
   <body>
     <main>
-      <img
-        class="photo"
-        src="assets/splash.jpg"
-        alt="Black-and-white underwater photograph of a swimmer breaking the surface of a tiled pool"
-      />
+      <!-- soc-home-bg:start -->
+      <!-- soc-home-bg-config:%7B%22mode%22%3A%22single%22%2C%22intervalSeconds%22%3A6%2C%22activeIndex%22%3A0%2C%22images%22%3A%5B%7B%22path%22%3A%22assets%2Fsplash.jpg%22%2C%22alt%22%3A%22%22%2C%22opacity%22%3A1%7D%5D%7D -->
+      <img class="photo" src="assets/splash.jpg" alt="" />
+      <!-- soc-home-bg:end -->
       <section class="photo-wrap">
         <div class="home-overlay">
           <div class="topbar">
@@ -605,15 +601,14 @@
 </script>
 <!-- soc-subscribe-popup end -->
 <script>
-(function(){var root=document.documentElement,hero=document.querySelector('main'),below=document.querySelector('.journal'),shop=document.querySelector('.shop-wrap'),rm=window.matchMedia('(prefers-reduced-motion: reduce)'),ticking=false;
+(function(){var root=document.documentElement,hero=document.querySelector('main'),below=document.querySelector('.below'),rm=window.matchMedia('(prefers-reduced-motion: reduce)'),ticking=false;
 function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
 function update(){ticking=false;if(rm.matches)return;var vh=window.innerHeight||root.clientHeight,hr=hero.getBoundingClientRect(),br=below.getBoundingClientRect();
 root.style.setProperty('--hero-parallax-y',(clamp(-hr.top,0,hr.height)*0.26).toFixed(1)+'px');
 var co=br.top+br.height/2-vh/2,max=Math.min(120,br.height*0.14);
-root.style.setProperty('--window-parallax-y',clamp(-co*0.12,-max,max).toFixed(1)+'px');
-if(shop){var sr=shop.getBoundingClientRect(),sco=sr.top+sr.height/2-vh/2,smax=Math.min(90,sr.height*0.16);root.style.setProperty('--shop-parallax-y',clamp(-sco*0.08,-smax,smax).toFixed(1)+'px');}}
+root.style.setProperty('--window-parallax-y',clamp(-co*0.12,-max,max).toFixed(1)+'px');}
 function req(){if(ticking||rm.matches)return;ticking=true;requestAnimationFrame(update);}
-function sync(){if(rm.matches){root.style.removeProperty('--hero-parallax-y');root.style.removeProperty('--window-parallax-y');root.style.removeProperty('--shop-parallax-y');}else req();}
+function sync(){if(rm.matches){root.style.removeProperty('--hero-parallax-y');root.style.removeProperty('--window-parallax-y');}else req();}
 window.addEventListener('scroll',req,{passive:true});window.addEventListener('resize',req);
 if(rm.addEventListener)rm.addEventListener('change',sync);sync();})();
 </script>
