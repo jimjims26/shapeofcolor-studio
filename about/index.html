@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="light">
 <link rel="icon" href="data:,">
 <title>SHAPE OF COLOR — About</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,46 +12,31 @@
 <style>
   :root {
     --edge-pad: 20px;
-    --ink: #f2f1ed;
-    --muted: rgba(242,241,237,.62);
-    --hairline: rgba(242,241,237,.38);
+    --ink: #000;
+    --muted: #000;
+    --hairline: #000;
   }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
   body {
-    margin: 0; color: var(--ink); background: #222;
+    margin: 0; color: var(--ink); background: #fff; overflow-x: hidden;
     font-family: "Public Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
     font-size: 15px; line-height: 1.5;
     display: flex; flex-direction: column; min-height: 100dvh;
     position: relative; isolation: isolate;
   }
-  /* Jimmy's film photograph behind everything */
-  body::before {
-    content: ""; position: fixed; inset: 0; z-index: -2;
-    background: url(assets/film-nothing.jpg) center / cover no-repeat;
-    pointer-events: none;
-  }
-  /* dark grey layer over the photograph, semi-transparent so the
-     image shows through muted, as on the reference page's charcoal.
-     Slightly stronger than before because this photo is very bright,
-     so the off-white type stays readable over its blown-out center. */
-  body::after {
-    content: ""; position: fixed; inset: 0; z-index: -1;
-    background: rgba(34,34,34,.84);
-    pointer-events: none;
-  }
   button { font: inherit; background: none; border: 0; cursor: pointer; color: inherit; min-height: 36px; }
   a { color: inherit; }
 
   /* ---------- header, same as the homepage and journal ----------
-     Translucent dark bar, wordmark left, SHOP | ABOUT | JOURNAL
+     Solid black bar, no opacity, wordmark left, SHOP | ABOUT | JOURNAL
      right. The bar is a size container so the wordmark's fluid
      sizing resolves exactly as it does on the other pages. */
   header {
     position: sticky; top: 0; z-index: 40; color: #fff;
     flex: none;
     display: flex; justify-content: space-between; align-items: center; gap: 24px;
-    background: rgba(0,0,0,.35);
+    background: #000;
     padding: max(26px, env(safe-area-inset-top, 0px)) var(--edge-pad) 26px;
     container-type: inline-size;
   }
@@ -122,7 +107,8 @@
      Sits on the overlay with a hairline above it. */
   footer {
     --footer-pad-y: 26px;
-    background: rgba(0,0,0,.35);
+    color: #fff;
+    background: #000;
     padding: var(--footer-pad-y) var(--edge-pad)
       max(var(--footer-pad-y), env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
   }
@@ -394,5 +380,8 @@
 <!-- soc-anchored-footer start -->
 <style>body:not(:has(>.below)){display:flex;flex-direction:column;min-height:100dvh}body:not(:has(>.below))>main{flex:1 0 auto}footer{position:relative;left:auto;right:auto;bottom:auto;z-index:auto}body{padding-bottom:0}.shop-wrap{padding-bottom:0}</style>
 <!-- soc-anchored-footer end -->
+<!-- soc-about-white start -->
+<style>.about-copy p+p{border-top:0;position:relative}.about-copy p+p::before{content:"";position:absolute;top:0;left:50%;width:100vw;transform:translateX(-50%);border-top:1px solid #000}@media (max-width:760px){.about-label{margin:0 calc(-1*var(--edge-pad));padding:0 var(--edge-pad) 16px;border-bottom:1px solid #000}}</style>
+<!-- soc-about-white end -->
 </body>
 </html>
