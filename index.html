@@ -348,7 +348,7 @@
       .card .desc{display:block;margin:0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13.5px;line-height:1.55;color:#000;text-align:center}
       .card .date{margin-top:3px;display:block;white-space:nowrap;font-size:9.5px;line-height:1;letter-spacing:.14em;text-indent:.14em;text-transform:uppercase;color:#000;text-align:center}
 
-      /* homepage shop row: first 4 products in shop order; the WINDOW backdrop above continues through this section (no shop image), divided from the journal by the .5px solid #000 rule on .shop-wrap */
+      /* homepage shop row: first 4 products in shop order; the WINDOW backdrop above continues through this section (no shop image), divided from the journal by the .5px solid #000 rule on .shop-wrap; each homepage shop image traced with the same .5px solid #000 outline as the /shop product cells (Dec 23, 2026) */
       .shop-wrap{position:relative;background:transparent;border-top:.5px solid #000}
       .shop-home{position:relative;margin-top:0;padding:28px 22px 28px}
       .shop-home>*{position:relative;z-index:1;max-width:1560px;margin-left:auto;margin-right:auto}
@@ -357,7 +357,7 @@
       .pgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 10px;margin-top:8px;align-items:start}
       .pcard{display:block;min-width:0;padding-bottom:0;background:transparent;border:0;outline:none;text-decoration:none;color:#111}
       .pcard .pframe-wrap{display:block;position:relative}
-      .pcard .pframe{display:block;position:relative;overflow:hidden;background:#f2f2f2;width:100%;aspect-ratio:2/3}
+      .pcard .pframe{display:block;position:relative;overflow:hidden;background:#f2f2f2;width:100%;aspect-ratio:2/3;outline:.5px solid #000;outline-offset:-.5px}
       .pcard .pframe img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .4s ease}
       .pcard .pframe img.alt{opacity:0}
       @media (hover:hover){.pcard:hover .pframe img.alt,.pcard:focus-visible .pframe img.alt{opacity:1}}
