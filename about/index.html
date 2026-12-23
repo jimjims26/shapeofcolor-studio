@@ -80,11 +80,12 @@
     padding-right: clamp(28px, 4vw, 64px);
   }
   h1 {
-    /* same size and weight as the body copy (14px regular),
-       keeping the muted label color, caps, and letter-spacing */
-    margin: 0; font-size: 14px; font-weight: 400; line-height: 1.75;
+    /* same type as the shop product name (e.g. KLIM T-SHIRT on
+       /shop): Helvetica Neue, #111, weight 500, 12.75px,
+       .144em tracking, 1.45 line-height (10.25px at <=640px) */
+    margin: 0; font-size: 12.75px; font-weight: 500; line-height: 1.45;
     font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-    letter-spacing: normal; text-transform: uppercase; color: var(--muted);
+    letter-spacing: .144em; text-transform: uppercase; color: #111;
   }
   .about-copy { max-width: 680px; }
   .about-copy p {
@@ -148,7 +149,7 @@
 
   /* journal article body drops to 13.5px at this width */
   @media (max-width: 900px) {
-    .about-copy p, h1 { font-size: 13.5px; }
+    .about-copy p { font-size: 13.5px; }
   }
   @media (max-width: 760px) {
     .about { grid-template-columns: 1fr; row-gap: 34px; }
@@ -158,6 +159,7 @@
     }
   }
   @media (max-width: 640px) {
+    h1 { font-size: 10.25px; font-weight: 500; letter-spacing: .144em; text-transform: uppercase; }
     header {
       padding-top: max(22px, env(safe-area-inset-top, 0px));
       padding-bottom: 22px;
