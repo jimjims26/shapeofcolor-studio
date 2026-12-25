@@ -195,14 +195,9 @@
   main{position:relative;overflow:hidden}
   .about{position:relative;z-index:1}
   .soc-collage{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-  .soc-collage img{position:absolute;display:block;object-fit:cover;opacity:.38;pointer-events:none;-webkit-user-drag:none;user-select:none}
-  .soc-collage .c-fish{width:min(340px,52vw);aspect-ratio:3/4;left:38%;top:6%}
-  .soc-collage .c-palm{width:min(300px,46vw);aspect-ratio:4/5;right:2%;top:34%;opacity:.34}
-  .soc-collage .c-surf{width:min(560px,87.5vw);height:auto;object-fit:contain;left:50%;transform:translateX(-50%);bottom:-8%;opacity:.36}
+  .soc-collage img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain;object-position:center;opacity:.35;pointer-events:none;-webkit-user-drag:none;user-select:none}
   @media(max-width:760px){
-    .soc-collage .c-fish{left:30%;top:10%;width:56vw}
-    .soc-collage .c-palm{right:-6%;top:38%;width:50vw}
-    .soc-collage .c-surf{left:50%;width:94.5vw;bottom:-4%}
+    .soc-collage img{inset:auto;left:50%;top:50%;width:150%;height:auto;transform:translate(-50%,-50%)}
   }
 </style>
 <!-- soc-about-collage end -->
@@ -221,7 +216,7 @@
 </header>
 
 <main>
-  <div class="soc-collage" aria-hidden="true"><img class="c-fish" src="assets/about-collage-fish.jpg" alt="" draggable="false"><img class="c-palm" src="assets/about-collage-palm.jpg" alt="" draggable="false"><img class="c-surf" src="assets/about-collage-surfboard-cutout.webp" alt="" draggable="false"></div>
+  <div class="soc-collage" aria-hidden="true"><img src="assets/about-collage-web.jpg" alt="" draggable="false"></div>
   <div class="about">
     <div class="about-label">
       <h1>About</h1>
@@ -413,7 +408,7 @@
 <style>body:not(:has(>.below)){display:flex;flex-direction:column;min-height:100dvh}body:not(:has(>.below))>main{flex:1 0 auto}footer{position:relative;left:auto;right:auto;bottom:auto;z-index:auto}body{padding-bottom:0}.shop-wrap{padding-bottom:0}</style>
 <!-- soc-anchored-footer end -->
 <!-- soc-about-white start -->
-<style>/* Jimmy Dec 25, 2026: remove the lines framing the About copy — no vertical ABOUT label rule, no horizontal paragraph divider, desktop or mobile; spacing, copy, collage and shop lines unchanged */.about-copy p+p{border-top:0}.about-copy p+p::before{content:none;display:none}.about-label{border-right:0}.about-label::after{content:none;display:none}@media (max-width:760px){.about-label{border-right:0;border-bottom:0}}</style>
+<style>.about-copy p+p{border-top:0}.about-copy p+p::before{content:none}.about-label{border-right:0}.about-label::after{content:none}@media (max-width:760px){.about-label{border-bottom:0}}</style>
 <!-- soc-about-white end -->
 <!-- soc-about-shop start -->
 <style>
