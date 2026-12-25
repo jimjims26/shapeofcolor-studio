@@ -189,6 +189,25 @@
     .signup button { font-size: 9px; letter-spacing: .08em; }
   }
 </style>
+
+<!-- soc-about-collage start -->
+<style>
+  main{position:relative;overflow:hidden}
+  .about{position:relative;z-index:1}
+  .soc-collage{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+  .soc-collage img{position:absolute;display:block;object-fit:cover;opacity:.38;pointer-events:none;-webkit-user-drag:none;user-select:none}
+  .soc-collage .c-fish{width:min(340px,52vw);aspect-ratio:3/4;left:38%;top:6%}
+  .soc-collage .c-palm{width:min(300px,46vw);aspect-ratio:4/5;right:2%;top:34%;opacity:.34}
+  .soc-collage .c-surf{width:min(320px,50vw);aspect-ratio:3/4;left:4%;top:52%;opacity:.36}
+  .soc-collage .c-phone{width:min(280px,44vw);aspect-ratio:3/4;right:16%;bottom:-4%;opacity:.32}
+  @media(max-width:760px){
+    .soc-collage .c-fish{left:30%;top:10%;width:56vw}
+    .soc-collage .c-palm{right:-6%;top:38%;width:50vw}
+    .soc-collage .c-surf{left:-8%;top:60%;width:54vw}
+    .soc-collage .c-phone{right:4%;bottom:-2%;width:48vw}
+  }
+</style>
+<!-- soc-about-collage end -->
 </head>
 <body>
 
@@ -204,6 +223,7 @@
 </header>
 
 <main>
+  <div class="soc-collage" aria-hidden="true"><img class="c-fish" src="assets/about-collage-fish.jpg" alt="" draggable="false"><img class="c-palm" src="assets/about-collage-palm.jpg" alt="" draggable="false"><img class="c-surf" src="assets/about-collage-surfboard.jpg" alt="" draggable="false"><img class="c-phone" src="assets/about-collage-payphone.jpg" alt="" draggable="false"></div>
   <div class="about">
     <div class="about-label">
       <h1>About</h1>
