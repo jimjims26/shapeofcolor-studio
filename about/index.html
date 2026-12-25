@@ -215,6 +215,18 @@
   </div>
 </main>
 
+<div class="shop-wrap">
+  <section class="shop-home" id="shop" aria-label="Shop products">
+    <div class="shop-head"><h2>Shop</h2><a class="view-all" href="/shop">View all →</a></div>
+    <div class="pgrid">
+    <a class="pcard" href="/shop/product-3/" aria-label="KLIM T-SHIRT"><span class="pframe-wrap"><span class="pframe"><img class="main" src="/assets/product-3-mxxp8cgd-0.jpg" alt="" draggable="false" /></span></span></a>
+    <a class="pcard" href="/shop/product-4/" aria-label="BULTORO HOODIE"><span class="pframe-wrap"><span class="pframe"><img class="main" src="/assets/product-4-mxxsdjdv-0.jpg" alt="" draggable="false" /></span></span></a>
+    <a class="pcard" href="/shop/product-8/" aria-label="HINOKIO FRAGRANCE"><span class="pframe-wrap"><span class="pframe"><img class="main" src="/assets/product-8-mxxm1rc0-0.jpg" alt="" draggable="false" style="object-position:100% 50%" /></span></span></a>
+    <a class="pcard" href="/shop/product-10/" aria-label="BOAT TOTE"><span class="pframe-wrap"><span class="pframe"><img class="main" src="/assets/product-10-mxxmb59y-0.jpg" alt="" draggable="false" /></span></span></a>
+    </div>
+  </section>
+</div>
+
 <footer>
   <div class="foot-top">
     <div class="foot-links" style="justify-self:start">
@@ -385,5 +397,28 @@
 <!-- soc-about-white start -->
 <style>.about-copy p+p{border-top:0;position:relative}.about-copy p+p::before{content:"";position:absolute;top:0;left:50%;width:100vw;transform:translateX(-50%);border-top:1px solid #000}@media (max-width:760px){.about-label{margin:0 calc(-1*var(--edge-pad));padding:0 var(--edge-pad) 16px;border-bottom:1px solid #000}}</style>
 <!-- soc-about-white end -->
+<!-- soc-about-shop start -->
+<style>
+/* shop section at the bottom of the About page, following the last paragraph (Jimmy, Dec 25, 2026): the homepage shop portion exactly — first 4 products in shop order, just four items like the homepage, main photo only, no slider, one connected edge-to-edge grid of .5px solid #000 lines */
+.shop-wrap{position:relative;background:transparent;border-top:.5px solid #000}
+.shop-home{position:relative;margin-top:0;padding:0 0 28px}
+.shop-home>*{position:relative;z-index:1;max-width:none;margin-left:0;margin-right:0}
+.shop-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:14px 22px;border-bottom:.5px solid #000}
+.shop-head h2{margin:0;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;color:#111;font-weight:500;font-size:12.75px;line-height:1.45;letter-spacing:.144em;text-transform:uppercase}
+.view-all{flex:none;white-space:nowrap;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;color:#111;font-weight:500;font-size:12.75px;line-height:1.45;letter-spacing:.144em;text-transform:uppercase;text-decoration:none;padding:10px 0;margin:-10px 0}
+.view-all:hover{text-decoration:underline;text-underline-offset:4px}
+.pgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:0;align-items:stretch;border-bottom:.5px solid #000}
+.pcard{display:block;position:relative;min-width:0;padding-bottom:0;background:transparent;border:0;outline:none;text-decoration:none;color:#111}
+/* vertical dividing lines between About shop products (Dec 25, 2026, same .5px overlay as the homepage): 1px overlay pseudo-element, painted above the product image so it cannot be covered or lost to sub-pixel anti-aliasing the way the .5px border-left was at fractional column positions; spans full cell height, intersecting the .5px rules above and below */
+.pcard+.pcard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:.5px;background:#000;z-index:2;pointer-events:none}
+.pcard .pframe-wrap{display:block;position:relative}
+.pcard .pframe{display:block;position:relative;overflow:hidden;background:#f2f2f2;width:100%;aspect-ratio:2/3;border:0}
+.pcard .pframe img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .4s ease}
+main{padding-bottom:clamp(44px,7vh,72px)}
+@media (max-width:900px){.shop-home{margin-top:0;padding:0 0 22px}.shop-head{padding:12px 16px}.pgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:0}}
+@media (max-width:640px){.shop-head h2,.view-all{font-size:10.25px;font-weight:500;letter-spacing:.144em;text-transform:uppercase}}
+@media (prefers-reduced-motion:reduce){.pcard .pframe img{transition:none}}
+</style>
+<!-- soc-about-shop end -->
 </body>
 </html>
